@@ -1,5 +1,6 @@
 import type { CalendarDate } from '../CalendarDate/types';
 import type { YearMonth } from '../YearMonth/types';
+import type { Brand } from './_brand';
 
 /**
  * 日付の範囲（両端を含む）
@@ -32,3 +33,9 @@ export type YearMonthRange = {
    */
   end: YearMonth;
 };
+
+/**
+ * 精度が分からない日付のうち、年だけの値（`'2026'`）
+ * 名前空間は作らず、`PartialDate` の型の一部としてだけ使う
+ */
+export type PartialDateYear = Brand<string, 'PartialDateYear'>;
