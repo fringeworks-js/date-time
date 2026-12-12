@@ -1,7 +1,7 @@
 import { fromParts } from '../../_internal/_calendarDate';
 import { assertYearNumber } from '../../_internal/_fiscal';
-import type { DateRange } from '../../_internal/_types';
 import { YEAR } from '../../_internal/_year';
+import type { Bounded as BoundedDateRange } from '../../DateRange/types';
 import type { Year } from '../types';
 
 /**
@@ -10,7 +10,7 @@ import type { Year } from '../types';
  * @returns `{ start, end }`（両端を含む）
  * @throws {RangeError} 1〜9999 の整数でない場合
  */
-export default function getRange(year: Year): DateRange {
+export default function getRange(year: Year): BoundedDateRange {
   assertYearNumber(year, YEAR);
   return {
     start: fromParts({ year, month: 1, day: 1 }),

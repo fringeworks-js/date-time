@@ -4,9 +4,9 @@ import {
   validateFiscalYearOptions,
 } from '../../_internal/_fiscal';
 import { getFiscalYearMonthRange } from '../../_internal/_fiscalQuarter';
-import type { YearMonthRange } from '../../_internal/_types';
 import { YEAR_MONTH } from '../../_internal/_yearMonth';
 import type { FiscalYearOptions } from '../../types';
+import type { Bounded as BoundedYearMonthRange } from '../../YearMonthRange/types';
 import type { FiscalYear } from '../types';
 
 /**
@@ -20,7 +20,7 @@ import type { FiscalYear } from '../types';
 export default function getYearMonthRange(
   fiscalYear: FiscalYear,
   options: FiscalYearOptions = {},
-): YearMonthRange {
+): BoundedYearMonthRange {
   assertYearNumber(fiscalYear, FISCAL_YEAR);
   return getFiscalYearMonthRange(
     fiscalYear,

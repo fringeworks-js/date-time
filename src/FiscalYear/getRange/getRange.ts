@@ -5,7 +5,7 @@ import {
   validateFiscalYearOptions,
 } from '../../_internal/_fiscal';
 import { getFiscalDateRange } from '../../_internal/_fiscalQuarter';
-import type { DateRange } from '../../_internal/_types';
+import type { Bounded as BoundedDateRange } from '../../DateRange/types';
 import type { ClosingDayOptions, FiscalYearOptions } from '../../types';
 import type { FiscalYear } from '../types';
 
@@ -21,7 +21,7 @@ import type { FiscalYear } from '../types';
 export default function getRange(
   fiscalYear: FiscalYear,
   options: FiscalYearOptions & ClosingDayOptions = {},
-): DateRange {
+): BoundedDateRange {
   assertYearNumber(fiscalYear, FISCAL_YEAR);
   return getFiscalDateRange(
     fiscalYear,

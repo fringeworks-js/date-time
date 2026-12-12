@@ -4,7 +4,7 @@ import {
   getFiscalDateRange,
   toFiscalQuarterParts,
 } from '../../_internal/_fiscalQuarter';
-import type { DateRange } from '../../_internal/_types';
+import type { Bounded as BoundedDateRange } from '../../DateRange/types';
 import type { ClosingDayOptions, FiscalYearOptions } from '../../types';
 import type { FiscalQuarter } from '../types';
 
@@ -20,7 +20,7 @@ import type { FiscalQuarter } from '../types';
 export default function getRange(
   fiscalQuarter: FiscalQuarter,
   options: FiscalYearOptions & ClosingDayOptions = {},
-): DateRange {
+): BoundedDateRange {
   const { fiscalYear, quarter } = toFiscalQuarterParts(fiscalQuarter);
   return getFiscalDateRange(
     fiscalYear,

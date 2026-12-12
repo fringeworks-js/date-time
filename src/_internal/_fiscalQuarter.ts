@@ -1,4 +1,6 @@
+import type { Bounded as BoundedDateRange } from '../DateRange/types';
 import type { FiscalQuarter } from '../FiscalQuarter/types';
+import type { Bounded as BoundedYearMonthRange } from '../YearMonthRange/types';
 import { fromDayNumberChecked } from './_calendarDate';
 import { getRangeDayNumbers } from './_closingDay';
 import { createOutOfRangeError } from './_errors';
@@ -10,7 +12,6 @@ import {
   isYearNumber,
 } from './_fiscal';
 import { pad } from './_format';
-import type { DateRange, YearMonthRange } from './_types';
 import type { YearMonthParts } from './_yearMonth';
 import {
   fromMonthNumber,
@@ -131,7 +132,7 @@ export function getFiscalYearMonthRange(
   months: number,
   definition: FiscalYearDefinition,
   kind: string,
-): YearMonthRange {
+): BoundedYearMonthRange {
   const start = getStartMonthNumber(fiscalYear, definition) + firstMonth;
   return {
     start: fromYearMonthParts(fromMonthNumberChecked(start, kind)),
@@ -153,7 +154,7 @@ export function getFiscalDateRange(
   months: number,
   definition: FiscalYearDefinition,
   closingDay: number | undefined,
-): DateRange {
+): BoundedDateRange {
   const start = getStartMonthNumber(fiscalYear, definition) + firstMonth;
   return {
     start: fromDayNumberChecked(

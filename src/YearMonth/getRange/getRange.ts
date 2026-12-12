@@ -3,8 +3,8 @@ import {
   getRangeDayNumbers,
   validateClosingDay,
 } from '../../_internal/_closingDay';
-import type { DateRange } from '../../_internal/_types';
 import { toYearMonthParts } from '../../_internal/_yearMonth';
+import type { Bounded as BoundedDateRange } from '../../DateRange/types';
 import type { ClosingDayOptions } from '../../types';
 import type { YearMonth } from '../types';
 
@@ -19,7 +19,7 @@ import type { YearMonth } from '../types';
 export default function getRange(
   yearMonth: YearMonth,
   options: ClosingDayOptions = {},
-): DateRange {
+): BoundedDateRange {
   const { start, end } = getRangeDayNumbers(
     toYearMonthParts(yearMonth),
     validateClosingDay(options),

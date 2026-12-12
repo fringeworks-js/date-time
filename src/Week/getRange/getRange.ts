@@ -1,4 +1,4 @@
-import type { DateRange } from '../../_internal/_types';
+import type { Bounded as BoundedDateRange } from '../../DateRange/types';
 import { getDateOfWeek, toWeekParts } from '../../_internal/_week';
 import type { Week } from '../types';
 
@@ -8,7 +8,7 @@ import type { Week } from '../types';
  * @returns `{ start, end }`（両端を含む）
  * @throws {RangeError} 0001〜9999 年を外れる場合
  */
-export default function getRange(week: Week): DateRange {
+export default function getRange(week: Week): BoundedDateRange {
   const parts = toWeekParts(week);
   return { start: getDateOfWeek(parts, 1), end: getDateOfWeek(parts, 7) };
 }
