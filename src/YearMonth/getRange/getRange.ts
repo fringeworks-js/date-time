@@ -1,0 +1,28 @@
+import { fromDayNumberChecked } from '../../_internal/_calendarDate';
+import {
+  getRangeDayNumbers,
+  validateClosingDay,
+} from '../../_internal/_closingDay';
+import type { DateRange } from '../../_internal/_types';
+import { toYearMonthParts } from '../../_internal/_yearMonth';
+import type { ClosingDayOptions } from '../../types';
+import type { YearMonth } from '../types';
+
+/**
+ * 年月の日付の範囲（両端を含む）
+ * `closingDay` を指定すると、締めの期間になる（20日締めの12月分は、11月21日〜12月20日）
+ * @param yearMonth 年月
+ * @param options 締め日のオプション
+ * @returns `{ start, end }`（両端を含む）
+ * @throws {RangeError} 締めの期間の始まりが 0001年1月1日より前になる場合
+ */
+export default function getRange(
+  yearMonth: YearMonth,
+  options: ClosingDayOptions = {},
+): DateRange {
+  const { start, end } = getRangeDayNumbers(
+    toYearMonthParts(yearMonth),
+    validateClosingDay(options),
+  );
+  return { start: fromDayNumberChecked(start), end: fromDayNumberChecked(end) };
+}
