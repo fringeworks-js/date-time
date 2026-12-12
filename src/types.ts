@@ -1,4 +1,69 @@
-import type { DayOfWeek } from './_internal/_types';
+import type { DayOfWeek, Month } from './_internal/_types';
+
+/**
+ * 年度の定義のオプション
+ * 組織で1つの値を定数にして、関数をまたいで渡すことを想定している
+ * （`const fiscal = { startMonth: 10, naming: 'endYear' } as const;`）
+ */
+export type FiscalYearOptions = {
+  /**
+   * 年度の始まりの月（1〜12）
+   * デフォルトは `4`（4月始まり）。四半期もこの月から数える
+   */
+  startMonth?: Month;
+
+  /**
+   * 年度を何年と呼ぶか
+   * - `'startYear'`: 始まりの年で呼ぶ（2026年4月〜2027年3月は 2026年度。デフォルト）
+   * - `'endYear'`: 終わりの年で呼ぶ（日本の決算の「2027年3月期」、米国の「FY2027」）
+   *
+   * `startMonth` が `1` のときは年度と暦の年が重なるので、どちらでも暦の年と同じになる
+   */
+  naming?: 'startYear' | 'endYear';
+};
+
+/**
+ * 丸め方
+ * numeric-string の `RoundingMode` と同じ名前（Temporal の `roundingMode` と同じ）
+ * - `'trunc'`・`'floor'`: 切り捨て
+ * - `'expand'`・`'ceil'`: 切り上げ
+ * - `'halfExpand'`: 四捨五入
+ * - `'halfEven'`: 偶数への丸め
+ */
+export type RoundingMode =
+  'trunc' | 'expand' | 'floor' | 'ceil' | 'halfExpand' | 'halfEven';
+
+/**
+ * 丸めのオプション（`round`）
+ */
+export type RoundOptions = {
+  /**
+   * 丸める単位
+   */
+  unit: 'hour' | 'minute' | 'second';
+
+  /**
+   * 刻み（`unit` が `'minute'` で `15` なら15分単位）
+   * 上の単位を割り切れる数にする（時は24、分・秒は60を割り切れ、それより小さい数）。デフォルトは `1`
+   */
+  increment?: number;
+
+  /**
+   * 丸め方。デフォルトは `'halfExpand'`（四捨五入）
+   */
+  mode?: RoundingMode;
+};
+
+/**
+ * 瞬間を、どの場所の壁時計で読むかのオプション
+ */
+export type TimeZoneOptions = {
+  /**
+   * どの場所の壁時計の日時として読むか
+   * IANA のタイムゾーンの名前（`'Asia/Tokyo'` など）か `'local'`。デフォルトは `'local'`
+   */
+  timeZone?: string;
+};
 
 /**
  * 「今日・今月」などを取るときの、場所と1日の区切りのオプション

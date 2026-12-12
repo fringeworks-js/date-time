@@ -96,3 +96,12 @@ export function fromMonthNumberChecked(
   }
   return { year, month: monthNumber - year * 12 + 1 };
 }
+
+/**
+ * 通しの月の数を年・月にする（範囲は確かめない）
+ * @param monthNumber 0000年1月からの通しの月の数
+ */
+export function fromMonthNumber(monthNumber: number): YearMonthParts {
+  const year = Math.floor(monthNumber / 12);
+  return { year, month: monthNumber - year * 12 + 1 };
+}

@@ -18,5 +18,6 @@ export * from './iterate';
 export * from './now';
 export * from './toDate';
 export * from './toUtcDate';
+export * from './toWeek';
 export * from './toYearMonth';
 export type * from './types';

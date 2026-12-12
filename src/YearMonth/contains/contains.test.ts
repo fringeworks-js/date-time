@@ -1,5 +1,6 @@
 import iterateDates from '../../CalendarDate/iterate/iterate';
 import type { CalendarDate } from '../../CalendarDate/types';
+import type { DateTime } from '../../DateTime/types';
 import fromCalendarDate from '../fromCalendarDate/fromCalendarDate';
 import getRange from '../getRange/getRange';
 import iterate from '../iterate/iterate';
@@ -15,6 +16,25 @@ describe('contains', () => {
     expect(contains(yearMonth('2026-12'), date('2026-12-31'))).toBe(true);
     expect(contains(yearMonth('2026-12'), date('2026-11-30'))).toBe(false);
     expect(contains(yearMonth('2026-12'), date('2027-01-01'))).toBe(false);
+  });
+
+  it('日時は日付の部分で、年月は同じ月かで判定する', () => {
+    expect(
+      contains(yearMonth('2026-12'), '2026-12-31T23:59:59' as DateTime),
+    ).toBe(true);
+    expect(
+      contains(yearMonth('2026-12'), '2027-01-01T00:00:00' as DateTime),
+    ).toBe(false);
+    expect(contains(yearMonth('2026-12'), yearMonth('2026-12'))).toBe(true);
+    // 年月は締め日に左右されない
+    expect(
+      contains(yearMonth('2026-12'), yearMonth('2026-11'), { closingDay: 20 }),
+    ).toBe(false);
+    expect(
+      contains(yearMonth('2026-12'), '2026-11-25T08:00:00' as DateTime, {
+        closingDay: 20,
+      }),
+    ).toBe(true);
   });
 
   it('closingDay を指定すると、締めの期間に入っているか', () => {

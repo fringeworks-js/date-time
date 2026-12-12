@@ -16,7 +16,7 @@ import { getWallClock, toInstant } from './_wallClock';
  * 区切りの無い形・拡張した年・暦の注記・表示用の形は受け付けない
  */
 const DATE_TIME_PATTERN =
-  /^(\d{4})-(\d{2})(?:-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,9})?)?(Z|[+-]\d{2}:\d{2})?)?)?$/;
+  /^(\d{4})-(\d{2})(?:-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,9}))?)?(Z|[+-]\d{2}:\d{2})?)?)?$/;
 
 /**
  * 文字列に書かれていた細かさ
@@ -68,27 +68,49 @@ function _isValidTime(hour: number, minute: number, second: number): boolean {
 }
 
 /**
- * 日時の文字列を、壁時計の日時として読む（`from` の共通の約束事）
- * - `Z` 付きは `timeZone` が無ければ `RangeError`
- * - オフセット付きは `timeZone` か `offset: 'ignore'` が無ければ `RangeError`
- * - タイムゾーンの無い文字列は、そのまま読む
- * - 1秒より細かい値は切り捨てる
+ * 日時の文字列を読んだ結果（タイムゾーンの変換の前）
+ */
+export type DateTimeFields = ParsedDateTime & {
+  /**
+   * ミリ秒（1ミリ秒より細かい値は切り捨てる）
+   */
+  millisecond: number;
+
+  /**
+   * `Z` は 0、オフセット付きはそのずれ（分）、タイムゾーンの無い文字列は `undefined`
+   */
+  offsetMinutes: number | undefined;
+
+  /**
+   * 書かれていたタイムゾーンの部分（`Z`・`+09:00`）
+   */
+  zone: string | undefined;
+};
+
+/**
+ * 日時の文字列を、書かれたとおりに読む（タイムゾーンの変換はしない）
  * @param value 文字列
  * @param target 値の種類とその期待する形（エラーのメッセージに使う）
- * @param options オプション
  */
-export function parseDateTime(
+export function readDateTimeFields(
   value: string,
   target: ParseTarget,
-  options: ParseOptions,
-): ParsedDateTime {
+): DateTimeFields {
   const match = DATE_TIME_PATTERN.exec(value);
   if (!match) {
     throw createInvalidValueError(target.kind, value, target.expected);
   }
-  const [, yearText, monthText, dayText, hourText, minuteText, secondText] =
-    match;
-  const zone = match[7];
+  const [
+    ,
+    yearText,
+    monthText,
+    dayText,
+    hourText,
+    minuteText,
+    secondText,
+    fractionText,
+    zone,
+  ] = match;
   const year = Number(yearText);
   const month = Number(monthText);
   const day = dayText === undefined ? 1 : Number(dayText);
@@ -111,8 +133,50 @@ export function parseDateTime(
   } else if (hourText === undefined) {
     precision = 'day';
   }
-  const wallClock: WallClock = { year, month, day, hour, minute, second };
-  if (zone === undefined) {
+  let offsetMinutes: number | undefined;
+  if (zone === 'Z') {
+    offsetMinutes = 0;
+  } else if (zone !== undefined) {
+    const offsetHours = Number(zone.slice(1, 3));
+    const minutes = Number(zone.slice(4, 6));
+    if (offsetHours > 23 || minutes > 59) {
+      throw createInvalidValueError(target.kind, value, target.expected);
+    }
+    offsetMinutes =
+      (zone.startsWith('-') ? -1 : 1) * (offsetHours * 60 + minutes);
+  }
+  return {
+    precision,
+    wallClock: { year, month, day, hour, minute, second },
+    millisecond:
+      fractionText === undefined
+        ? 0
+        : Number(fractionText.slice(0, 3).padEnd(3, '0')),
+    offsetMinutes,
+    zone,
+  };
+}
+
+/**
+ * 日時の文字列を、壁時計の日時として読む（`from` の共通の約束事）
+ * - `Z` 付きは `timeZone` が無ければ `RangeError`
+ * - オフセット付きは `timeZone` か `offset: 'ignore'` が無ければ `RangeError`
+ * - タイムゾーンの無い文字列は、そのまま読む
+ * - 1秒より細かい値は切り捨てる
+ * @param value 文字列
+ * @param target 値の種類とその期待する形（エラーのメッセージに使う）
+ * @param options オプション
+ */
+export function parseDateTime(
+  value: string,
+  target: ParseTarget,
+  options: ParseOptions,
+): ParsedDateTime {
+  const { precision, wallClock, offsetMinutes, zone } = readDateTimeFields(
+    value,
+    target,
+  );
+  if (offsetMinutes === undefined) {
     return { precision, wallClock };
   }
   const { timeZone } = options;
@@ -122,32 +186,23 @@ export function parseDateTime(
         `${describeValue(value)} is a UTC time (Z). Pass { timeZone } to read it as the wall-clock time of a place.`,
       );
     }
-    return {
-      precision,
-      wallClock: _readInTimeZone(toInstant(wallClock), timeZone, target),
-    };
+  } else {
+    if (options.offset === 'ignore') {
+      return { precision, wallClock };
+    }
+    if (timeZone === undefined) {
+      throw new RangeError(
+        `${describeValue(value)} has a UTC offset (${String(zone)}). Pass { timeZone } to read it as the wall-clock time of a place, or { offset: 'ignore' } to read the written time as is.`,
+      );
+    }
   }
-  const sign = zone.startsWith('-') ? -1 : 1;
-  const offsetHours = Number(zone.slice(1, 3));
-  const offsetMinutes = Number(zone.slice(4, 6));
-  if (offsetHours > 23 || offsetMinutes > 59) {
-    throw createInvalidValueError(target.kind, value, target.expected);
-  }
-  if (options.offset === 'ignore') {
-    return { precision, wallClock };
-  }
-  if (timeZone === undefined) {
-    throw new RangeError(
-      `${describeValue(value)} has a UTC offset (${zone}). Pass { timeZone } to read it as the wall-clock time of a place, or { offset: 'ignore' } to read the written time as is.`,
-    );
-  }
-  const instant = toInstant(
-    wallClock,
-    sign * (offsetHours * 60 + offsetMinutes),
-  );
   return {
     precision,
-    wallClock: _readInTimeZone(instant, timeZone, target),
+    wallClock: _readInTimeZone(
+      toInstant(wallClock, offsetMinutes),
+      timeZone,
+      target,
+    ),
   };
 }
 
