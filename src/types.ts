@@ -1,4 +1,5 @@
-import type { DayOfWeek, Month } from './_internal/_types';
+import type { DayOfWeek } from './DayOfWeek/types';
+import type { Month } from './Month/types';
 
 /**
  * 年度の定義のオプション
@@ -140,4 +141,28 @@ export type WeekStartOptions = {
    * `Date#getDay()` と同じ `0` も日曜として受け付ける。デフォルトは `7`（日曜）
    */
   weekStartsOn?: DayOfWeek | 0;
+};
+
+/**
+ * 2月29日を、うるう年でない年の日付にするときのオプション
+ */
+export type LeapDayOptions = {
+  /**
+   * うるう年でない年の2月29日をどの日にするか
+   * - `'feb28'`: 2月28日（デフォルト。Temporal と同じ）
+   * - `'mar1'`: 3月1日
+   */
+  leapDay?: 'feb28' | 'mar1';
+};
+
+/**
+ * 月・月日を並べるときの、年の始まりの月のオプション
+ * 年度の定義（`FiscalYearOptions`）と同じ名前だが、デフォルトは1月（数・文字列の順）
+ */
+export type MonthStartOptions = {
+  /**
+   * 年の始まりの月（1〜12）
+   * デフォルトは `1`。年度の順に並べるときは `4` などを渡す
+   */
+  startMonth?: Month;
 };

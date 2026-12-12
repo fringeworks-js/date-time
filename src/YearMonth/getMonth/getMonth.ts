@@ -1,3 +1,4 @@
+import type { Month } from '../../Month/types';
 import { toYearMonthParts } from '../../_internal/_yearMonth';
 import type { YearMonth } from '../types';
 
@@ -7,6 +8,6 @@ import type { YearMonth } from '../types';
  * @param yearMonth 年月
  * @returns 月（1〜12）
  */
-export default function getMonth(yearMonth: YearMonth): number {
-  return toYearMonthParts(yearMonth).month;
+export default function getMonth(yearMonth: YearMonth): Month {
+  return toYearMonthParts(yearMonth).month as Month;
 }

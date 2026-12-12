@@ -1,6 +1,6 @@
 import { toDayNumberOf } from '../../_internal/_calendarDate';
 import { getDayOfWeek as getDayOfWeekOf } from '../../_internal/_civil';
-import type { DayOfWeek } from '../../_internal/_types';
+import type { DayOfWeek } from '../../DayOfWeek/types';
 import type { CalendarDate } from '../types';
 
 /**

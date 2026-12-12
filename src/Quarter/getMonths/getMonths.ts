@@ -2,7 +2,7 @@ import {
   assertOrdinal,
   validateFiscalYearOptions,
 } from '../../_internal/_fiscal';
-import type { Month } from '../../_internal/_types';
+import type { Month } from '../../Month/types';
 import type { FiscalYearOptions } from '../../types';
 import type { Quarter } from '../types';
 

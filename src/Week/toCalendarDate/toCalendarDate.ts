@@ -1,7 +1,7 @@
 import { normalizeDayOfWeek } from '../../_internal/_dayOfWeek';
-import type { DayOfWeek } from '../../_internal/_types';
 import { getDateOfWeek, toWeekParts } from '../../_internal/_week';
 import type { CalendarDate } from '../../CalendarDate/types';
+import type { DayOfWeek } from '../../DayOfWeek/types';
 import type { Week } from '../types';
 
 /**

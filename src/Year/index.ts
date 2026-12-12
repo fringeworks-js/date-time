@@ -9,6 +9,7 @@ export * from './getRange';
 export * from './isLeapYear';
 export * from './isValid';
 export * from './now';
+export * from './toCalendarDate';
 export * from './toDate';
 export * from './toUtcDate';
 export * from './toYearMonth';

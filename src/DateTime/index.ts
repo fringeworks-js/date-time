@@ -15,5 +15,6 @@ export * from './now';
 export * from './round';
 export * from './toCalendarDate';
 export * from './toDate';
+export * from './toTime';
 export * from './toUtcDate';
 export type * from './types';

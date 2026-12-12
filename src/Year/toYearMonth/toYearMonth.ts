@@ -1,7 +1,7 @@
 import { assertOrdinal, assertYearNumber } from '../../_internal/_fiscal';
-import type { Month } from '../../_internal/_types';
 import { YEAR } from '../../_internal/_year';
 import { fromYearMonthParts } from '../../_internal/_yearMonth';
+import type { Month } from '../../Month/types';
 import type { YearMonth } from '../../YearMonth/types';
 import type { Year } from '../types';
 

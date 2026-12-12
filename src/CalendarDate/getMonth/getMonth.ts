@@ -1,3 +1,4 @@
+import type { Month } from '../../Month/types';
 import { toParts } from '../../_internal/_calendarDate';
 import type { CalendarDate } from '../types';
 
@@ -7,6 +8,6 @@ import type { CalendarDate } from '../types';
  * @param date 日付
  * @returns 月（1〜12）
  */
-export default function getMonth(date: CalendarDate): number {
-  return toParts(date).month;
+export default function getMonth(date: CalendarDate): Month {
+  return toParts(date).month as Month;
 }

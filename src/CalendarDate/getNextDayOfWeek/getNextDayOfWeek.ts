@@ -4,7 +4,7 @@ import {
 } from '../../_internal/_calendarDate';
 import { getDayOfWeek } from '../../_internal/_civil';
 import { normalizeDayOfWeek } from '../../_internal/_dayOfWeek';
-import type { DayOfWeek } from '../../_internal/_types';
+import type { DayOfWeek } from '../../DayOfWeek/types';
 import type { InclusiveOptions } from '../../types';
 import type { CalendarDate } from '../types';
 
