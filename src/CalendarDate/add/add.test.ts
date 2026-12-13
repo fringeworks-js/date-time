@@ -5,8 +5,10 @@ import {
   randomInt,
   randomPlainDate,
 } from '../../../test/random';
+import type { DurationLike as DateTimeDurationLike } from '../../DateTime/add/types';
 import type { CalendarDate } from '../types';
 import add from './add';
+import type { DurationLike } from './types';
 
 const date = (value: string) => value as CalendarDate;
 
@@ -74,5 +76,16 @@ describe('add', () => {
     expect(() => add(date('2026-12-03'), { months: Number.NaN })).toThrow(
       RangeError,
     );
+  });
+
+  it('型に無い単位は型エラーで、実行時は無視する', () => {
+    const mixed = { days: 1, hours: 48 };
+    const dateTimeDuration: DateTimeDurationLike = { days: 1, hours: 48 };
+    // @ts-expect-error 変数を経由しても、型に無い単位（hours）は型エラー
+    expect(add(date('2026-12-03'), mixed)).toBe('2026-12-04');
+    // @ts-expect-error ほかの名前空間の長さの型も、型に無い単位を持てば型エラー
+    expect(add(date('2026-12-03'), dateTimeDuration)).toBe('2026-12-04');
+    const duration: DurationLike = { days: 1 };
+    expect(add(date('2026-12-03'), duration)).toBe('2026-12-04');
   });
 });

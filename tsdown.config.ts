@@ -2,6 +2,7 @@ import createTsdownConfig from '@fringeworks/dev/createTsdownConfig';
 import fs from 'fs';
 import path from 'path';
 import type { UserConfig } from 'tsdown';
+import { fileURLToPath } from 'url';
 
 /**
  * ルートの index で、型と同じ名前で export する名前空間（`export * as YearMonth from './YearMonth';`）
@@ -17,21 +18,38 @@ const DECLARATION_FILES = [
 ] as const;
 
 /**
+ * このパッケージのディレクトリ（ビルドを実行した場所に左右されないよう、設定ファイルの位置から求める）
+ */
+const PACKAGE_DIR = path.dirname(fileURLToPath(import.meta.url));
+
+/**
  * ビルドの結果の型の宣言ファイルに、型と同じ名前の名前空間の export を足す\
  * rolldown-plugin-dts（0.31.0）は、名前空間と同じ名前の型があると、名前空間の再エクスポートを型の宣言ファイルから落とす\
- * JavaScript には名前空間が残るので、型の宣言ファイルだけを直す。すでに名前空間が export されていれば何もしない
+ * JavaScript には名前空間が残るので、型の宣言ファイルだけを直す。すでに名前空間が export されていれば何もしない\
+ * 直せなかったとき（index の書き方が変わって名前空間が見つからない、直したあとも export が無い）はエラーにし、
+ * 名前空間の型が無い dist を公開しないようにする
  * @param outDir 出力先のディレクトリ
  */
 function restoreNamespaceExports(outDir: string) {
-  const source = fs.readFileSync('src/index.ts', 'utf8');
+  const source = fs.readFileSync(
+    path.join(PACKAGE_DIR, 'src/index.ts'),
+    'utf8',
+  );
   const namespaces = [...source.matchAll(NAMESPACE_EXPORT)].map(
     ([, name, dir]) => ({ name: name!, dir: dir! }),
   );
+  if (!namespaces.length) {
+    throw new Error(
+      'No namespace exports (export * as X from "./X";) were found in src/index.ts. Update NAMESPACE_EXPORT in tsdown.config.ts.',
+    );
+  }
+  let found = false;
   for (const { file, extension } of DECLARATION_FILES) {
     const filePath = path.join(outDir, file);
     if (!fs.existsSync(filePath)) {
       continue;
     }
+    found = true;
     let content = fs.readFileSync(filePath, 'utf8');
     const lines = namespaces
       .filter(({ name }) => !_hasNamespaceExport(content, name))
@@ -39,11 +57,23 @@ function restoreNamespaceExports(outDir: string) {
         ({ name, dir }) =>
           `export * as ${name} from "./${dir}/index.${extension}";`,
       );
-    if (!lines.length) {
-      continue;
+    if (lines.length) {
+      content = content.replace(/\n?$/, '\n') + lines.join('\n') + '\n';
+      fs.writeFileSync(filePath, content);
     }
-    content = content.replace(/\n?$/, '\n') + lines.join('\n') + '\n';
-    fs.writeFileSync(filePath, content);
+    const missing = namespaces.filter(
+      ({ name }) => !_hasNamespaceExport(content, name),
+    );
+    if (missing.length) {
+      throw new Error(
+        `${file} does not export the namespaces: ${missing.map(({ name }) => name).join(', ')}.`,
+      );
+    }
+  }
+  if (!found) {
+    throw new Error(
+      `No declaration files (${DECLARATION_FILES.map(({ file }) => file).join(', ')}) were found in ${outDir}.`,
+    );
   }
 }
 

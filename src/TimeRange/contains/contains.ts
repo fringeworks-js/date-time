@@ -1,5 +1,5 @@
 import { DAY_SECONDS } from '../../_internal/_dateTime';
-import { toSecondOfDay } from '../../_internal/_time';
+import { TIME_LENGTH, toSecondOfDay } from '../../_internal/_time';
 import { toExtendedSeconds } from '../../_internal/_timeRange';
 import type { DateTime } from '../../DateTime/types';
 import type { Time } from '../../Time/types';
@@ -17,7 +17,8 @@ export default function contains(
   value: Time | DateTime,
 ): boolean {
   const [start, end] = toExtendedSeconds(range);
-  const seconds = toSecondOfDay(value.length === 8 ? value : value.slice(11));
+  // 日時は末尾の時刻の部分を使う
+  const seconds = toSecondOfDay(value.slice(-TIME_LENGTH));
   return (
     (start <= seconds && seconds < end) ||
     (start <= seconds + DAY_SECONDS && seconds + DAY_SECONDS < end)

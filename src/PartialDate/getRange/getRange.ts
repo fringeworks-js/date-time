@@ -1,5 +1,6 @@
 import { getDaysInMonth } from '../../_internal/_civil';
 import { formatDate } from '../../_internal/_format';
+import { getPartialDatePrecision } from '../../_internal/_partialDate';
 import type { CalendarDate } from '../../CalendarDate/types';
 import type { Bounded as BoundedDateRange } from '../../DateRange/types';
 import type { PartialDate } from '../types';
@@ -12,12 +13,13 @@ import type { PartialDate } from '../types';
  * @returns 日付の範囲
  */
 export default function getRange(partialDate: PartialDate): BoundedDateRange {
-  if (partialDate.length === 10) {
+  const precision = getPartialDatePrecision(partialDate);
+  if (precision === 'day') {
     const date = partialDate as CalendarDate;
     return { start: date, end: date };
   }
   const year = Number(partialDate.slice(0, 4));
-  const isYear = partialDate.length === 4;
+  const isYear = precision === 'year';
   const startMonth = isYear ? 1 : Number(partialDate.slice(5, 7));
   const endMonth = isYear ? 12 : startMonth;
   return {

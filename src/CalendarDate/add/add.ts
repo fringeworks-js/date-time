@@ -6,6 +6,7 @@ import {
 } from '../../_internal/_calendarDate';
 import { getDaysInMonth, toDayNumber } from '../../_internal/_civil';
 import { toInteger } from '../../_internal/_integer';
+import type { NoExtraKeys } from '../../_internal/_types';
 import {
   fromMonthNumberChecked,
   toMonthNumber,
@@ -18,13 +19,13 @@ import type { DurationLike } from './types';
  * 年と月を先に足し、足した先の月に同じ日が無ければ末日にしてから、週と日を足す（Temporal の `add` と同じ）。
  * 1月31日に1か月足すと2月28日（うるう年は29日）になる
  * @param date 日付
- * @param duration 足す長さ（`{ days: 1 }` など）
+ * @param duration 足す長さ（`{ days: 1 }` など）。型に無い単位は型エラーになる（実行時は無視する）
  * @returns 足した日付
  * @throws {RangeError} 整数でない長さを渡した場合や、0001〜9999 年を外れる場合
  */
-export default function add(
+export default function add<D extends DurationLike>(
   date: CalendarDate,
-  duration: DurationLike,
+  duration: NoExtraKeys<D, DurationLike>,
 ): CalendarDate {
   const months =
     toInteger(duration.years, 'years') * 12 +

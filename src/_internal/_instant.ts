@@ -1,4 +1,5 @@
 import type { Instant } from '../Instant/types';
+import { MIN_YEAR } from './_civil';
 import { createOutOfRangeError } from './_errors';
 import { toInstant } from './_wallClock';
 
@@ -48,6 +49,10 @@ const MAX_EPOCH_MILLISECONDS =
  */
 export function isInstant(value: unknown): value is Instant {
   if (typeof value !== 'string' || !INSTANT_PATTERN.test(value)) {
+    return false;
+  }
+  // `Date` は 0000 年も読めるので、年の範囲は別に確かめる（上限は4桁の形で決まる）
+  if (Number(value.slice(0, 4)) < MIN_YEAR) {
     return false;
   }
   const date = new Date(value);

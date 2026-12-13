@@ -7,6 +7,7 @@ import {
   toWallClock,
 } from '../../_internal/_dateTime';
 import { toInteger } from '../../_internal/_integer';
+import type { NoExtraKeys } from '../../_internal/_types';
 import {
   fromMonthNumberChecked,
   toMonthNumber,
@@ -19,13 +20,13 @@ import type { DurationLike } from './types';
  * 年と月を先に足し、足した先の月に同じ日が無ければ末日にしてから、週・日・時・分・秒を足す（Temporal の `add` と同じ）。
  * 日時は壁時計の値なので、1日は常に24時間（夏時間を考えない）。日をまたげば日付に繰り上がる
  * @param dateTime 日時
- * @param duration 足す長さ（`{ hours: 1, minutes: 30 }` など）
+ * @param duration 足す長さ（`{ hours: 1, minutes: 30 }` など）。型に無い単位は型エラーになる（実行時は無視する）
  * @returns 足した日時
  * @throws {RangeError} 整数でない長さを渡した場合や、0001〜9999 年を外れる場合
  */
-export default function add(
+export default function add<D extends DurationLike>(
   dateTime: DateTime,
-  duration: DurationLike,
+  duration: NoExtraKeys<D, DurationLike>,
 ): DateTime {
   const months =
     toInteger(duration.years, 'years') * 12 +

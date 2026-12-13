@@ -1,3 +1,4 @@
+import { getPartialDatePrecision } from '../../_internal/_partialDate';
 import type { PartialDate } from '../types';
 
 /**
@@ -8,8 +9,5 @@ import type { PartialDate } from '../types';
 export default function getPrecision(
   partialDate: PartialDate,
 ): 'year' | 'month' | 'day' {
-  if (partialDate.length === 4) {
-    return 'year';
-  }
-  return partialDate.length === 7 ? 'month' : 'day';
+  return getPartialDatePrecision(partialDate);
 }

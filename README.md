@@ -51,17 +51,81 @@ DateRange.getExclusiveEnd(week); // '2026-12-08'
 
 Each kind of value is a string in an ISO 8601 form, or a number where no string form exists.
 
-| Kind | Example | Kind | Example |
-| --- | --- | --- | --- |
-| `CalendarDate` | `'2026-12-03'` | `Time` | `'20:30:00'` |
-| `YearMonth` | `'2026-12'` | `ExtendedTime` | `'25:30:00'` |
-| `Year` | `2026` | `DateTime` | `'2026-12-03T20:30:00'` |
-| `Week` | `'2026-W49'` | `Instant` | `'2026-12-03T11:30:00.000Z'` |
-| `FiscalYear` | `2026` | `Month` | `12` |
-| `FiscalQuarter` | `'2026-Q3'` | `DayOfWeek` | `4` (Thursday) |
-| `Quarter` | `3` | `MonthDay` | `'12-03'` |
-| `Duration` | `5400` (seconds) | `YearMonthDuration` | `15` (months) |
-| `PartialDate` | `'2026'`, `'2026-12'`, `'2026-12-03'` | Ranges | `{ start, end }` |
+To pick a type, find what you want to represent in the table below. Each type name links to its API section.
+
+| What you want to represent | Type | Example |
+| --- | --- | --- |
+| **Dates and months** | | |
+| A date without a time, such as a due date or a birthday | [`CalendarDate`](#calendardate) | `'2026-12-03'` |
+| A billing month or a monthly total (including months split by a closing day) | [`YearMonth`](#yearmonth) | `'2026-12'` |
+| A year | [`Year`](#year) | `2026` |
+| A weekly total (ISO weeks, starting on Monday) | [`Week`](#week) | `'2026-W49'` |
+| **Fiscal years and quarters** | | |
+| A fiscal year (starting in April, for example) | [`FiscalYear`](#fiscalyear) | `2026` |
+| A quarter of a fiscal year, such as Q3 of fiscal 2026 | [`FiscalQuarter`](#fiscalquarter) | `'2026-Q3'` |
+| A quarter number without a year | [`Quarter`](#quarter) | `3` |
+| **Times and date-times** | | |
+| A time without a date, such as an opening time | [`Time`](#time) | `'20:30:00'` |
+| A time past 24:00, such as the end of a night shift | [`ExtendedTime`](#extendedtime) | `'25:30:00'` |
+| A date and time set by the local clock, such as a meeting or a booking | [`DateTime`](#datetime) | `'2026-12-03T20:30:00'` |
+| The moment something happened, such as a creation time or a log entry | [`Instant`](#instant) | `'2026-12-03T11:30:00.000Z'` |
+| **Repeating values** | | |
+| A month without a year, as in "every December" | [`Month`](#month) | `12` |
+| A day of the week, such as a regular closing day | [`DayOfWeek`](#dayofweek) | `4` (Thursday) |
+| A month and day that comes every year, such as an anniversary reminder | [`MonthDay`](#monthday) | `'12-03'` |
+| **Durations and partial dates** | | |
+| A length of time, such as hours worked | [`Duration`](#duration) | `5400` (seconds) |
+| A length counted in years and months, such as a contract term | [`YearMonthDuration`](#yearmonthduration) | `15` (months) |
+| A date known only to the year or month | [`PartialDate`](#partialdate) | `'2026'`, `'2026-12'`, `'2026-12-03'` |
+| **Ranges** | | |
+| A range of dates, such as a booking or validity period (both ends included) | [`DateRange`](#daterange) | `{ start, end }` |
+| A range of months, as in "April to the next March" | [`YearMonthRange`](#yearmonthrange) | `{ start, end }` |
+| A time slot that repeats every day, such as opening hours | [`TimeRange`](#timerange) | `{ start, end }` |
+| A range of date-times, such as a rental period (end excluded) | [`DateTimeRange`](#datetimerange) | `{ start, end }` |
+
+Some choices are hard to make from the table alone. For each pair below, here is what each type represents and how to choose.
+
+**`DateTime` and `Instant` (date-times)**
+
+- `DateTime` is a date and time as shown on a clock. It has no time zone, so it suits events and bookings set by the local clock, such as "at 20:30 on December 3 in the Tokyo office".
+- `Instant` is a single moment, the same everywhere in the world. It is stored in UTC, so it suits creation times, log entries, and timestamps exchanged with other systems. Convert it to the viewer's local time when you display it.
+- How to choose: use `DateTime` for a future event where the local clock time matters, and `Instant` for a record of something that has happened.
+
+**`CalendarDate` and `DateTime` (dates)**
+
+- `CalendarDate` is a date without a time. Use it for values where only the date matters, such as due dates, birthdays, and holidays.
+- `DateTime` is a date combined with a time. Use it when the time matters too.
+- How to choose: if the time of day means nothing, use `CalendarDate`. Storing a date as midnight in a `DateTime` (`'2026-12-03T00:00:00'`) invites off-by-one-day errors, for example when it is converted to an instant and lands on the previous day.
+
+**`CalendarDate` and `MonthDay` (birthdays and anniversaries)**
+
+- `CalendarDate` is a date with a year. Store a birth date (`'1990-12-03'`) as a `CalendarDate`; it also works for calculating ages (`CalendarDate.getYearsBetween`).
+- `MonthDay` is a month and day without a year (`'12-03'`). It represents a day that comes back every year, as in "every December 3".
+- How to choose: use `CalendarDate` to record the day itself, and `MonthDay` for the month and day used in yearly reminders or displays. `MonthDay.fromCalendarDate` takes the month and day out of a birth date.
+
+**`Year` and `FiscalYear` (years)**
+
+- `Year` is a calendar year, January to December.
+- `FiscalYear` is a fiscal year. It is counted from the month the fiscal year starts (April by default), so by default fiscal 2026 runs from April 2026 to March 2027.
+- How to choose: for work divided by fiscal years, such as accounting, budgets, or school years, use `FiscalYear`. Both are numbers, so the value alone can't tell them apart; keep them apart with variable names and types.
+
+**`Quarter` and `FiscalQuarter` (quarters)**
+
+- `Quarter` is a quarter number without a year (`1` to `4`). Use it when no year is involved, as in "the third quarter of every year".
+- `FiscalQuarter` is a quarter with its fiscal year (`'2026-Q3'`). Use it to point to a specific three months, as in "the third quarter of fiscal 2026".
+- How to choose: for a quarter of a specific fiscal year, use `FiscalQuarter`. Both follow the fiscal year definition (starting in April by default), so the first quarter is April to June. To make January to March the first quarter, pass `startMonth: 1`.
+
+**`Time` and `ExtendedTime` (times)**
+
+- `Time` is a time from 00:00:00 to 23:59:59. Use it for times that fit within one day, such as an opening time or an alarm.
+- `ExtendedTime` is a time that can go past 24:00. Writing the end of a shift from 22:00 to 2:00 the next morning as `'26:00:00'`, it treats a time after midnight as part of the previous day.
+- How to choose: if night shifts or opening hours that cross midnight should belong to the previous day, use `ExtendedTime`. With `Time`, the end (`'02:00:00'`) comes before the start (`'22:00:00'`), so comparing and sorting need special cases.
+
+**`Duration` and `YearMonthDuration` (lengths of time)**
+
+- `Duration` is a length counted in seconds. Use it for lengths expressed in weeks, days, hours, minutes, and seconds, such as hours worked, travel time, race times, or "3 days later". A day counts as 24 hours. Lengths over 24 hours are not carried into days, so "100 hours 5 minutes" stays in hours, minutes, and seconds (`Duration.toParts` splits into days or weeks only when you pass `largestUnit`). For lengths that only go down to minutes, such as hours worked, round them to minutes with `Duration.round` and leave the seconds out when displaying.
+- `YearMonthDuration` is a length counted in months. Use it for lengths counted in years and months, such as a contract term, years of service, or "3 months later".
+- How to choose: use `YearMonthDuration` for anything counted in months or years. Months have 28 to 31 days, so storing a month as seconds (30 days, say) drifts when you add it to a date.
 
 Strings of the same kind sort in time order, so `<`, `===`, and `Array#sort` work without a comparison function. Ranges are plain objects; compare them with `equals`.
 
@@ -736,6 +800,12 @@ relative.format(CalendarDate.getDaysBetween(date, CalendarDate.from('2026-11-30'
 // Durations
 new Intl.DurationFormat('en-US', { style: 'long' }).format(Duration.toParts(5400)); // '1 hour, 30 minutes'
 new Intl.DurationFormat('en-US', { style: 'digital' }).format(Duration.toParts(5400)); // '1:30:00'
+// Lengths over 24 hours are not carried into days
+const total = Duration.from({ hours: 100, minutes: 5 });
+new Intl.DurationFormat('en-US', { style: 'digital' }).format(Duration.toParts(total)); // '100:05:00' (hours, minutes, seconds)
+new Intl.DurationFormat('en-US', { style: 'digital', secondsDisplay: 'auto' }).format(Duration.toParts(total)); // '100:05' (hours and minutes, when seconds are 0)
+new Intl.DurationFormat('en-US', { style: 'long' }).format(Duration.toParts(total)); // '100 hours, 5 minutes'
+Duration.toParts(total, { largestUnit: 'day' }); // { days: 4, hours: 4, minutes: 5, seconds: 0 } (to split into days)
 
 // Kinds that Intl does not have
 const quarter = FiscalQuarter.from('2026-Q3');

@@ -51,17 +51,81 @@ DateRange.getExclusiveEnd(week); // '2026-12-08'
 
 値は種類ごとに ISO 8601 の形式の文字列で表します。決まった文字列の形式がない種類は、数で表します。
 
-| 種類 | 例 | 種類 | 例 |
-| --- | --- | --- | --- |
-| `CalendarDate` | `'2026-12-03'` | `Time` | `'20:30:00'` |
-| `YearMonth` | `'2026-12'` | `ExtendedTime` | `'25:30:00'` |
-| `Year` | `2026` | `DateTime` | `'2026-12-03T20:30:00'` |
-| `Week` | `'2026-W49'` | `Instant` | `'2026-12-03T11:30:00.000Z'` |
-| `FiscalYear` | `2026` | `Month` | `12` |
-| `FiscalQuarter` | `'2026-Q3'` | `DayOfWeek` | `4`（木曜日） |
-| `Quarter` | `3` | `MonthDay` | `'12-03'` |
-| `Duration` | `5400`（秒） | `YearMonthDuration` | `15`（か月） |
-| `PartialDate` | `'2026'`・`'2026-12'`・`'2026-12-03'` | 範囲 | `{ start, end }` |
+どの型を使えばよいかは、次の表で表したいものから選んでください。型の名前を押すと、その型の API の説明に移ります。
+
+| 表したいもの | 使う型 | 例 |
+| --- | --- | --- |
+| **日付と月** | | |
+| 期限日・誕生日など、時刻のない日付 | [`CalendarDate`](#calendardate) | `'2026-12-03'` |
+| 請求月や月ごとの集計（締め日で区切る月も） | [`YearMonth`](#yearmonth) | `'2026-12'` |
+| 年 | [`Year`](#year) | `2026` |
+| 週ごとの集計（月曜日始まりの ISO 週） | [`Week`](#week) | `'2026-W49'` |
+| **年度と四半期** | | |
+| 年度（4月始まりなど） | [`FiscalYear`](#fiscalyear) | `2026` |
+| 年度の四半期（2026年度の第3四半期など） | [`FiscalQuarter`](#fiscalquarter) | `'2026-Q3'` |
+| 年を決めない四半期の番号 | [`Quarter`](#quarter) | `3` |
+| **時刻と日時** | | |
+| 開店時刻など、日付のない時刻 | [`Time`](#time) | `'20:30:00'` |
+| 深夜にまたがる勤務の終わりなど、24時を超える時刻 | [`ExtendedTime`](#extendedtime) | `'25:30:00'` |
+| 会議や予約など、その土地の時計で決まる日時 | [`DateTime`](#datetime) | `'2026-12-03T20:30:00'` |
+| 作成日時やログなど、起きた瞬間の記録 | [`Instant`](#instant) | `'2026-12-03T11:30:00.000Z'` |
+| **くり返す値** | | |
+| 「毎年12月」のような、年のない月 | [`Month`](#month) | `12` |
+| 定休日など、曜日 | [`DayOfWeek`](#dayofweek) | `4`（木曜日） |
+| 記念日の通知など、毎年来る月日 | [`MonthDay`](#monthday) | `'12-03'` |
+| **長さと、精度が分からない日付** | | |
+| 作業時間など、時間の長さ | [`Duration`](#duration) | `5400`（秒） |
+| 契約期間など、年と月で数える長さ | [`YearMonthDuration`](#yearmonthduration) | `15`（か月） |
+| 年や年月までしか分からない日付 | [`PartialDate`](#partialdate) | `'2026'`・`'2026-12'`・`'2026-12-03'` |
+| **範囲** | | |
+| 予約期間・有効期間など、日付の範囲（両端を含む） | [`DateRange`](#daterange) | `{ start, end }` |
+| 「4月〜翌3月」のような、年月の範囲 | [`YearMonthRange`](#yearmonthrange) | `{ start, end }` |
+| 営業時間など、毎日くり返す時間帯 | [`TimeRange`](#timerange) | `{ start, end }` |
+| 貸出時間など、日時の範囲（終わりを含まない） | [`DateTimeRange`](#datetimerange) | `{ start, end }` |
+
+表だけでは決めにくい組み合わせについて、それぞれの型が何を表すかと、どちらを選べばよいかをまとめます。
+
+**`DateTime` と `Instant`（日時）**
+
+- `DateTime` は、時計に表示されるとおりの日付と時刻です。タイムゾーンを持たないので、「12月3日20時半に東京の会議室で」のように、その土地の時計で決まる予定や予約に向いています。
+- `Instant` は、世界中で同じ一点を指す瞬間です。UTC で表すので、データを作った日時やログ、ほかのシステムとやり取りするタイムスタンプに向いています。画面に出すときに、見る人の場所の時刻に変換します。
+- 選び方：これから先の予定で「現地の何時か」が大事なら `DateTime`、もう起きたことの記録なら `Instant` を使います。
+
+**`CalendarDate` と `DateTime`（日付）**
+
+- `CalendarDate` は、時刻を持たない日付です。期限日・誕生日・祝日のように、日付だけに意味がある値に使います。
+- `DateTime` は、日付と時刻の組み合わせです。時刻にも意味がある値に使います。
+- 選び方：時刻に意味がなければ `CalendarDate` を使います。日付を `DateTime` の0時（`'2026-12-03T00:00:00'`）で代わりに持つと、瞬間に変換したときに前の日になるなど、日付がずれる原因になります。
+
+**`CalendarDate` と `MonthDay`（誕生日や記念日）**
+
+- `CalendarDate` は、年を含む日付です。生年月日（`'1990-12-03'`）はこちらで持ちます。年齢の計算（`CalendarDate.getYearsBetween`）にも使えます。
+- `MonthDay` は、年を含まない月日（`'12-03'`）です。「毎年12月3日」のように、毎年くり返す日を表します。
+- 選び方：その日そのものを記録するなら `CalendarDate`、毎年の通知や表示に使う月日なら `MonthDay` を使います。生年月日からは `MonthDay.fromCalendarDate` で月日を取り出せます。
+
+**`Year` と `FiscalYear`（年）**
+
+- `Year` は、1月〜12月の暦の年です。
+- `FiscalYear` は、年度です。年度の始まりの月（デフォルトは4月）から数えるので、デフォルトでは2026年度は2026年4月〜2027年3月です。
+- 選び方：会計・予算・学校のように、年度で区切る業務なら `FiscalYear` を使います。どちらも数で表すので、値だけでは区別できません。変数名や型で区別してください。
+
+**`Quarter` と `FiscalQuarter`（四半期）**
+
+- `Quarter` は、年を含まない四半期の番号（`1`〜`4`）です。「毎年の第3四半期」のように、年を決めずに扱うときに使います。
+- `FiscalQuarter` は、年度を含む四半期（`'2026-Q3'`）です。「2026年度の第3四半期」のように、特定の3か月を指すときに使います。
+- 選び方：特定の年度の四半期なら `FiscalQuarter` を使います。どちらも年度の定義（デフォルトは4月始まり）に従って数えるので、第1四半期は4月〜6月です。1月〜3月を第1四半期にしたいときは、`startMonth: 1` を渡します。
+
+**`Time` と `ExtendedTime`（時刻）**
+
+- `Time` は、0時〜23時59分59秒の時刻です。開店時刻やアラームのように、1日の中に収まる時刻に使います。
+- `ExtendedTime` は、24時を超えて表せる時刻です。夜22時から翌朝2時までの勤務の終わりを `'26:00:00'` と書くように、日付をまたいだ時刻を前の日の続きとして表せます。
+- 選び方：深夜にまたがる勤務や営業時間を、前の日のものとして扱いたいなら `ExtendedTime` を使います。`Time` で持つと、終わり（`'02:00:00'`）が始まり（`'22:00:00'`）より前になり、比べたり並べたりするときに場合分けが要ります。
+
+**`Duration` と `YearMonthDuration`（長さ）**
+
+- `Duration` は、秒で数える長さです。作業時間・所要時間・競技の記録・「3日後」のように、週・日・時・分・秒で表せる長さに使います。1日は24時間として数えます。24時間を超えても日に繰り上げないので、「100時間5分」のような長さも時・分・秒のまま扱えます（`Duration.toParts` は、`largestUnit` を指定したときだけ日や週に分けます）。勤務時間のように分までの長さは `Duration.round` で分単位にそろえ、表示で秒を出さないようにします。
+- `YearMonthDuration` は、月数で数える長さです。契約期間・勤続年数・「3か月後」のように、年と月で数える長さに使います。
+- 選び方：「〇か月」「〇年」で数える長さは `YearMonthDuration` を使います。1か月の日数は28〜31日と決まっていないので、秒（30日分など）にすると、日付に足したときにずれます。
 
 同じ種類の文字列なら、文字列として並べた順がそのまま時間の順になります。そのため `<` や `===`、`Array#sort` を、比較関数を書かずにそのまま使えます。範囲はプレーンなオブジェクトなので、比べるときは `equals` を使います。
 
@@ -738,6 +802,12 @@ relative.format(-1, 'day'); // '昨日'
 new Intl.DurationFormat('ja-JP', { style: 'long' }).format(Duration.toParts(5400)); // '1 時間 30 分'
 new Intl.DurationFormat('ja-JP', { style: 'digital' }).format(Duration.toParts(5400)); // '1:30:00'
 new Intl.DurationFormat('ja-JP', { style: 'long' }).format(YearMonthDuration.toParts(15)); // '1 年 3 か月'
+// 24時間を超えても日に繰り上げない
+const total = Duration.from({ hours: 100, minutes: 5 });
+new Intl.DurationFormat('ja-JP', { style: 'digital' }).format(Duration.toParts(total)); // '100:05:00'（時分秒）
+new Intl.DurationFormat('ja-JP', { style: 'digital', secondsDisplay: 'auto' }).format(Duration.toParts(total)); // '100:05'（時分。秒が 0 のとき）
+new Intl.DurationFormat('ja-JP', { style: 'long' }).format(Duration.toParts(total)); // '100 時間 5 分'
+Duration.toParts(total, { largestUnit: 'day' }); // { days: 4, hours: 4, minutes: 5, seconds: 0 }（日に分けたいとき）
 
 // Intl にない種類は自分で組み立てる
 const quarter = FiscalQuarter.from('2026-Q3');

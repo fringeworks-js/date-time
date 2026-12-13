@@ -57,4 +57,13 @@ describe('between', () => {
       between('20:00:00' as Time, '2026-12-03T20:00:00' as unknown as Time),
     ).toThrow('Expected two Times, two DateTimes or two Instants.');
   });
+
+  it('範囲の外（0000 年）の瞬間は RangeError', () => {
+    expect(() =>
+      between(
+        '0000-06-01T00:00:00.000Z' as Instant,
+        '2026-01-01T00:00:00.000Z' as Instant,
+      ),
+    ).toThrow(RangeError);
+  });
 });

@@ -14,6 +14,12 @@ export const TIME = 'Time';
 export const TIME_EXPECTED = '"HH:MM:SS" (00:00:00-23:59:59)';
 
 /**
+ * 持つ形（`'HH:MM:SS'`）の長さ
+ * 日時（`'YYYY-MM-DDTHH:MM:SS'`）の末尾も同じ長さの時刻なので、時刻か日時かの見分けと、日時の時刻の部分の取り出しに使う
+ */
+export const TIME_LENGTH = 8;
+
+/**
  * 時・分・秒
  */
 export type TimeParts = {

@@ -3,7 +3,7 @@ import {
   toDayNumberOf,
 } from '../../_internal/_calendarDate';
 import { getDayOfWeek } from '../../_internal/_civil';
-import { normalizeDayOfWeek } from '../../_internal/_dayOfWeek';
+import { validateWeekStart } from '../../_internal/_dayOfWeek';
 import type { WeekStartOptions } from '../../types';
 import type { CalendarDate } from '../types';
 
@@ -19,10 +19,7 @@ export default function getStartOfWeek(
   date: CalendarDate,
   options: WeekStartOptions = {},
 ): CalendarDate {
-  const weekStartsOn = normalizeDayOfWeek(
-    options.weekStartsOn ?? 7,
-    'weekStartsOn',
-  );
+  const weekStartsOn = validateWeekStart(options);
   const dayNumber = toDayNumberOf(date);
   const offset = (getDayOfWeek(dayNumber) - weekStartsOn + 7) % 7;
   return fromDayNumberChecked(dayNumber - offset);

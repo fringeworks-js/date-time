@@ -1,7 +1,7 @@
 import { fromDayNumberChecked } from '../../_internal/_calendarDate';
 import { getDayOfWeek } from '../../_internal/_civil';
 import { getRangeDayNumbers } from '../../_internal/_closingDay';
-import { normalizeDayOfWeek } from '../../_internal/_dayOfWeek';
+import { validateWeekStart } from '../../_internal/_dayOfWeek';
 import { createInvalidOptionError } from '../../_internal/_errors';
 import { toYearMonthParts } from '../../_internal/_yearMonth';
 import type { CalendarDate } from '../../CalendarDate/types';
@@ -43,10 +43,7 @@ export default function getWeeks(
       "'date' or 'null'",
     );
   }
-  const weekStartsOn = normalizeDayOfWeek(
-    options.weekStartsOn ?? 7,
-    'weekStartsOn',
-  );
+  const weekStartsOn = validateWeekStart(options);
   const { start, end } = getRangeDayNumbers(
     toYearMonthParts(yearMonth),
     undefined,

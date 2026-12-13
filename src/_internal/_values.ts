@@ -3,6 +3,7 @@ import type { DateTime } from '../DateTime/types';
 import type { YearMonth } from '../YearMonth/types';
 import type { DateParts } from './_civil';
 import type { YearMonthParts } from './_yearMonth';
+import { YEAR_MONTH_LENGTH } from './_yearMonth';
 
 /**
  * `contains` が受け付ける値（細かさの違う、線形の値）
@@ -25,7 +26,7 @@ export type LinearValueParts =
 export function readLinearValue(value: LinearValue): LinearValueParts {
   const year = Number(value.slice(0, 4));
   const month = Number(value.slice(5, 7));
-  if (value.length === 7) {
+  if (value.length === YEAR_MONTH_LENGTH) {
     return { precision: 'month', year, month };
   }
   return { precision: 'day', year, month, day: Number(value.slice(8, 10)) };

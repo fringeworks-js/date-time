@@ -19,6 +19,12 @@ export const YEAR_MONTH_EXPECTED = '"YYYY-MM" (years 0001-9999)';
 const YEAR_MONTH_PATTERN = /^(\d{4})-(\d{2})$/;
 
 /**
+ * 持つ形（`'YYYY-MM'`）の長さ
+ * 年月・日付・日時を受け付ける関数で、年月かを見分けるのに使う（日付・日時はこれより長い）
+ */
+export const YEAR_MONTH_LENGTH = 7;
+
+/**
  * 年・月
  */
 export type YearMonthParts = {

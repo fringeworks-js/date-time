@@ -1,3 +1,4 @@
+import { getPartialDatePrecision } from '../../_internal/_partialDate';
 import type { PartialDate } from '../types';
 
 /**
@@ -8,7 +9,7 @@ import type { PartialDate } from '../types';
 export default function getDayOfMonth(
   partialDate: PartialDate,
 ): number | undefined {
-  return partialDate.length === 10
+  return getPartialDatePrecision(partialDate) === 'day'
     ? Number(partialDate.slice(8, 10))
     : undefined;
 }

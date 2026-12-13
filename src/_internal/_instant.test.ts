@@ -19,4 +19,10 @@ describe('_instant', () => {
   it('実在しない日時は瞬間でない', () => {
     expect(isInstant('2026-02-30T00:00:00.000Z')).toBe(false);
   });
+
+  it('0000 年は瞬間でない（`Date` では読めるが、範囲の外）', () => {
+    expect(isInstant('0000-06-01T00:00:00.000Z')).toBe(false);
+    expect(isInstant('0000-12-31T23:59:59.999Z')).toBe(false);
+    expect(isInstant('0001-01-01T00:00:00.000Z')).toBe(true);
+  });
 });

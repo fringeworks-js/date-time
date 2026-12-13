@@ -26,4 +26,12 @@ describe('add', () => {
       add('2026-12-03T00:00:00.000Z' as Instant, { minutes: 0.5 }),
     ).toThrow(RangeError);
   });
+
+  it('型に無い単位（days）は型エラーで、実行時は無視する', () => {
+    const mixed = { hours: 1, days: 1 };
+    // @ts-expect-error 変数を経由しても、型に無い単位は型エラー
+    expect(add('2026-12-03T00:00:00.000Z' as Instant, mixed)).toBe(
+      '2026-12-03T01:00:00.000Z',
+    );
+  });
 });
