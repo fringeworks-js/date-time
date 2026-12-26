@@ -37,4 +37,9 @@ export type DurationLike = {
    * 秒の数
    */
   seconds?: number;
+
+  /**
+   * ミリ秒の数。足した結果の1秒に満たない分は切り捨てる
+   */
+  milliseconds?: number;
 };

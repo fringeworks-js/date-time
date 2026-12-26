@@ -12,7 +12,7 @@ import type { Step } from './types';
  * @param range 時刻の範囲
  * @param step 刻み（`{ minutes: 30 }` など）
  * @returns 時刻を返す generator
- * @throws {RangeError} 刻みが正の長さでない場合
+ * @throws {RangeError} 刻みが正の長さでない場合や、秒の整数にならない場合
  */
 export default function* iterate(
   range: TimeRange,

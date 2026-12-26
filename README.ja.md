@@ -74,7 +74,7 @@ DateRange.getExclusiveEnd(week); // '2026-12-08'
 | 定休日など、曜日 | [`DayOfWeek`](#dayofweek) | `4`（木曜日） |
 | 記念日の通知など、毎年来る月日 | [`MonthDay`](#monthday) | `'12-03'` |
 | **長さと、精度が分からない日付** | | |
-| 作業時間など、時間の長さ | [`Duration`](#duration) | `5400`（秒） |
+| 作業時間など、時間の長さ | [`Duration`](#duration) | `5400000`（ミリ秒） |
 | 契約期間など、年と月で数える長さ | [`YearMonthDuration`](#yearmonthduration) | `15`（か月） |
 | 年や年月までしか分からない日付 | [`PartialDate`](#partialdate) | `'2026'`・`'2026-12'`・`'2026-12-03'` |
 | **範囲** | | |
@@ -123,9 +123,9 @@ DateRange.getExclusiveEnd(week); // '2026-12-08'
 
 **`Duration` と `YearMonthDuration`（長さ）**
 
-- `Duration` は、秒で数える長さです。作業時間・所要時間・競技の記録・「3日後」のように、週・日・時・分・秒で表せる長さに使います。1日は24時間として数えます。24時間を超えても日に繰り上げないので、「100時間5分」のような長さも時・分・秒のまま扱えます（`Duration.toParts` は、`largestUnit` を指定したときだけ日や週に分けます）。勤務時間のように分までの長さは `Duration.round` で分単位にそろえ、表示で秒を出さないようにします。
+- `Duration` は、ミリ秒で数える長さです。作業時間・所要時間・競技の記録・「3日後」のように、週・日・時・分・秒・ミリ秒で表せる長さに使います。1日は24時間として数えます。24時間を超えても日に繰り上げないので、「100時間5分」のような長さも時・分・秒のまま扱えます（`Duration.toParts` は、`largestUnit` を指定したときだけ日や週に分けます）。競技の「125分30秒」や映画の「142分」のように時にも繰り上げない長さは、`largestUnit` に `'minute'` を指定して取り出します。勤務時間のように分までの長さは `Duration.round` で分単位にそろえ、表示で秒を出さないようにします。
 - `YearMonthDuration` は、月数で数える長さです。契約期間・勤続年数・「3か月後」のように、年と月で数える長さに使います。
-- 選び方：「〇か月」「〇年」で数える長さは `YearMonthDuration` を使います。1か月の日数は28〜31日と決まっていないので、秒（30日分など）にすると、日付に足したときにずれます。
+- 選び方：「〇か月」「〇年」で数える長さは `YearMonthDuration` を使います。1か月の日数は28〜31日と決まっていないので、ミリ秒（30日分など）にすると、日付に足したときにずれます。
 
 同じ種類の文字列なら、文字列として並べた順がそのまま時間の順になります。そのため `<` や `===`、`Array#sort` を、比較関数を書かずにそのまま使えます。範囲はプレーンなオブジェクトなので、比べるときは `equals` を使います。
 
@@ -429,7 +429,7 @@ ISO 8601 の週（月曜日〜日曜日）です。`'YYYY-Www'` の文字列で�
 
 | 関数 | 説明 |
 | --- | --- |
-| `add(time, duration)` | 時・分・秒を足す（24時間で折り返す。負の数で引く） |
+| `add(time, duration)` | 時・分・秒・ミリ秒を足す（24時間で折り返す。負の数で引く。結果の1秒未満は切り捨てる） |
 | `compare(a, b)` | 2つの時刻を比べる |
 | `from(value, options?)` | 文字列やオブジェクトをチェックして、時刻にする |
 | `fromDate(date)` | `Date` のローカルでの時刻を取り出す |
@@ -448,7 +448,7 @@ ISO 8601 の週（月曜日〜日曜日）です。`'YYYY-Www'` の文字列で�
 | 型 | 説明 |
 | --- | --- |
 | `Time.Time` | 時刻（`'20:30:00'`） |
-| `Time.DurationLike` | `add` に渡す量（`{ hours?, minutes?, seconds? }`） |
+| `Time.DurationLike` | `add` に渡す量（`{ hours?, minutes?, seconds?, milliseconds? }`） |
 | `Time.Fields` | `from` に渡せるオブジェクト（`{ hour, minute?, second? }`） |
 | `Time.FromOptions` | `from` のオプション（`timeZone`・`offset`） |
 | `Time.NowOptions` | `now` のオプション（`timeZone`・`smallestUnit`） |
@@ -459,7 +459,7 @@ ISO 8601 の週（月曜日〜日曜日）です。`'YYYY-Www'` の文字列で�
 
 | 関数 | 説明 |
 | --- | --- |
-| `add(extendedTime, duration)` | 時・分・秒を足す（負の数で引く） |
+| `add(extendedTime, duration)` | 時・分・秒・ミリ秒を足す（負の数で引く。結果の1秒未満は切り捨てる） |
 | `compare(a, b)` | 2つの時刻を比べる |
 | `from(value)` | 文字列やオブジェクトをチェックして、24時を超えられる時刻にする |
 | `fromDateTime(dateTime, date)` | 日時を、基準日の0時から数えた時刻にする |
@@ -475,7 +475,7 @@ ISO 8601 の週（月曜日〜日曜日）です。`'YYYY-Www'` の文字列で�
 | 型 | 説明 |
 | --- | --- |
 | `ExtendedTime.ExtendedTime` | 24時を超えられる時刻（`'25:30:00'`。`'47:59:59'` まで） |
-| `ExtendedTime.DurationLike` | `add` に渡す量（`{ hours?, minutes?, seconds? }`） |
+| `ExtendedTime.DurationLike` | `add` に渡す量（`{ hours?, minutes?, seconds?, milliseconds? }`） |
 | `ExtendedTime.Fields` | `from` に渡せるオブジェクト（`{ hour, minute?, second? }`） |
 | `ExtendedTime.FromTimeOptions` | `fromTime` のオプション（`dayStartHour`） |
 
@@ -485,7 +485,7 @@ ISO 8601 の週（月曜日〜日曜日）です。`'YYYY-Www'` の文字列で�
 
 | 関数 | 説明 |
 | --- | --- |
-| `add(dateTime, duration)` | 長さを足す（負の数で引く） |
+| `add(dateTime, duration)` | 長さを足す（負の数で引く。結果の1秒未満は切り捨てる） |
 | `compare(a, b)` | 2つの日時を比べる |
 | `from(value, options?)` | 文字列やオブジェクトをチェックして、日時にする |
 | `fromDate(date, options?)` | `Date`（瞬間）を、ある場所の時計が示す日時として読む |
@@ -508,7 +508,7 @@ ISO 8601 の週（月曜日〜日曜日）です。`'YYYY-Www'` の文字列で�
 | 型 | 説明 |
 | --- | --- |
 | `DateTime.DateTime` | 時計の表示どおりの日時（`'2026-12-03T20:30:00'`） |
-| `DateTime.DurationLike` | `add` に渡す量（`{ years?, months?, weeks?, days?, hours?, minutes?, seconds? }`） |
+| `DateTime.DurationLike` | `add` に渡す量（`{ years?, months?, weeks?, days?, hours?, minutes?, seconds?, milliseconds? }`） |
 | `DateTime.Fields` | `from` に渡せるオブジェクト（`{ year, month, day, hour?, minute?, second? }`） |
 | `DateTime.FromOptions` | `from` のオプション（`timeZone`・`offset`） |
 | `DateTime.NowOptions` | `now` のオプション（`timeZone`・`smallestUnit`） |
@@ -611,24 +611,26 @@ ISO 8601 の週（月曜日〜日曜日）です。`'YYYY-Www'` の文字列で�
 
 #### `Duration`
 
-時間の長さです。秒の整数で表します。1日は24時間として数えます。
+時間の長さです。ミリ秒の整数で表します。1日は24時間として数えます。時刻や日時に足すときは、`Time.add(time, { milliseconds: duration })` のように渡します。
 
 | 関数 | 説明 |
 | --- | --- |
-| `between(start, end)` | 2つの時刻・日時・瞬間の差（秒。`end - start`） |
+| `between(start, end)` | 2つの時刻・日時・瞬間の差（ミリ秒。`end - start`） |
 | `compare(a, b)` | 2つの長さを比べる |
-| `from(value)` | 数・文字列・オブジェクトをチェックして、長さ（秒の整数）にする |
+| `from(value)` | 数・文字列・オブジェクトをチェックして、長さ（ミリ秒の整数）にする。1ミリ秒より細かい値は切り捨てる |
 | `isValid(value)` | 長さ（安全な整数。負の数も可）かどうか |
-| `round(duration, options)` | 時・分・秒の単位で丸める（勤務時間を15分単位で切り捨てるなど） |
-| `toIsoString(duration)` | ISO 8601 の期間の文字列にする（`5400` なら `'PT1H30M'`） |
-| `toParts(duration, options?)` | 週・日・時・分・秒に分ける |
+| `round(duration, options)` | 時・分・秒・ミリ秒の単位で丸める（勤務時間を15分単位で切り捨てる、記録を1/100秒単位にするなど） |
+| `toIsoString(duration)` | ISO 8601 の期間の文字列にする（`5400000` なら `'PT1H30M'`、`9580` なら `'PT9.58S'`） |
+| `toParts(duration, options?)` | 週・日・時・分・秒・ミリ秒に分ける（いちばん大きい単位は `largestUnit` で選び、デフォルトは時） |
 
 | 型 | 説明 |
 | --- | --- |
-| `Duration.Duration` | 時間の長さ（秒の整数） |
-| `Duration.Fields` | `from` に渡せるオブジェクト（`{ weeks?, days?, hours?, minutes?, seconds? }`、Temporal の `Duration`） |
+| `Duration.Duration` | 時間の長さ（ミリ秒の整数） |
+| `Duration.Fields` | `from` に渡せるオブジェクト（`{ weeks?, days?, hours?, minutes?, seconds?, milliseconds? }`、Temporal の `Duration`） |
+| `Duration.LargestUnit` | `toParts` のいちばん大きい単位（`'millisecond'`・`'second'`・`'minute'`・`'hour'`・`'day'`・`'week'`） |
+| `Duration.RoundOptions` | `round` のオプション（共通の `RoundOptions` の `unit` に `'millisecond'` を足したもの） |
 | `Duration.ToPartsOptions` | `toParts` のオプション（`largestUnit`） |
-| `Duration.Parts` | `toParts` の結果 |
+| `Duration.Parts` | `toParts` の結果（`largestUnit` より大きい単位は持たない） |
 
 #### `YearMonthDuration`
 
@@ -731,7 +733,7 @@ ISO 8601 の週（月曜日〜日曜日）です。`'YYYY-Www'` の文字列で�
 | `crossesMidnight(range)` | 日付をまたぐかどうか |
 | `equals(a, b)` | 2つの範囲の値が同じか |
 | `from(value, options?)` | オブジェクトをチェックして、時刻の範囲にする |
-| `getDuration(range)` | 長さ（秒。22:00〜02:00 なら4時間で 14400） |
+| `getDuration(range)` | 長さ（ミリ秒。22:00〜02:00 なら4時間で 14400000） |
 | `isValid(value)` | `{ start, end }` の形で、どちらも時刻か `null` か |
 | `iterate(range, step)` | 一定の間隔で時刻を順に返す（終わりは含まない） |
 | `overlaps(a, b)` | 2つの範囲が重なるか（端が接しているだけなら重ならない） |
@@ -743,7 +745,7 @@ ISO 8601 の週（月曜日〜日曜日）です。`'YYYY-Www'` の文字列で�
 | `TimeRange.TimeRange` | 毎日くり返す時間帯（`{ start, end }`。終わりは含まず、終わりが始まりと同じか前なら日付をまたぐ） |
 | `TimeRange.Extended` | 24時を超える時刻で表した範囲（`toExtended` が返す） |
 | `TimeRange.Fields` | `from` に渡せるオブジェクト |
-| `TimeRange.Step` | `iterate` の間隔（`{ hours?, minutes?, seconds? }`） |
+| `TimeRange.Step` | `iterate` の間隔（`{ hours?, minutes?, seconds?, milliseconds? }`）。`Duration` は `milliseconds` で渡す（1000 の倍数だけ） |
 
 #### `DateTimeRange`
 
@@ -755,8 +757,8 @@ ISO 8601 の週（月曜日〜日曜日）です。`'YYYY-Www'` の文字列で�
 | `contains(range, dateTime)` | 日時が範囲に入っているか（終わりは含まない） |
 | `equals(a, b)` | 2つの範囲が等しいか（範囲はオブジェクトなので `===` では比べられない） |
 | `from(value, options?)` | オブジェクトや ISO 8601 の期間の文字列をチェックして、日時の範囲にする |
-| `getDuration(range)` | 長さ（秒） |
-| `getDurationInTimeRange(range, timeRange)` | 範囲のうち、毎日の時間帯に当たる部分の長さ（秒）。シフトのうち深夜の時間など |
+| `getDuration(range)` | 長さ（ミリ秒） |
+| `getDurationInTimeRange(range, timeRange)` | 範囲のうち、毎日の時間帯に当たる部分の長さ（ミリ秒）。シフトのうち深夜の時間など |
 | `getIntersection(a, b)` | 2つの範囲が重なる部分 |
 | `isValid(value)` | `{ start, end }` の形で、どちらも日時か `null`、かつ `start <= end` か |
 | `iterate(range, step)` | 一定の間隔で日時を順に返す（終わりは含まない） |
@@ -770,7 +772,7 @@ ISO 8601 の週（月曜日〜日曜日）です。`'YYYY-Www'` の文字列で�
 | `DateTimeRange.DateTimeRange` | 日時の範囲（`{ start, end }`。終わりを含まない。端を `null` にすると限りのない範囲） |
 | `DateTimeRange.Bounded` | 必ず両端がある日時の範囲 |
 | `DateTimeRange.Fields` | `from` に渡せるオブジェクト |
-| `DateTimeRange.Step` | `iterate` の間隔（`{ weeks?, days?, hours?, minutes?, seconds? }`） |
+| `DateTimeRange.Step` | `iterate` の間隔（`{ weeks?, days?, hours?, minutes?, seconds?, milliseconds? }`）。`Duration` は `milliseconds` で渡す（1000 の倍数だけ） |
 | `DateTimeRange.SplitByDateOptions` | `splitByDate` のオプション（`dayStartHour`） |
 | `DateTimeRange.DatePart` | `splitByDate` が返す配列の要素（`{ date, range }`） |
 
@@ -799,15 +801,22 @@ relative.format(CalendarDate.getDaysBetween(date, CalendarDate.from('2026-11-30'
 relative.format(-1, 'day'); // '昨日'
 
 // 長さ
-new Intl.DurationFormat('ja-JP', { style: 'long' }).format(Duration.toParts(5400)); // '1 時間 30 分'
-new Intl.DurationFormat('ja-JP', { style: 'digital' }).format(Duration.toParts(5400)); // '1:30:00'
+new Intl.DurationFormat('ja-JP', { style: 'long' }).format(Duration.toParts(5400000)); // '1 時間 30 分'
+new Intl.DurationFormat('ja-JP', { style: 'digital' }).format(Duration.toParts(5400000)); // '1:30:00'
 new Intl.DurationFormat('ja-JP', { style: 'long' }).format(YearMonthDuration.toParts(15)); // '1 年 3 か月'
 // 24時間を超えても日に繰り上げない
 const total = Duration.from({ hours: 100, minutes: 5 });
 new Intl.DurationFormat('ja-JP', { style: 'digital' }).format(Duration.toParts(total)); // '100:05:00'（時分秒）
 new Intl.DurationFormat('ja-JP', { style: 'digital', secondsDisplay: 'auto' }).format(Duration.toParts(total)); // '100:05'（時分。秒が 0 のとき）
 new Intl.DurationFormat('ja-JP', { style: 'long' }).format(Duration.toParts(total)); // '100 時間 5 分'
-Duration.toParts(total, { largestUnit: 'day' }); // { days: 4, hours: 4, minutes: 5, seconds: 0 }（日に分けたいとき）
+Duration.toParts(total, { largestUnit: 'day' }); // { days: 4, hours: 4, minutes: 5, seconds: 0, milliseconds: 0 }（日に分けたいとき）
+// 時に繰り上げない
+const elapsed = Duration.toParts(Duration.from({ minutes: 125, seconds: 30 }), { largestUnit: 'minute' }); // { minutes: 125, seconds: 30, milliseconds: 0 }
+new Intl.DurationFormat('ja-JP', { style: 'digital', hoursDisplay: 'auto' }).format(elapsed); // '125:30'
+new Intl.DurationFormat('ja-JP', { style: 'long' }).format(elapsed); // '125 分 30 秒'
+// 1秒より細かい記録
+const record = Duration.toParts(Duration.from('PT9.58S'), { largestUnit: 'second' }); // { seconds: 9, milliseconds: 580 }
+new Intl.DurationFormat('ja-JP', { style: 'digital', hoursDisplay: 'auto', fractionalDigits: 2 }).format(record); // '00:09.58'
 
 // Intl にない種類は自分で組み立てる
 const quarter = FiscalQuarter.from('2026-Q3');

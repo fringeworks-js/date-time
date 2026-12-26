@@ -27,6 +27,16 @@ describe('add', () => {
     ).toBe('2026-12-03T20:00:00');
   });
 
+  it('ミリ秒を足し、結果の1秒に満たない分は切り捨てる', () => {
+    expect(add(dateTime('2026-12-03T20:30:00'), { milliseconds: 5_400_000 })).toBe('2026-12-03T22:00:00');
+    expect(add(dateTime('2026-12-03T20:30:00'), { milliseconds: 1999 })).toBe('2026-12-03T20:30:01');
+    // 20:29:59.999 の秒までは 20:29:59
+    expect(add(dateTime('2026-12-03T20:30:00'), { milliseconds: -1 })).toBe('2026-12-03T20:29:59');
+    expect(() => add(dateTime('2026-12-03T20:30:00'), { milliseconds: 0.5 })).toThrow(
+      RangeError,
+    );
+  });
+
   it('範囲を外れたら RangeError', () => {
     expect(() => add(dateTime('9999-12-31T23:59:59'), { seconds: 1 })).toThrow(
       'The resulting DateTime is out of range.',

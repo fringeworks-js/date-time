@@ -7,8 +7,8 @@ import between from './between';
 
 describe('between', () => {
   it('時刻の差（日をまたがない）', () => {
-    expect(between('20:00:00' as Time, '21:30:00' as Time)).toBe(5400);
-    expect(between('23:00:00' as Time, '01:00:00' as Time)).toBe(-79_200);
+    expect(between('20:00:00' as Time, '21:30:00' as Time)).toBe(5_400_000);
+    expect(between('23:00:00' as Time, '01:00:00' as Time)).toBe(-79_200_000);
   });
 
   it('日時の差', () => {
@@ -17,28 +17,28 @@ describe('between', () => {
         '2026-12-03T22:00:00' as DateTime,
         '2026-12-04T06:30:00' as DateTime,
       ),
-    ).toBe(30_600);
+    ).toBe(30_600_000);
   });
 
-  it('瞬間の差は 0 の方へ秒に切り捨てる', () => {
+  it('瞬間の差はミリ秒まで求める', () => {
     expect(
       between(
         '2026-12-03T11:30:00.000Z' as Instant,
         '2026-12-03T11:30:01.999Z' as Instant,
       ),
-    ).toBe(1);
+    ).toBe(1999);
     expect(
       between(
         '2026-12-03T11:30:01.999Z' as Instant,
         '2026-12-03T11:30:00.000Z' as Instant,
       ),
-    ).toBe(-1);
+    ).toBe(-1999);
     expect(
       between(
         '2026-12-03T11:30:00.500Z' as Instant,
         '2026-12-03T11:30:00.000Z' as Instant,
       ),
-    ).toBe(0);
+    ).toBe(-500);
   });
 
   it('日時の差が Temporal の until と同じ（抜き取り）', () => {
@@ -48,7 +48,7 @@ describe('between', () => {
       const end = randomPlainDateTime(random);
       expect(
         between(start.toString() as DateTime, end.toString() as DateTime),
-      ).toBe(start.until(end).total('seconds'));
+      ).toBe(start.until(end).total('milliseconds'));
     }
   });
 

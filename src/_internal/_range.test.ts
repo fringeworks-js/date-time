@@ -79,6 +79,18 @@ describe('_range', () => {
     const keys = { hours: 3600, minutes: 60 };
     expect(toStepSeconds({ hours: 1, minutes: 30 }, keys)).toBe(5400);
     expect(toStepSeconds({ hours: 1, minutes: -30 }, keys)).toBe(1800);
+    expect(toStepSeconds({ milliseconds: 5_400_000 }, keys)).toBe(5400);
+    expect(toStepSeconds({ hours: 1, milliseconds: -60_000 }, keys)).toBe(3540);
+    expect(() => toStepSeconds({ milliseconds: 1500 }, keys)).toThrow(
+      RangeError,
+    );
+    expect(() => toStepSeconds({ hours: 1, milliseconds: 0.5 }, keys)).toThrow(
+      RangeError,
+    );
+    expect(() => toStepSeconds({ milliseconds: 0 }, keys)).toThrow(RangeError);
+    expect(() => toStepSeconds({ milliseconds: -1000 }, keys)).toThrow(
+      RangeError,
+    );
     expect(() => toStepSeconds({}, keys)).toThrow(RangeError);
     expect(() => toStepSeconds({ minutes: 0 }, keys)).toThrow(RangeError);
     expect(() => toStepSeconds({ minutes: 1.5 }, keys)).toThrow(RangeError);

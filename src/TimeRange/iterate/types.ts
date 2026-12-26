@@ -17,4 +17,9 @@ export type Step = {
    * 秒の数
    */
   seconds?: number;
+
+  /**
+   * ミリ秒の数。`Duration` を渡すときに使う。秒までの値を返すので、1000 の倍数にする
+   */
+  milliseconds?: number;
 };

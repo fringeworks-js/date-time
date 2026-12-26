@@ -20,6 +20,7 @@ import type { DurationLike } from './types';
  * 年と月を先に足し、足した先の月に同じ日が無ければ末日にしてから、週・日・時・分・秒を足す（Temporal の `add` と同じ）。
  * 日時は壁時計の値なので、1日は常に24時間（夏時間を考えない）。日をまたげば日付に繰り上がる
  * @param dateTime 日時
+ * ミリ秒も足せる（`Duration` は `{ milliseconds: d }` で渡す）。足した結果の1秒に満たない分は切り捨てる
  * @param duration 足す長さ（`{ hours: 1, minutes: 30 }` など）。型に無い単位は型エラーになる（実行時は無視する）
  * @returns 足した日時
  * @throws {RangeError} 整数でない長さを渡した場合や、0001〜9999 年を外れる場合
@@ -37,7 +38,9 @@ export default function add<D extends DurationLike>(
       DAY_SECONDS +
     toInteger(duration.hours, 'hours') * 3600 +
     toInteger(duration.minutes, 'minutes') * 60 +
-    toInteger(duration.seconds, 'seconds');
+    toInteger(duration.seconds, 'seconds') +
+    // 値は秒までなので、足した結果の1秒に満たない分を切り捨てる
+    Math.floor(toInteger(duration.milliseconds, 'milliseconds') / 1000);
   const wallClock = toWallClock(dateTime);
   if (months !== 0) {
     const { year, month } = fromMonthNumberChecked(

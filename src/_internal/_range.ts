@@ -229,9 +229,9 @@ export function equalsRanges(a: StringRange, b: StringRange): boolean {
 }
 
 /**
- * `iterate` の刻みを秒にする（0 以下は `RangeError`）
- * @param step 刻み
- * @param keys 受け付ける単位と、その秒の数
+ * `iterate` の刻みを秒にする（0 以下や、秒の整数にならない長さは `RangeError`）
+ * @param step 刻み。`milliseconds` はいつも受け付ける（`Duration` を渡せるように）
+ * @param keys そのほかに受け付ける単位と、その秒の数
  */
 export function toStepSeconds(
   step: Record<string, number | undefined>,
@@ -253,6 +253,18 @@ export function toStepSeconds(
       }
       seconds += value * unit;
     }
+  }
+  const { milliseconds } = step;
+  if (milliseconds !== undefined) {
+    // ほかの単位は秒の整数なので、合計が秒の整数になるかはミリ秒だけで決まる
+    if (!Number.isSafeInteger(milliseconds) || milliseconds % 1000 !== 0) {
+      throw createInvalidValueError(
+        'milliseconds',
+        milliseconds,
+        'a multiple of 1000 (steps are in whole seconds)',
+      );
+    }
+    seconds += milliseconds / 1000;
   }
   if (seconds <= 0) {
     throw createInvalidValueError('step', step, 'a positive length');

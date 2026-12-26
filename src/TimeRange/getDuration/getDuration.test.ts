@@ -3,13 +3,13 @@ import { minuteRange, naiveMinutes } from '../../../test/timeRange';
 import getDuration from './getDuration';
 
 describe('getDuration', () => {
-  it('長さ（秒）', () => {
-    expect(getDuration(minuteRange(22 * 60, 2 * 60))).toBe(4 * 3600);
-    expect(getDuration(minuteRange(9 * 60, 9 * 60))).toBe(86_400);
-    expect(getDuration(minuteRange(null, 9 * 60))).toBe(9 * 3600);
-    expect(getDuration(minuteRange(22 * 60, null))).toBe(2 * 3600);
+  it('長さ（ミリ秒）', () => {
+    expect(getDuration(minuteRange(22 * 60, 2 * 60))).toBe(4 * 3_600_000);
+    expect(getDuration(minuteRange(9 * 60, 9 * 60))).toBe(86_400_000);
+    expect(getDuration(minuteRange(null, 9 * 60))).toBe(9 * 3_600_000);
+    expect(getDuration(minuteRange(22 * 60, null))).toBe(2 * 3_600_000);
     expect(getDuration({ start: '09:00:00', end: '09:00:30' } as never)).toBe(
-      30,
+      30_000,
     );
   });
 
@@ -21,7 +21,7 @@ describe('getDuration', () => {
         randomInt(random, 0, 1439),
       );
       const minutes = naiveMinutes(range).filter(Boolean).length;
-      expect(getDuration(range)).toBe(minutes * 60);
+      expect(getDuration(range)).toBe(minutes * 60_000);
     }
   });
 });

@@ -1,6 +1,6 @@
 /**
  * 長さにできるオブジェクト
- * Temporal の `Duration` もそのまま渡せる（年・月が 0 でなければ `RangeError`、1秒より細かい値は切り捨てる）
+ * Temporal の `Duration` もそのまま渡せる（年・月が 0 でなければ `RangeError`、1ミリ秒より細かい値は切り捨てる）
  */
 export type Fields = {
   /**
@@ -29,17 +29,17 @@ export type Fields = {
   seconds?: number;
 
   /**
-   * ミリ秒の数（秒より細かい部分は切り捨てる）
+   * ミリ秒の数
    */
   milliseconds?: number;
 
   /**
-   * マイクロ秒の数（秒より細かい部分は切り捨てる）
+   * マイクロ秒の数（ミリ秒より細かい部分は切り捨てる）
    */
   microseconds?: number;
 
   /**
-   * ナノ秒の数（秒より細かい部分は切り捨てる）
+   * ナノ秒の数（ミリ秒より細かい部分は切り捨てる）
    */
   nanoseconds?: number;
 

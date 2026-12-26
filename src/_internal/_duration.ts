@@ -32,7 +32,11 @@ export type IsoDurationFields = {
   minutes: bigint;
   seconds: bigint;
   /**
-   * 1秒より細かい値があるか
+   * 秒の小数のうち、ミリ秒の部分（1ミリ秒より細かい値は切り捨てる）
+   */
+  milliseconds: bigint;
+  /**
+   * 秒に小数があるか
    */
   hasFraction: boolean;
 };
@@ -59,6 +63,7 @@ export function readIsoDuration(value: string): IsoDurationFields | undefined {
     hours: toBigInt(h),
     minutes: toBigInt(mi),
     seconds: toBigInt(s),
+    milliseconds: toBigInt(fraction?.slice(0, 3).padEnd(3, '0')),
     hasFraction: fraction !== undefined,
   };
 }

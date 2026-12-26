@@ -1,4 +1,5 @@
 import { minuteRange } from '../../../test/timeRange';
+import durationFrom from '../../Duration/from';
 import iterate from './iterate';
 
 describe('iterate', () => {
@@ -20,6 +21,20 @@ describe('iterate', () => {
     ]);
     expect([...iterate(minuteRange(null, null), { hours: 6 })]).toHaveLength(4);
     expect([...iterate(minuteRange(0, 0), { seconds: 3600 })]).toHaveLength(24);
+  });
+
+  it('Duration を milliseconds で渡せる', () => {
+    const milliseconds = durationFrom({ minutes: 30 });
+    expect([...iterate(minuteRange(540, 600), { milliseconds })]).toEqual([
+      '09:00:00',
+      '09:30:00',
+    ]);
+  });
+
+  it('刻みが秒の整数でなければ RangeError', () => {
+    expect(() =>
+      iterate(minuteRange(0, 60), { milliseconds: 1500 }).next(),
+    ).toThrow(RangeError);
   });
 
   it('刻みが正の長さでなければ RangeError', () => {

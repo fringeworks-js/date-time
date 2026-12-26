@@ -6,12 +6,12 @@ import type { TimeRange } from '../../TimeRange/types';
 import type { DateTimeRange } from '../types';
 
 /**
- * 範囲のうち、毎日の時間帯（時刻の範囲）に当たる長さ（秒）
+ * 範囲のうち、毎日の時間帯（時刻の範囲）に当たる長さ（ミリ秒）
  * 「シフトのうち深夜（22:00〜05:00）に当たる時間」に使う。
- * `2026-12-03T20:00:00`〜`2026-12-04T06:00:00` と 22:00〜05:00 なら7時間（25200）
+ * `2026-12-03T20:00:00`〜`2026-12-04T06:00:00` と 22:00〜05:00 なら7時間（25200000）
  * @param range 日時の範囲
  * @param timeRange 毎日の時間帯
- * @returns 長さ（秒）
+ * @returns 長さ（ミリ秒）
  * @throws {RangeError} 開いた範囲の場合
  */
 export default function getDurationInTimeRange(
@@ -32,5 +32,5 @@ export default function getDurationInTimeRange(
       total += overlap;
     }
   }
-  return total;
+  return total * 1000;
 }

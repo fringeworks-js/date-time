@@ -74,7 +74,7 @@ To pick a type, find what you want to represent in the table below. Each type na
 | A day of the week, such as a regular closing day | [`DayOfWeek`](#dayofweek) | `4` (Thursday) |
 | A month and day that comes every year, such as an anniversary reminder | [`MonthDay`](#monthday) | `'12-03'` |
 | **Durations and partial dates** | | |
-| A length of time, such as hours worked | [`Duration`](#duration) | `5400` (seconds) |
+| A length of time, such as hours worked | [`Duration`](#duration) | `5400000` (milliseconds) |
 | A length counted in years and months, such as a contract term | [`YearMonthDuration`](#yearmonthduration) | `15` (months) |
 | A date known only to the year or month | [`PartialDate`](#partialdate) | `'2026'`, `'2026-12'`, `'2026-12-03'` |
 | **Ranges** | | |
@@ -123,9 +123,9 @@ Some choices are hard to make from the table alone. For each pair below, here is
 
 **`Duration` and `YearMonthDuration` (lengths of time)**
 
-- `Duration` is a length counted in seconds. Use it for lengths expressed in weeks, days, hours, minutes, and seconds, such as hours worked, travel time, race times, or "3 days later". A day counts as 24 hours. Lengths over 24 hours are not carried into days, so "100 hours 5 minutes" stays in hours, minutes, and seconds (`Duration.toParts` splits into days or weeks only when you pass `largestUnit`). For lengths that only go down to minutes, such as hours worked, round them to minutes with `Duration.round` and leave the seconds out when displaying.
+- `Duration` is a length counted in milliseconds. Use it for lengths expressed in weeks, days, hours, minutes, seconds, and milliseconds, such as hours worked, travel time, race times, or "3 days later". A day counts as 24 hours. Lengths over 24 hours are not carried into days, so "100 hours 5 minutes" stays in hours, minutes, and seconds (`Duration.toParts` splits into days or weeks only when you pass `largestUnit`). For lengths that are not carried into hours either, such as a match clock of "125 minutes 30 seconds" or a 142-minute movie, pass `'minute'` as `largestUnit`. For lengths that only go down to minutes, such as hours worked, round them to minutes with `Duration.round` and leave the seconds out when displaying.
 - `YearMonthDuration` is a length counted in months. Use it for lengths counted in years and months, such as a contract term, years of service, or "3 months later".
-- How to choose: use `YearMonthDuration` for anything counted in months or years. Months have 28 to 31 days, so storing a month as seconds (30 days, say) drifts when you add it to a date.
+- How to choose: use `YearMonthDuration` for anything counted in months or years. Months have 28 to 31 days, so storing a month as milliseconds (30 days, say) drifts when you add it to a date.
 
 Strings of the same kind sort in time order, so `<`, `===`, and `Array#sort` work without a comparison function. Ranges are plain objects; compare them with `equals`.
 
@@ -429,7 +429,7 @@ A time of day, as `'HH:MM:SS'` (to the second).
 
 | Function | Description |
 | --- | --- |
-| `add(time, duration)` | Adds hours, minutes, and seconds, wrapping at 24 hours (negative numbers subtract) |
+| `add(time, duration)` | Adds hours, minutes, seconds, and milliseconds, wrapping at 24 hours (negative numbers subtract; a fraction of a second in the result is dropped) |
 | `compare(a, b)` | Compares two times |
 | `from(value, options?)` | Validates a string or an object and makes a time |
 | `fromDate(date)` | The local time of a `Date` |
@@ -448,7 +448,7 @@ A time of day, as `'HH:MM:SS'` (to the second).
 | Type | Description |
 | --- | --- |
 | `Time.Time` | A time of day (`'20:30:00'`) |
-| `Time.DurationLike` | The amount `add` takes (`{ hours?, minutes?, seconds? }`) |
+| `Time.DurationLike` | The amount `add` takes (`{ hours?, minutes?, seconds?, milliseconds? }`) |
 | `Time.Fields` | The object `from` takes (`{ hour, minute?, second? }`) |
 | `Time.FromOptions` | Options of `from` (`timeZone`, `offset`) |
 | `Time.NowOptions` | Options of `now` (`timeZone`, `smallestUnit`) |
@@ -459,7 +459,7 @@ A time that goes past 24:00, such as `'25:30:00'` for 1:30 the next morning, cou
 
 | Function | Description |
 | --- | --- |
-| `add(extendedTime, duration)` | Adds hours, minutes, and seconds (negative numbers subtract) |
+| `add(extendedTime, duration)` | Adds hours, minutes, seconds, and milliseconds (negative numbers subtract; a fraction of a second in the result is dropped) |
 | `compare(a, b)` | Compares two extended times |
 | `from(value)` | Validates a string or an object and makes an extended time |
 | `fromDateTime(dateTime, date)` | A date-time as the time counted from midnight of a base date |
@@ -475,7 +475,7 @@ A time that goes past 24:00, such as `'25:30:00'` for 1:30 the next morning, cou
 | Type | Description |
 | --- | --- |
 | `ExtendedTime.ExtendedTime` | A time that can go past 24:00 (`'25:30:00'`, up to `'47:59:59'`) |
-| `ExtendedTime.DurationLike` | The amount `add` takes (`{ hours?, minutes?, seconds? }`) |
+| `ExtendedTime.DurationLike` | The amount `add` takes (`{ hours?, minutes?, seconds?, milliseconds? }`) |
 | `ExtendedTime.Fields` | The object `from` takes (`{ hour, minute?, second? }`) |
 | `ExtendedTime.FromTimeOptions` | Options of `fromTime` (`dayStartHour`) |
 
@@ -485,7 +485,7 @@ A wall-clock date-time without a time zone, as `'YYYY-MM-DDTHH:MM:SS'`. Conversi
 
 | Function | Description |
 | --- | --- |
-| `add(dateTime, duration)` | Adds a duration to a date-time (negative numbers subtract) |
+| `add(dateTime, duration)` | Adds a duration to a date-time (negative numbers subtract; a fraction of a second in the result is dropped) |
 | `compare(a, b)` | Compares two date-times |
 | `from(value, options?)` | Validates a string or an object and makes a date-time |
 | `fromDate(date, options?)` | Reads a `Date` (an instant) as the wall-clock date-time of a place |
@@ -508,7 +508,7 @@ A wall-clock date-time without a time zone, as `'YYYY-MM-DDTHH:MM:SS'`. Conversi
 | Type | Description |
 | --- | --- |
 | `DateTime.DateTime` | A wall-clock date-time (`'2026-12-03T20:30:00'`) |
-| `DateTime.DurationLike` | The amount `add` takes (`{ years?, months?, weeks?, days?, hours?, minutes?, seconds? }`) |
+| `DateTime.DurationLike` | The amount `add` takes (`{ years?, months?, weeks?, days?, hours?, minutes?, seconds?, milliseconds? }`) |
 | `DateTime.Fields` | The object `from` takes (`{ year, month, day, hour?, minute?, second? }`) |
 | `DateTime.FromOptions` | Options of `from` (`timeZone`, `offset`) |
 | `DateTime.NowOptions` | Options of `now` (`timeZone`, `smallestUnit`) |
@@ -611,24 +611,26 @@ A month and day without a year, as `'MM-DD'` (birthdays, anniversaries).
 
 #### `Duration`
 
-A length of time, as an integer number of seconds. Days count as 24 hours.
+A length of time, as an integer number of milliseconds. Days count as 24 hours. To add one to a time or a date-time, pass it as `Time.add(time, { milliseconds: duration })`.
 
 | Function | Description |
 | --- | --- |
-| `between(start, end)` | The difference between two times, date-times, or instants, in seconds (`end - start`) |
+| `between(start, end)` | The difference between two times, date-times, or instants, in milliseconds (`end - start`) |
 | `compare(a, b)` | Compares two durations |
-| `from(value)` | Validates a number, a string, or an object and makes a duration (an integer of seconds) |
+| `from(value)` | Validates a number, a string, or an object and makes a duration (an integer of milliseconds); anything finer than a millisecond is dropped |
 | `isValid(value)` | Whether the value is a duration (a safe integer; negative numbers allowed) |
-| `round(duration, options)` | Rounds to an increment of hours, minutes, or seconds (rounding work hours down to 15 minutes, for example) |
-| `toIsoString(duration)` | An ISO 8601 duration string (`5400` is `'PT1H30M'`) |
-| `toParts(duration, options?)` | Splits into weeks, days, hours, minutes, and seconds |
+| `round(duration, options)` | Rounds to an increment of hours, minutes, seconds, or milliseconds (work hours down to 15 minutes, or a race time to 1/100 second, for example) |
+| `toIsoString(duration)` | An ISO 8601 duration string (`5400000` is `'PT1H30M'`, `9580` is `'PT9.58S'`) |
+| `toParts(duration, options?)` | Splits into weeks, days, hours, minutes, seconds, and milliseconds (`largestUnit` sets the largest unit, hours by default) |
 
 | Type | Description |
 | --- | --- |
-| `Duration.Duration` | A duration in seconds (an integer) |
-| `Duration.Fields` | The object `from` takes (`{ weeks?, days?, hours?, minutes?, seconds? }`, or a Temporal `Duration`) |
+| `Duration.Duration` | A duration in milliseconds (an integer) |
+| `Duration.Fields` | The object `from` takes (`{ weeks?, days?, hours?, minutes?, seconds?, milliseconds? }`, or a Temporal `Duration`) |
+| `Duration.LargestUnit` | The largest unit of `toParts` (`'millisecond'`, `'second'`, `'minute'`, `'hour'`, `'day'`, `'week'`) |
+| `Duration.RoundOptions` | Options of `round` (the shared `RoundOptions` with `'millisecond'` added to `unit`) |
 | `Duration.ToPartsOptions` | Options of `toParts` (`largestUnit`) |
-| `Duration.Parts` | The result of `toParts` |
+| `Duration.Parts` | The result of `toParts` (without the units larger than `largestUnit`) |
 
 #### `YearMonthDuration`
 
@@ -731,7 +733,7 @@ A daily time range, as `{ start, end }` with the end excluded. An end at or befo
 | `crossesMidnight(range)` | Whether the range goes past midnight |
 | `equals(a, b)` | Whether two ranges have the same values |
 | `from(value, options?)` | Validates an object and makes a time range |
-| `getDuration(range)` | The length in seconds (22:00–02:00 is 4 hours, 14400) |
+| `getDuration(range)` | The length in milliseconds (22:00–02:00 is 4 hours, 14400000) |
 | `isValid(value)` | Whether the value is `{ start, end }` with times or `null` |
 | `iterate(range, step)` | Yields times at a fixed step (the end is excluded) |
 | `overlaps(a, b)` | Whether two ranges overlap for some length of time (touching ends do not overlap) |
@@ -743,7 +745,7 @@ A daily time range, as `{ start, end }` with the end excluded. An end at or befo
 | `TimeRange.TimeRange` | A daily time range (`{ start, end }`, the end excluded; an end at or before the start goes past midnight) |
 | `TimeRange.Extended` | A time range in extended times (what `toExtended` returns) |
 | `TimeRange.Fields` | The object `from` takes |
-| `TimeRange.Step` | The step of `iterate` (`{ hours?, minutes?, seconds? }`) |
+| `TimeRange.Step` | The step of `iterate` (`{ hours?, minutes?, seconds?, milliseconds? }`). To pass a `Duration`, use `milliseconds`; it must be a multiple of 1000 |
 
 #### `DateTimeRange`
 
@@ -755,8 +757,8 @@ A date-time range, as `{ start, end }` with the end excluded. `null` makes an en
 | `contains(range, dateTime)` | Whether a date-time is in the range (the end is excluded) |
 | `equals(a, b)` | Whether two ranges are equal (ranges are objects, so `===` does not work) |
 | `from(value, options?)` | Validates an object or an ISO 8601 interval string and makes a date-time range |
-| `getDuration(range)` | The length in seconds |
-| `getDurationInTimeRange(range, timeRange)` | The part of the range that falls in a daily time range, in seconds (night hours of a shift) |
+| `getDuration(range)` | The length in milliseconds |
+| `getDurationInTimeRange(range, timeRange)` | The part of the range that falls in a daily time range, in milliseconds (night hours of a shift) |
 | `getIntersection(a, b)` | The overlapping part of two ranges |
 | `isValid(value)` | Whether the value is `{ start, end }` with date-times or `null`, and `start <= end` |
 | `iterate(range, step)` | Yields date-times at a fixed step (the end is excluded) |
@@ -770,7 +772,7 @@ A date-time range, as `{ start, end }` with the end excluded. `null` makes an en
 | `DateTimeRange.DateTimeRange` | A date-time range (`{ start, end }`, the end excluded; `null` for an open end) |
 | `DateTimeRange.Bounded` | A date-time range with both ends |
 | `DateTimeRange.Fields` | The object `from` takes |
-| `DateTimeRange.Step` | The step of `iterate` (`{ weeks?, days?, hours?, minutes?, seconds? }`) |
+| `DateTimeRange.Step` | The step of `iterate` (`{ weeks?, days?, hours?, minutes?, seconds?, milliseconds? }`). To pass a `Duration`, use `milliseconds`; it must be a multiple of 1000 |
 | `DateTimeRange.SplitByDateOptions` | Options of `splitByDate` (`dayStartHour`) |
 | `DateTimeRange.DatePart` | An element of the result of `splitByDate` (`{ date, range }`) |
 
@@ -798,14 +800,21 @@ const relative = new Intl.RelativeTimeFormat('en-US', { numeric: 'auto' });
 relative.format(CalendarDate.getDaysBetween(date, CalendarDate.from('2026-11-30')), 'day'); // '3 days ago'
 
 // Durations
-new Intl.DurationFormat('en-US', { style: 'long' }).format(Duration.toParts(5400)); // '1 hour, 30 minutes'
-new Intl.DurationFormat('en-US', { style: 'digital' }).format(Duration.toParts(5400)); // '1:30:00'
+new Intl.DurationFormat('en-US', { style: 'long' }).format(Duration.toParts(5400000)); // '1 hour, 30 minutes'
+new Intl.DurationFormat('en-US', { style: 'digital' }).format(Duration.toParts(5400000)); // '1:30:00'
 // Lengths over 24 hours are not carried into days
 const total = Duration.from({ hours: 100, minutes: 5 });
 new Intl.DurationFormat('en-US', { style: 'digital' }).format(Duration.toParts(total)); // '100:05:00' (hours, minutes, seconds)
 new Intl.DurationFormat('en-US', { style: 'digital', secondsDisplay: 'auto' }).format(Duration.toParts(total)); // '100:05' (hours and minutes, when seconds are 0)
 new Intl.DurationFormat('en-US', { style: 'long' }).format(Duration.toParts(total)); // '100 hours, 5 minutes'
-Duration.toParts(total, { largestUnit: 'day' }); // { days: 4, hours: 4, minutes: 5, seconds: 0 } (to split into days)
+Duration.toParts(total, { largestUnit: 'day' }); // { days: 4, hours: 4, minutes: 5, seconds: 0, milliseconds: 0 } (to split into days)
+// Not carried into hours
+const elapsed = Duration.toParts(Duration.from({ minutes: 125, seconds: 30 }), { largestUnit: 'minute' }); // { minutes: 125, seconds: 30, milliseconds: 0 }
+new Intl.DurationFormat('en-US', { style: 'digital', hoursDisplay: 'auto' }).format(elapsed); // '125:30'
+new Intl.DurationFormat('en-US', { style: 'long' }).format(elapsed); // '125 minutes, 30 seconds'
+// Finer than a second
+const record = Duration.toParts(Duration.from('PT9.58S'), { largestUnit: 'second' }); // { seconds: 9, milliseconds: 580 }
+new Intl.DurationFormat('en-US', { style: 'digital', hoursDisplay: 'auto', fractionalDigits: 2 }).format(record); // '00:09.58'
 
 // Kinds that Intl does not have
 const quarter = FiscalQuarter.from('2026-Q3');

@@ -14,21 +14,21 @@ describe('getDurationInTimeRange', () => {
         r('2026-12-03T20:00:00', '2026-12-04T06:00:00'),
         night,
       ),
-    ).toBe(7 * 3600);
+    ).toBe(7 * 3_600_000);
     // 前の日に始まった時間帯にかかる
     expect(
       getDurationInTimeRange(
         r('2026-12-04T03:00:00', '2026-12-04T10:00:00'),
         night,
       ),
-    ).toBe(2 * 3600);
+    ).toBe(2 * 3_600_000);
     // 何日も続く範囲
     expect(
       getDurationInTimeRange(
         r('2026-12-01T00:00:00', '2026-12-04T00:00:00'),
         night,
       ),
-    ).toBe(3 * 7 * 3600);
+    ).toBe(3 * 7 * 3_600_000);
     expect(
       getDurationInTimeRange(
         r('2026-12-03T10:00:00', '2026-12-03T12:00:00'),
@@ -53,7 +53,7 @@ describe('getDurationInTimeRange', () => {
       let expected = 0;
       for (let m = start; m < end; m += 1) {
         if (inBand[m % 1440]) {
-          expected += 60;
+          expected += 60_000;
         }
       }
       expect(

@@ -1,3 +1,4 @@
+import durationFrom from '../../Duration/from';
 import type { DateTimeRange } from '../types';
 import iterate from './iterate';
 
@@ -22,6 +23,23 @@ describe('iterate', () => {
     expect([
       ...iterate(r('2026-12-01T09:00:00', '2026-12-01T09:00:00'), { days: 1 }),
     ]).toEqual([]);
+  });
+
+  it('Duration を milliseconds で渡せる', () => {
+    const milliseconds = durationFrom({ hours: 12 });
+    expect([
+      ...iterate(r('2026-12-03T18:00:00', '2026-12-04T18:00:00'), {
+        milliseconds,
+      }),
+    ]).toEqual(['2026-12-03T18:00:00', '2026-12-04T06:00:00']);
+  });
+
+  it('秒の整数でない刻みは RangeError', () => {
+    expect(() =>
+      iterate(r('2026-12-01T09:00:00', '2026-12-02T09:00:00'), {
+        milliseconds: 1500,
+      }).next(),
+    ).toThrow(RangeError);
   });
 
   it('開いた範囲・正の長さでない刻みは RangeError', () => {

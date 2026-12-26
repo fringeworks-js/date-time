@@ -13,14 +13,14 @@ import type { Time } from '../../Time/types';
 import type { Duration } from '../types';
 
 /**
- * 2つの時刻・日時・瞬間の差を、長さ（秒）で求める（`end - start`）
+ * 2つの時刻・日時・瞬間の差を、長さ（ミリ秒）で求める（`end - start`）
  * `end` が `start` より前なら負の数になる。
  * - 時刻は日をまたがない（23:00 から 01:00 は −22時間。日をまたぐ長さは `TimeRange` で求める）
  * - 日時は壁時計の値なので、夏時間をまたいでも1日は24時間として数える
- * - 瞬間は実際の経過時間で、ミリ秒の差は 0 の方へ秒に切り捨てる
+ * - 瞬間は実際の経過時間
  * @param start 始まり
  * @param end 終わり（`start` と同じ種類）
- * @returns 長さ（秒）
+ * @returns 長さ（ミリ秒）
  * @throws {RangeError} 種類の違う値を渡した場合
  */
 function between(start: Time, end: Time): Duration;
@@ -31,18 +31,17 @@ function between(
   end: Time | DateTime | Instant,
 ): Duration {
   if (isTime(start) && isTime(end)) {
-    return toSecondOfDay(end) - toSecondOfDay(start);
+    return (toSecondOfDay(end) - toSecondOfDay(start)) * 1000;
   }
   if (isDateTime(start) && isDateTime(end)) {
     return (
-      toSecondNumber(toWallClock(end)) - toSecondNumber(toWallClock(start))
+      (toSecondNumber(toWallClock(end)) -
+        toSecondNumber(toWallClock(start))) *
+      1000
     );
   }
   if (isInstant(start) && isInstant(end)) {
-    const seconds = Math.trunc(
-      (toEpochMillisecondsOf(end) - toEpochMillisecondsOf(start)) / 1000,
-    );
-    return seconds === 0 ? 0 : seconds;
+    return toEpochMillisecondsOf(end) - toEpochMillisecondsOf(start);
   }
   throw createInvalidValueError(
     DURATION,

@@ -2,13 +2,13 @@ import type { DateTimeRange } from '../types';
 import getDuration from './getDuration';
 
 describe('getDuration', () => {
-  it('長さ（秒）', () => {
+  it('長さ（ミリ秒）', () => {
     expect(
       getDuration({
         start: '2026-12-03T20:00:00',
         end: '2026-12-04T06:00:00',
       } as DateTimeRange),
-    ).toBe(10 * 3600);
+    ).toBe(10 * 3_600_000);
     expect(
       getDuration({
         start: '2026-12-03T20:00:00',

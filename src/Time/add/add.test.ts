@@ -10,6 +10,16 @@ describe('add', () => {
     expect(add('20:30:00' as Time, {})).toBe('20:30:00');
   });
 
+  it('ミリ秒を足し、結果の1秒に満たない分は切り捨てる', () => {
+    expect(add('20:30:00' as Time, { milliseconds: 5_400_000 })).toBe('22:00:00');
+    expect(add('20:30:00' as Time, { milliseconds: 1999 })).toBe('20:30:01');
+    // 20:29:59.999 の秒までは 20:29:59
+    expect(add('20:30:00' as Time, { milliseconds: -1 })).toBe('20:29:59');
+    expect(() => add('20:30:00' as Time, { milliseconds: 0.5 })).toThrow(
+      RangeError,
+    );
+  });
+
   it('Temporal の PlainTime.add と同じ（抜き取り）', () => {
     const random = createRandom(504);
     for (let index = 0; index < SAMPLE_COUNT; index += 1) {

@@ -7,7 +7,7 @@ import { createInvalidValueError } from './_errors';
  */
 export function assertDuration(value: unknown): asserts value is number {
   if (typeof value !== 'number' || !Number.isSafeInteger(value)) {
-    throw createInvalidValueError(DURATION, value, 'an integer of seconds');
+    throw createInvalidValueError(DURATION, value, 'an integer of milliseconds');
   }
 }
 
