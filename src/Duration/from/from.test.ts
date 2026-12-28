@@ -62,8 +62,8 @@ describe('from', () => {
   });
 
   it('年・月は 0 でなければ RangeError', () => {
-    expect(() => from('P1M')).toThrow('use YearMonthDuration');
-    expect(() => from({ months: 1 })).toThrow('use YearMonthDuration');
+    expect(() => from('P1M')).toThrow('pass { years, months } to add');
+    expect(() => from({ months: 1 })).toThrow('pass { years, months } to add');
     expect(from({ years: 0, months: 0, hours: 1 })).toBe(3_600_000);
   });
 

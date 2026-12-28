@@ -1,21 +1,50 @@
+import type { RoundingMode } from '../../types';
+import type { YearMonthOptions } from '../types';
+
 /**
  * `Duration.toParts` で選べる、いちばん大きい単位
  */
 export type LargestUnit =
-  'millisecond' | 'second' | 'minute' | 'hour' | 'day' | 'week';
+  | 'millisecond'
+  | 'second'
+  | 'minute'
+  | 'hour'
+  | 'day'
+  | 'week'
+  | 'month'
+  | 'year';
+
+/**
+ * `Duration.toParts` で選べる、いちばん小さい単位（`LargestUnit` と同じ）
+ */
+export type SmallestUnit = LargestUnit;
 
 /**
  * `Duration.toParts` のオプション
  * 単位を実行時に選ぶ変数の型には、`ToPartsOptions<LargestUnit>` のように選びうる単位を渡す（省略すると時・日・週）
  */
-export type ToPartsOptions<U extends LargestUnit = 'hour' | 'day' | 'week'> = {
-  /**
-   * いちばん大きい単位。これより大きい単位には繰り上げない
-   * デフォルトは `'hour'`（勤務時間の合計 `160:30` を日に分けない）。
-   * `'minute'` なら、125分30秒を `{ minutes: 125, seconds: 30, milliseconds: 0 }` のまま返す
-   */
-  largestUnit?: U;
-};
+export type ToPartsOptions<U extends LargestUnit = 'hour' | 'day' | 'week'> =
+  YearMonthOptions & {
+    /**
+     * いちばん大きい単位。これより大きい単位には繰り上げない
+     * デフォルトは `'hour'`（勤務時間の合計 `160:30` を日に分けない）。
+     * `'minute'` なら、125分30秒を `{ minutes: 125, seconds: 30, milliseconds: 0 }` のまま返す
+     */
+    largestUnit?: U;
+
+    /**
+     * いちばん小さい単位。この単位に丸めてから分け、これより小さい単位は 0 にする
+     * `largestUnit` より大きい単位と、`largestUnit` が `'year'`・`'month'` のときの `'week'` は選べない。
+     * デフォルトは `'millisecond'`（丸めない）
+     */
+    smallestUnit?: SmallestUnit;
+
+    /**
+     * `smallestUnit` に丸めるときの丸め方。デフォルトは `'trunc'`（切り捨て）
+     * 年・月の四捨五入（`'halfExpand'`）は、前後の区切りの真ん中を境にする（31日の月なら16日から切り上げ）
+     */
+    roundingMode?: RoundingMode;
+  };
 
 /**
  * 長さを単位に分けた結果
@@ -29,10 +58,39 @@ export type Parts<U extends LargestUnit = 'hour' | 'day' | 'week'> =
       ? Pick<HourParts, 'seconds' | 'milliseconds'>
       : U extends 'minute'
         ? Pick<HourParts, 'minutes' | 'seconds' | 'milliseconds'>
-        : HourParts;
+        : U extends 'month'
+          ? MonthParts
+          : U extends 'year'
+            ? YearParts
+            : HourParts;
 
 /**
- * 時以上の単位から分けた結果
+ * 月から分けた結果（週には分けない）
+ */
+type MonthParts = {
+  /**
+   * 月の数（`largestUnit: 'year'` のときは 0〜11。`monthOverflow: 'month'` なら 12 以上にもなる）
+   */
+  months: number;
+
+  /**
+   * 日の数
+   */
+  days: number;
+} & Pick<HourParts, 'hours' | 'minutes' | 'seconds' | 'milliseconds'>;
+
+/**
+ * 年から分けた結果（週には分けない）
+ */
+type YearParts = {
+  /**
+   * 年の数
+   */
+  years: number;
+} & MonthParts;
+
+/**
+ * 時・日・週から分けた結果
  */
 type HourParts = {
   /**

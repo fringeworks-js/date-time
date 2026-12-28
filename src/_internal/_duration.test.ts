@@ -18,13 +18,9 @@ describe('readIsoDuration', () => {
       minutes: 6n,
       seconds: 7n,
       milliseconds: 800n,
-      hasFraction: true,
     });
     expect(readIsoDuration('PT0.0129S')).toMatchObject({ milliseconds: 12n });
-    expect(readIsoDuration('PT1S')).toMatchObject({
-      milliseconds: 0n,
-      hasFraction: false,
-    });
+    expect(readIsoDuration('PT1S')).toMatchObject({ milliseconds: 0n });
   });
 });
 

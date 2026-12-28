@@ -8,11 +8,6 @@ import { roundNonNegative } from './_round';
 export const DURATION = 'Duration';
 
 /**
- * 値の種類の名前（エラーのメッセージに使う）
- */
-export const YEAR_MONTH_DURATION = 'YearMonthDuration';
-
-/**
  * ISO 8601 の長さの文字列
  * 小数は秒だけに認める（`'PT1.5H'` は受け付けない）
  */
@@ -35,10 +30,6 @@ export type IsoDurationFields = {
    * 秒の小数のうち、ミリ秒の部分（1ミリ秒より細かい値は切り捨てる）
    */
   milliseconds: bigint;
-  /**
-   * 秒に小数があるか
-   */
-  hasFraction: boolean;
 };
 
 /**
@@ -64,7 +55,6 @@ export function readIsoDuration(value: string): IsoDurationFields | undefined {
     minutes: toBigInt(mi),
     seconds: toBigInt(s),
     milliseconds: toBigInt(fraction?.slice(0, 3).padEnd(3, '0')),
-    hasFraction: fraction !== undefined,
   };
 }
 
@@ -118,6 +108,27 @@ export function readIntegerField(
 }
 
 /**
+ * 符号のある数の丸め方を、絶対値の丸め方にする
+ * 負の数は絶対値を丸めてから符号を戻すので、`floor` と `ceil` の向きが入れ替わる
+ * @param mode 丸め方
+ * @param sign 数の符号
+ */
+export function toMagnitudeMode(
+  mode: RoundingMode,
+  sign: 1 | -1,
+): RoundingMode {
+  if (sign < 0) {
+    if (mode === 'floor') {
+      return 'expand';
+    }
+    if (mode === 'ceil') {
+      return 'trunc';
+    }
+  }
+  return mode;
+}
+
+/**
  * 符号のある整数を、刻みの倍数に丸める（0 から数える。Temporal の `Duration#round` と同じ）
  * @param value 整数
  * @param step 刻み
@@ -131,13 +142,6 @@ export function roundSigned(
   if (value >= 0) {
     return roundNonNegative(value, step, mode);
   }
-  // 負の数は、絶対値を丸めてから符号を戻す。floor と ceil は向きが入れ替わる
-  let magnitudeMode = mode;
-  if (mode === 'floor') {
-    magnitudeMode = 'expand';
-  } else if (mode === 'ceil') {
-    magnitudeMode = 'trunc';
-  }
-  const rounded = roundNonNegative(-value, step, magnitudeMode);
+  const rounded = roundNonNegative(-value, step, toMagnitudeMode(mode, -1));
   return rounded === 0 ? 0 : -rounded;
 }

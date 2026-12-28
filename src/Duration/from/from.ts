@@ -18,7 +18,7 @@ const EXPECTED =
  * 年・月を渡したときの説明（エラーのメッセージに使う）
  */
 const NO_YEAR_MONTH =
-  'a duration without years or months (use YearMonthDuration for them)';
+  'a duration without years or months, because their length varies (pass { years, months } to add of CalendarDate, DateTime or YearMonth instead)';
 
 /**
  * 単位ごとのミリ秒の数
@@ -43,7 +43,8 @@ const MILLISECOND_NANOSECONDS = 1_000_000n;
  * - オブジェクトは `{ weeks?, days?, hours?, minutes?, seconds?, milliseconds? }` と Temporal の `Duration` を受け付ける。
  *   単位の符号が混ざっていてもよい
  * - 1ミリ秒より細かい値は 0 の方へ切り捨てる
- * - 年・月（`'P1M'`・`{ months: 1 }`）は、0 でなければ `RangeError`（`YearMonthDuration` で扱う）
+ * - 年・月（`'P1M'`・`{ months: 1 }`）は、0 でなければ `RangeError`（日数が決まらないため。
+ *   「3か月後」は `CalendarDate.add(date, { months: 3 })` のように、`add` に直接渡す）
  * @param value 数・文字列・オブジェクト
  * @returns 長さ（ミリ秒）
  * @throws {RangeError} 長さにできない場合

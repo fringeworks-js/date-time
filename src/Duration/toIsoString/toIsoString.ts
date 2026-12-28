@@ -27,8 +27,6 @@ export default function toIsoString(duration: Duration): string {
   const text =
     (hours > 0 ? `${String(hours)}H` : '') +
     (minutes > 0 ? `${String(minutes)}M` : '') +
-    (seconds > 0 || fraction !== ''
-      ? `${String(seconds)}${fraction}S`
-      : '');
+    (seconds > 0 || fraction !== '' ? `${String(seconds)}${fraction}S` : '');
   return `${duration < 0 ? '-' : ''}PT${text}`;
 }

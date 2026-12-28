@@ -74,8 +74,7 @@ DateRange.getExclusiveEnd(week); // '2026-12-08'
 | 定休日など、曜日 | [`DayOfWeek`](#dayofweek) | `4`（木曜日） |
 | 記念日の通知など、毎年来る月日 | [`MonthDay`](#monthday) | `'12-03'` |
 | **長さと、精度が分からない日付** | | |
-| 作業時間など、時間の長さ | [`Duration`](#duration) | `5400000`（ミリ秒） |
-| 契約期間など、年と月で数える長さ | [`YearMonthDuration`](#yearmonthduration) | `15`（か月） |
+| 作業時間・契約期間など、時間の長さ | [`Duration`](#duration) | `5400000`（ミリ秒） |
 | 年や年月までしか分からない日付 | [`PartialDate`](#partialdate) | `'2026'`・`'2026-12'`・`'2026-12-03'` |
 | **範囲** | | |
 | 予約期間・有効期間など、日付の範囲（両端を含む） | [`DateRange`](#daterange) | `{ start, end }` |
@@ -88,7 +87,7 @@ DateRange.getExclusiveEnd(week); // '2026-12-08'
 **`DateTime` と `Instant`（日時）**
 
 - `DateTime` は、時計に表示されるとおりの日付と時刻です。タイムゾーンを持たないので、「12月3日20時半に東京の会議室で」のように、その土地の時計で決まる予定や予約に向いています。
-- `Instant` は、世界中で同じ一点を指す瞬間です。UTC で表すので、データを作った日時やログ、ほかのシステムとやり取りするタイムスタンプに向いています。画面に出すときに、見る人の場所の時刻に変換します。
+- `Instant` は、世界中で同じ一点を指す瞬間です。UTC で表すので、データを作った日時やログ、ほかのシステムとやり取りするタイムスタンプに向いています。画面に出すときに、見る人の場所の時刻に変換します。ミリ秒まで持つので、ログの間隔のように1秒より細かい経過時間を求めるときにも使います（`DateTime` は秒までで、ミリ秒は切り捨てます）。
 - 選び方：これから先の予定で「現地の何時か」が大事なら `DateTime`、もう起きたことの記録なら `Instant` を使います。
 
 **`CalendarDate` と `DateTime`（日付）**
@@ -121,11 +120,11 @@ DateRange.getExclusiveEnd(week); // '2026-12-08'
 - `ExtendedTime` は、24時を超えて表せる時刻です。夜22時から翌朝2時までの勤務の終わりを `'26:00:00'` と書くように、日付をまたいだ時刻を前の日の続きとして表せます。
 - 選び方：深夜にまたがる勤務や営業時間を、前の日のものとして扱いたいなら `ExtendedTime` を使います。`Time` で持つと、終わり（`'02:00:00'`）が始まり（`'22:00:00'`）より前になり、比べたり並べたりするときに場合分けが要ります。
 
-**`Duration` と `YearMonthDuration`（長さ）**
+**`Duration`（長さ）**
 
 - `Duration` は、ミリ秒で数える長さです。作業時間・所要時間・競技の記録・「3日後」のように、週・日・時・分・秒・ミリ秒で表せる長さに使います。1日は24時間として数えます。24時間を超えても日に繰り上げないので、「100時間5分」のような長さも時・分・秒のまま扱えます（`Duration.toParts` は、`largestUnit` を指定したときだけ日や週に分けます）。競技の「125分30秒」や映画の「142分」のように時にも繰り上げない長さは、`largestUnit` に `'minute'` を指定して取り出します。勤務時間のように分までの長さは `Duration.round` で分単位にそろえ、表示で秒を出さないようにします。
-- `YearMonthDuration` は、月数で数える長さです。契約期間・勤続年数・「3か月後」のように、年と月で数える長さに使います。
-- 選び方：「〇か月」「〇年」で数える長さは `YearMonthDuration` を使います。1か月の日数は28〜31日と決まっていないので、ミリ秒（30日分など）にすると、日付に足したときにずれます。
+- 契約年数や経験年数のように年・月で見せたい長さも、`Duration` で持ちます。表示するときに、`Duration.toParts` の `largestUnit` に `'year'` か `'month'` を指定して分けます。始まりの日が決まっていれば `relativeTo` に渡すと、実際の暦で正確に分けます。始まりの日がなければ、1年を365日、1か月を30日とした目安になります（[年と月に分ける](#年と月に分ける)を参照）。
+- 「3か月後」のように日付を月単位で動かすときは、`Duration` にせず、`CalendarDate.add(date, { months: 3 })` と書きます。1か月の日数は28〜31日と決まっていないので、`Duration.from({ months: 3 })` はエラーになります。
 
 同じ種類の文字列なら、文字列として並べた順がそのまま時間の順になります。そのため `<` や `===`、`Array#sort` を、比較関数を書かずにそのまま使えます。範囲はプレーンなオブジェクトなので、比べるときは `equals` を使います。
 
@@ -615,40 +614,93 @@ ISO 8601 の週（月曜日〜日曜日）です。`'YYYY-Www'` の文字列で�
 
 | 関数 | 説明 |
 | --- | --- |
-| `between(start, end)` | 2つの時刻・日時・瞬間の差（ミリ秒。`end - start`） |
+| `between(start, end)` | 2つの日付・時刻・日時・瞬間の差（ミリ秒。`end - start`） |
 | `compare(a, b)` | 2つの長さを比べる |
 | `from(value)` | 数・文字列・オブジェクトをチェックして、長さ（ミリ秒の整数）にする。1ミリ秒より細かい値は切り捨てる |
 | `isValid(value)` | 長さ（安全な整数。負の数も可）かどうか |
-| `round(duration, options)` | 時・分・秒・ミリ秒の単位で丸める（勤務時間を15分単位で切り捨てる、記録を1/100秒単位にするなど） |
+| `round(duration, options)` | 年〜ミリ秒の単位で丸める（勤務時間を15分単位で切り捨てる、記録を1/100秒単位にするなど）。デフォルトは四捨五入 |
 | `toIsoString(duration)` | ISO 8601 の期間の文字列にする（`5400000` なら `'PT1H30M'`、`9580` なら `'PT9.58S'`） |
-| `toParts(duration, options?)` | 週・日・時・分・秒・ミリ秒に分ける（いちばん大きい単位は `largestUnit` で選び、デフォルトは時） |
+| `toParts(duration, options?)` | 年・月・週・日・時・分・秒・ミリ秒に分ける（いちばん大きい単位は `largestUnit` で選び、デフォルトは時。`smallestUnit` を渡すと、その単位に丸める） |
 
 | 型 | 説明 |
 | --- | --- |
 | `Duration.Duration` | 時間の長さ（ミリ秒の整数） |
 | `Duration.Fields` | `from` に渡せるオブジェクト（`{ weeks?, days?, hours?, minutes?, seconds?, milliseconds? }`、Temporal の `Duration`） |
-| `Duration.LargestUnit` | `toParts` のいちばん大きい単位（`'millisecond'`・`'second'`・`'minute'`・`'hour'`・`'day'`・`'week'`） |
-| `Duration.RoundOptions` | `round` のオプション（共通の `RoundOptions` の `unit` に `'millisecond'` を足したもの） |
-| `Duration.ToPartsOptions` | `toParts` のオプション（`largestUnit`） |
+| `Duration.LargestUnit` | `toParts` のいちばん大きい単位（`'millisecond'`・`'second'`・`'minute'`・`'hour'`・`'day'`・`'week'`・`'month'`・`'year'`） |
+| `Duration.MonthOverflow` | 12か月分になった端数を入れる単位（`'day'`・`'month'`・`'year'`） |
+| `Duration.RoundOptions` | `round` のオプション（共通の `RoundOptions` の `unit` に `'millisecond'` と日〜年を足し、`YearMonthOptions` を合わせたもの。日以上の `increment` は `1` だけ） |
+| `Duration.SmallestUnit` | `toParts` のいちばん小さい単位（`LargestUnit` と同じ） |
+| `Duration.ToPartsOptions` | `toParts` のオプション（`largestUnit`・`smallestUnit`・`roundingMode` と `YearMonthOptions`） |
+| `Duration.YearMonthOptions` | 年・月の数え方（`relativeTo`・`daysPerYear`・`daysPerMonth`・`monthOverflow`）。`toParts` と `round` で共通 |
 | `Duration.Parts` | `toParts` の結果（`largestUnit` より大きい単位は持たない） |
 
-#### `YearMonthDuration`
+##### 年と月に分ける
 
-年と月で数える長さです。月数の整数で表します。
+`toParts` の `largestUnit` を `'year'` か `'month'` にすると、年・月に分けます。
 
-| 関数 | 説明 |
-| --- | --- |
-| `compare(a, b)` | 2つの長さを比べる |
-| `from(value)` | 数・文字列・オブジェクトをチェックして、年月の長さ（月数の整数）にする |
-| `isValid(value)` | 年月の長さ（安全な整数。負の数も可）かどうか |
-| `toIsoString(duration)` | ISO 8601 の期間の文字列にする（`15` なら `'P1Y3M'`、`12` なら `'P1Y'`） |
-| `toParts(duration)` | 年と月に分ける（`15` なら `{ years: 1, months: 3 }`） |
+```ts
+// 契約年数：始まりの日があるので、実際の暦で正確に分ける
+const start = CalendarDate.from('2024-10-15');
+const contract = Duration.between(start, CalendarDate.from('2027-01-20'));
+Duration.toParts(contract, { largestUnit: 'year', relativeTo: start }); // { years: 2, months: 3, days: 5, hours: 0, … }
 
-| 型 | 説明 |
-| --- | --- |
-| `YearMonthDuration.YearMonthDuration` | 年月で数える長さ（月数の整数） |
-| `YearMonthDuration.Fields` | `from` に渡せるオブジェクト（`{ years?, months? }`） |
-| `YearMonthDuration.Parts` | `toParts` の結果（`{ years, months }`） |
+// 経験年数：始まりの日がないので、1年を365日、1か月を30日とした目安で分ける
+const experience = Duration.from({ days: 400 });
+Duration.toParts(experience, { largestUnit: 'year' }); // { years: 1, months: 1, days: 5, hours: 0, … }
+```
+
+`Duration.between` は終わりの日を含みません。契約期間が「2025年4月1日〜2026年3月31日」のように終わりの日を含むときは、翌日の4月1日までの長さにすると、ちょうど1年になります（`DateRange.getExclusiveEnd` で求められます）。
+
+`Date` や `Instant` は、読む場所によって日付が変わるので、`relativeTo` には渡せません。始まりと終わりの両方を日時に変換してから、差を求めます。
+
+```ts
+const createdAt = Instant.from('2026-01-15T17:00:00Z');
+const closedAt = Instant.from('2026-04-15T16:00:00Z');
+const from = Instant.toDateTime(createdAt, { timeZone: 'America/New_York' }); // Date なら DateTime.fromDate(date, { timeZone })
+const to = Instant.toDateTime(closedAt, { timeZone: 'America/New_York' });
+Duration.toParts(Duration.between(from, to), { largestUnit: 'month', relativeTo: from }); // { months: 3, days: 0, hours: 0, … }
+```
+
+`Instant` のまま差を求めると実際の経過時間になり、夏時間をまたぐこの例では1時間短くなります（2か月30日23時間）。
+
+| オプション | 型 | 説明 |
+| --- | --- | --- |
+| `relativeTo?` | `CalendarDate \| DateTime` | 長さの始まり。渡すと実際の暦で分け、下の3つは使わない。月ごとの日数を決めるためのものなので、日時を渡しても日付だけを使う |
+| `daysPerYear?` | `number` | 1年の日数（1以上。小数も可）。デフォルトは `365` |
+| `daysPerMonth?` | `number` | 1か月の日数（1以上。小数も可）。デフォルトは `30` |
+| `monthOverflow?` | `MonthOverflow` | 1年に届かないのに12か月分になった端数を、どの単位に入れるか。デフォルトは `'day'` |
+
+1か月を30日とすると12か月は360日なので、1年（365日）との間に5日の差ができます。360〜364日をどう表すかは、次のように選べます。
+
+| 指定 | 90日 | 361日 | 365日 |
+| --- | --- | --- | --- |
+| なし（`monthOverflow: 'day'`） | 3か月 | 11か月31日 | 1年 |
+| `monthOverflow: 'month'` | 3か月 | 12か月1日 | 1年 |
+| `monthOverflow: 'year'`（端数の日は捨てる） | 3か月 | 1年 | 1年 |
+| `daysPerMonth: 365 / 12`（1年を12等分する） | 2か月29日 | 11か月26日 | 1年 |
+
+##### 丸めて分ける
+
+`toParts` は、何も指定しなければ端数を丸めずに返します。`smallestUnit` を渡すと、その単位に丸めてから分け、それより小さい単位を `0` にします。丸め方は `roundingMode` で選び、デフォルトは切り捨て（`'trunc'`）です。四捨五入するときは `'halfExpand'`、1日でも過ぎたら1か月と数えるような切り上げには `'expand'` を渡します。
+
+```ts
+// 2年11か月25日を「3年」に
+const joined = CalendarDate.from('2023-04-01');
+const tenure = Duration.between(joined, CalendarDate.from('2026-03-26'));
+Duration.toParts(tenure, { largestUnit: 'year', smallestUnit: 'month', relativeTo: joined }); // { years: 2, months: 11, days: 0, … }
+Duration.toParts(tenure, { largestUnit: 'year', smallestUnit: 'month', roundingMode: 'halfExpand', relativeTo: joined }); // { years: 3, months: 0, days: 0, … }
+
+// 時・分・秒でも同じ
+Duration.toParts(5399999, { smallestUnit: 'minute' }); // { hours: 1, minutes: 29, seconds: 0, milliseconds: 0 }
+```
+
+丸めた長さそのものが必要なときや、15分単位のような刻みで丸めるときは、`Duration.round` を使います。
+
+年・月の四捨五入は、前後の区切りのちょうど真ん中から切り上げます。30日の月なら15日から、31日の月なら16日から、365日の年なら183日からです。「どの月でも15日以上なら1か月」のように日数が決まっている場合は、丸めずに分けて `days` の値で判断してください。
+
+`smallestUnit` に `largestUnit` より大きい単位は選べません。年・月に分けるときは週を使わないので、`'week'` も選べません（どちらも `RangeError` になります）。
+
+起点なしで `Duration.round` を使って年・月に丸めるときは、年と月で数えます（`largestUnit: 'year'` と同じ）。丸めた結果を `toParts` で分けるときは、`relativeTo` や `monthOverflow` などに同じ値を渡してください。
 
 #### `PartialDate`
 
@@ -803,7 +855,9 @@ relative.format(-1, 'day'); // '昨日'
 // 長さ
 new Intl.DurationFormat('ja-JP', { style: 'long' }).format(Duration.toParts(5400000)); // '1 時間 30 分'
 new Intl.DurationFormat('ja-JP', { style: 'digital' }).format(Duration.toParts(5400000)); // '1:30:00'
-new Intl.DurationFormat('ja-JP', { style: 'long' }).format(YearMonthDuration.toParts(15)); // '1 年 3 か月'
+// 年と月だけを見せる
+const { years, months } = Duration.toParts(Duration.from({ days: 400 }), { largestUnit: 'year' });
+new Intl.DurationFormat('ja-JP', { style: 'long' }).format({ years, months }); // '1 年 1 か月'
 // 24時間を超えても日に繰り上げない
 const total = Duration.from({ hours: 100, minutes: 5 });
 new Intl.DurationFormat('ja-JP', { style: 'digital' }).format(Duration.toParts(total)); // '100:05:00'（時分秒）

@@ -74,8 +74,7 @@ To pick a type, find what you want to represent in the table below. Each type na
 | A day of the week, such as a regular closing day | [`DayOfWeek`](#dayofweek) | `4` (Thursday) |
 | A month and day that comes every year, such as an anniversary reminder | [`MonthDay`](#monthday) | `'12-03'` |
 | **Durations and partial dates** | | |
-| A length of time, such as hours worked | [`Duration`](#duration) | `5400000` (milliseconds) |
-| A length counted in years and months, such as a contract term | [`YearMonthDuration`](#yearmonthduration) | `15` (months) |
+| A length of time, such as hours worked or a contract term | [`Duration`](#duration) | `5400000` (milliseconds) |
 | A date known only to the year or month | [`PartialDate`](#partialdate) | `'2026'`, `'2026-12'`, `'2026-12-03'` |
 | **Ranges** | | |
 | A range of dates, such as a booking or validity period (both ends included) | [`DateRange`](#daterange) | `{ start, end }` |
@@ -88,7 +87,7 @@ Some choices are hard to make from the table alone. For each pair below, here is
 **`DateTime` and `Instant` (date-times)**
 
 - `DateTime` is a date and time as shown on a clock. It has no time zone, so it suits events and bookings set by the local clock, such as "at 20:30 on December 3 in the Tokyo office".
-- `Instant` is a single moment, the same everywhere in the world. It is stored in UTC, so it suits creation times, log entries, and timestamps exchanged with other systems. Convert it to the viewer's local time when you display it.
+- `Instant` is a single moment, the same everywhere in the world. It is stored in UTC, so it suits creation times, log entries, and timestamps exchanged with other systems. Convert it to the viewer's local time when you display it. It keeps milliseconds, so use it as well for elapsed times finer than a second, such as the interval between log entries (`DateTime` goes down to seconds and drops milliseconds).
 - How to choose: use `DateTime` for a future event where the local clock time matters, and `Instant` for a record of something that has happened.
 
 **`CalendarDate` and `DateTime` (dates)**
@@ -121,11 +120,11 @@ Some choices are hard to make from the table alone. For each pair below, here is
 - `ExtendedTime` is a time that can go past 24:00. Writing the end of a shift from 22:00 to 2:00 the next morning as `'26:00:00'`, it treats a time after midnight as part of the previous day.
 - How to choose: if night shifts or opening hours that cross midnight should belong to the previous day, use `ExtendedTime`. With `Time`, the end (`'02:00:00'`) comes before the start (`'22:00:00'`), so comparing and sorting need special cases.
 
-**`Duration` and `YearMonthDuration` (lengths of time)**
+**`Duration` (lengths of time)**
 
 - `Duration` is a length counted in milliseconds. Use it for lengths expressed in weeks, days, hours, minutes, seconds, and milliseconds, such as hours worked, travel time, race times, or "3 days later". A day counts as 24 hours. Lengths over 24 hours are not carried into days, so "100 hours 5 minutes" stays in hours, minutes, and seconds (`Duration.toParts` splits into days or weeks only when you pass `largestUnit`). For lengths that are not carried into hours either, such as a match clock of "125 minutes 30 seconds" or a 142-minute movie, pass `'minute'` as `largestUnit`. For lengths that only go down to minutes, such as hours worked, round them to minutes with `Duration.round` and leave the seconds out when displaying.
-- `YearMonthDuration` is a length counted in months. Use it for lengths counted in years and months, such as a contract term, years of service, or "3 months later".
-- How to choose: use `YearMonthDuration` for anything counted in months or years. Months have 28 to 31 days, so storing a month as milliseconds (30 days, say) drifts when you add it to a date.
+- Lengths you show in years and months, such as a contract term or years of experience, are also a `Duration`. Split them when you display them, by passing `'year'` or `'month'` as `largestUnit` of `Duration.toParts`. If you know the start date, pass it as `relativeTo` to split by the actual calendar. Without it, the result is an estimate that counts 365 days as a year and 30 days as a month (see [Splitting into years and months](#splitting-into-years-and-months)).
+- To move a date by months, as in "3 months later", do not make a `Duration`; write `CalendarDate.add(date, { months: 3 })`. A month has 28 to 31 days, so `Duration.from({ months: 3 })` throws an error.
 
 Strings of the same kind sort in time order, so `<`, `===`, and `Array#sort` work without a comparison function. Ranges are plain objects; compare them with `equals`.
 
@@ -615,40 +614,93 @@ A length of time, as an integer number of milliseconds. Days count as 24 hours. 
 
 | Function | Description |
 | --- | --- |
-| `between(start, end)` | The difference between two times, date-times, or instants, in milliseconds (`end - start`) |
+| `between(start, end)` | The difference between two dates, times, date-times, or instants, in milliseconds (`end - start`) |
 | `compare(a, b)` | Compares two durations |
 | `from(value)` | Validates a number, a string, or an object and makes a duration (an integer of milliseconds); anything finer than a millisecond is dropped |
 | `isValid(value)` | Whether the value is a duration (a safe integer; negative numbers allowed) |
-| `round(duration, options)` | Rounds to an increment of hours, minutes, seconds, or milliseconds (work hours down to 15 minutes, or a race time to 1/100 second, for example) |
+| `round(duration, options)` | Rounds to a unit from years to milliseconds (work hours down to 15 minutes, or a race time to 1/100 second, for example). Rounds half up by default |
 | `toIsoString(duration)` | An ISO 8601 duration string (`5400000` is `'PT1H30M'`, `9580` is `'PT9.58S'`) |
-| `toParts(duration, options?)` | Splits into weeks, days, hours, minutes, seconds, and milliseconds (`largestUnit` sets the largest unit, hours by default) |
+| `toParts(duration, options?)` | Splits into years, months, weeks, days, hours, minutes, seconds, and milliseconds (`largestUnit` sets the largest unit, hours by default; `smallestUnit` rounds to that unit) |
 
 | Type | Description |
 | --- | --- |
 | `Duration.Duration` | A duration in milliseconds (an integer) |
 | `Duration.Fields` | The object `from` takes (`{ weeks?, days?, hours?, minutes?, seconds?, milliseconds? }`, or a Temporal `Duration`) |
-| `Duration.LargestUnit` | The largest unit of `toParts` (`'millisecond'`, `'second'`, `'minute'`, `'hour'`, `'day'`, `'week'`) |
-| `Duration.RoundOptions` | Options of `round` (the shared `RoundOptions` with `'millisecond'` added to `unit`) |
-| `Duration.ToPartsOptions` | Options of `toParts` (`largestUnit`) |
+| `Duration.LargestUnit` | The largest unit of `toParts` (`'millisecond'`, `'second'`, `'minute'`, `'hour'`, `'day'`, `'week'`, `'month'`, `'year'`) |
+| `Duration.MonthOverflow` | The unit that takes a remainder of 12 months (`'day'`, `'month'`, `'year'`) |
+| `Duration.RoundOptions` | Options of `round` (the shared `RoundOptions` with `'millisecond'` and days to years added to `unit`, combined with `YearMonthOptions`; for days and larger, `increment` can only be `1`) |
+| `Duration.SmallestUnit` | The smallest unit of `toParts` (the same as `LargestUnit`) |
+| `Duration.ToPartsOptions` | Options of `toParts` (`largestUnit`, `smallestUnit`, `roundingMode`, and `YearMonthOptions`) |
+| `Duration.YearMonthOptions` | How years and months are counted (`relativeTo`, `daysPerYear`, `daysPerMonth`, `monthOverflow`), shared by `toParts` and `round` |
 | `Duration.Parts` | The result of `toParts` (without the units larger than `largestUnit`) |
 
-#### `YearMonthDuration`
+##### Splitting into years and months
 
-A length in years and months, as an integer number of months.
+Pass `'year'` or `'month'` as `largestUnit` of `toParts` to split into years and months.
 
-| Function | Description |
-| --- | --- |
-| `compare(a, b)` | Compares two year-month durations |
-| `from(value)` | Validates a number, a string, or an object and makes a year-month duration (an integer of months) |
-| `isValid(value)` | Whether the value is a year-month duration (a safe integer; negative numbers allowed) |
-| `toIsoString(duration)` | An ISO 8601 duration string (`15` is `'P1Y3M'`, `12` is `'P1Y'`) |
-| `toParts(duration)` | Splits into years and months (`15` is `{ years: 1, months: 3 }`) |
+```ts
+// A contract term: the start date is known, so split by the actual calendar
+const start = CalendarDate.from('2024-10-15');
+const contract = Duration.between(start, CalendarDate.from('2027-01-20'));
+Duration.toParts(contract, { largestUnit: 'year', relativeTo: start }); // { years: 2, months: 3, days: 5, hours: 0, … }
 
-| Type | Description |
-| --- | --- |
-| `YearMonthDuration.YearMonthDuration` | A duration in months (an integer) |
-| `YearMonthDuration.Fields` | The object `from` takes (`{ years?, months? }`) |
-| `YearMonthDuration.Parts` | The result of `toParts` (`{ years, months }`) |
+// Years of experience: there is no start date, so estimate with 365-day years and 30-day months
+const experience = Duration.from({ days: 400 });
+Duration.toParts(experience, { largestUnit: 'year' }); // { years: 1, months: 1, days: 5, hours: 0, … }
+```
+
+`Duration.between` does not include the end date. For a contract that includes its last day, such as April 1, 2025 to March 31, 2026, measure up to the next day, April 1, to get exactly one year (`DateRange.getExclusiveEnd` returns that day).
+
+`relativeTo` does not take a `Date` or an `Instant`, because their date depends on where you read them. Convert both the start and the end to date-times first, and then take the difference.
+
+```ts
+const createdAt = Instant.from('2026-01-15T17:00:00Z');
+const closedAt = Instant.from('2026-04-15T16:00:00Z');
+const from = Instant.toDateTime(createdAt, { timeZone: 'America/New_York' }); // for a Date, DateTime.fromDate(date, { timeZone })
+const to = Instant.toDateTime(closedAt, { timeZone: 'America/New_York' });
+Duration.toParts(Duration.between(from, to), { largestUnit: 'month', relativeTo: from }); // { months: 3, days: 0, hours: 0, … }
+```
+
+The difference between two `Instant`s is the time that actually passed. In this example, which crosses a daylight saving change, it is one hour shorter (2 months, 30 days, 23 hours).
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `relativeTo?` | `CalendarDate \| DateTime` | The start of the duration. When passed, the actual calendar is used and the three options below are ignored. It only decides how many days each month has, so just the date part of a date-time is used |
+| `daysPerYear?` | `number` | Days in a year (1 or more; fractions allowed). `365` by default |
+| `daysPerMonth?` | `number` | Days in a month (1 or more; fractions allowed). `30` by default |
+| `monthOverflow?` | `MonthOverflow` | The unit that takes a remainder that reaches 12 months but not a full year. `'day'` by default |
+
+Twelve 30-day months are 360 days, 5 days short of a 365-day year. Choose how 360 to 364 days are expressed:
+
+| Setting | 90 days | 361 days | 365 days |
+| --- | --- | --- | --- |
+| None (`monthOverflow: 'day'`) | 3 months | 11 months 31 days | 1 year |
+| `monthOverflow: 'month'` | 3 months | 12 months 1 day | 1 year |
+| `monthOverflow: 'year'` (drops the remaining days) | 3 months | 1 year | 1 year |
+| `daysPerMonth: 365 / 12` (12 equal months) | 2 months 29 days | 11 months 26 days | 1 year |
+
+##### Rounding while splitting
+
+By default, `toParts` returns every unit without rounding. Pass `smallestUnit` to round to that unit first; the smaller units become `0`. `roundingMode` sets how to round. The default is `'trunc'` (toward zero); pass `'halfExpand'` to round half up, or `'expand'` to round up any remainder (even one extra day counts as a month).
+
+```ts
+// 2 years, 11 months, 25 days as "3 years"
+const joined = CalendarDate.from('2023-04-01');
+const tenure = Duration.between(joined, CalendarDate.from('2026-03-26'));
+Duration.toParts(tenure, { largestUnit: 'year', smallestUnit: 'month', relativeTo: joined }); // { years: 2, months: 11, days: 0, … }
+Duration.toParts(tenure, { largestUnit: 'year', smallestUnit: 'month', roundingMode: 'halfExpand', relativeTo: joined }); // { years: 3, months: 0, days: 0, … }
+
+// The same for hours, minutes, and seconds
+Duration.toParts(5399999, { smallestUnit: 'minute' }); // { hours: 1, minutes: 29, seconds: 0, milliseconds: 0 }
+```
+
+To get the rounded length itself, or to round to an increment such as 15 minutes, use `Duration.round`.
+
+Years and months round half up from the exact middle between two boundaries: day 15 of a 30-day month, day 16 of a 31-day month, and day 183 of a 365-day year. If your rule fixes the number of days, such as "15 days or more count as a month", split without rounding and check `days` yourself.
+
+`smallestUnit` cannot be larger than `largestUnit`. It cannot be `'week'` when splitting into years and months either, because weeks are not used there (both throw a `RangeError`).
+
+Without a start date, `Duration.round` counts in years and months, the same as `largestUnit: 'year'`. When you split its result with `toParts`, pass the same `relativeTo`, `monthOverflow`, and so on.
 
 #### `PartialDate`
 
@@ -802,6 +854,9 @@ relative.format(CalendarDate.getDaysBetween(date, CalendarDate.from('2026-11-30'
 // Durations
 new Intl.DurationFormat('en-US', { style: 'long' }).format(Duration.toParts(5400000)); // '1 hour, 30 minutes'
 new Intl.DurationFormat('en-US', { style: 'digital' }).format(Duration.toParts(5400000)); // '1:30:00'
+// Years and months only
+const { years, months } = Duration.toParts(Duration.from({ days: 400 }), { largestUnit: 'year' });
+new Intl.DurationFormat('en-US', { style: 'long' }).format({ years, months }); // '1 year, 1 month'
 // Lengths over 24 hours are not carried into days
 const total = Duration.from({ hours: 100, minutes: 5 });
 new Intl.DurationFormat('en-US', { style: 'digital' }).format(Duration.toParts(total)); // '100:05:00' (hours, minutes, seconds)

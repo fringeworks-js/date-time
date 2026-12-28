@@ -1,18 +1,27 @@
 import type { RoundOptions as TimeRoundOptions } from '../../types';
+import type { YearMonthOptions } from '../types';
 
 /**
  * 長さの丸めのオプション
- * 時刻・日時の `RoundOptions` に、単位の `'millisecond'` を足したもの
+ * 時刻・日時の `RoundOptions` に、単位の `'millisecond'` と日〜年、年・月の数え方を足したもの
  */
-export type RoundOptions = Omit<TimeRoundOptions, 'unit' | 'increment'> & {
-  /**
-   * 丸める単位
-   */
-  unit: TimeRoundOptions['unit'] | 'millisecond';
+export type RoundOptions = YearMonthOptions &
+  Omit<TimeRoundOptions, 'unit' | 'increment'> & {
+    /**
+     * 丸める単位
+     */
+    unit:
+      | TimeRoundOptions['unit']
+      | 'millisecond'
+      | 'day'
+      | 'week'
+      | 'month'
+      | 'year';
 
-  /**
-   * 刻み（`unit` が `'millisecond'` で `10` なら1/100秒単位）
-   * 上の単位を割り切れる数にする（時は24、分・秒は60、ミリ秒は1000を割り切れ、それより小さい数）。デフォルトは `1`
-   */
-  increment?: number;
-};
+    /**
+     * 刻み（`unit` が `'millisecond'` で `10` なら1/100秒単位）
+     * 上の単位を割り切れる数にする（時は24、分・秒は60、ミリ秒は1000を割り切れ、それより小さい数）。
+     * 日・週・月・年では `1` だけ。デフォルトは `1`
+     */
+    increment?: number;
+  };

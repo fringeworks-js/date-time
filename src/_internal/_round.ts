@@ -3,7 +3,7 @@ import type { RoundOptions, RoundingMode } from '../types';
 import { createInvalidOptionError } from './_errors';
 
 /**
- * 丸める単位の表。単位ごとの大きさと、刻みの上限（上の単位の大きさ）
+ * 丸める単位の表。単位ごとの大きさと、刻みの上限（上の単位の大きさ。`1` なら、刻みは `1` だけ）
  */
 type RoundUnits = Readonly<Record<string, { size: number; maximum: number }>>;
 
@@ -24,6 +24,11 @@ const DURATION_UNITS: RoundUnits = {
   minute: { size: 60_000, maximum: 60 },
   second: { size: 1000, maximum: 60 },
   millisecond: { size: 1, maximum: 1000 },
+  day: { size: 86_400_000, maximum: 1 },
+  week: { size: 604_800_000, maximum: 1 },
+  // 年・月は長さが決まらないので、大きさは使わない（`roundToYearMonth` で丸める）
+  month: { size: 1, maximum: 1 },
+  year: { size: 1, maximum: 1 },
 };
 
 /**
@@ -75,7 +80,7 @@ export function validateDurationRoundOptions(
   return _validate(
     options,
     DURATION_UNITS,
-    "'hour', 'minute', 'second' or 'millisecond'",
+    "'year', 'month', 'week', 'day', 'hour', 'minute', 'second' or 'millisecond'",
   );
 }
 
@@ -105,7 +110,11 @@ function _validate(
     throw createInvalidOptionError('unit', unit, expectedUnits);
   }
   const { size, maximum } = definition;
-  if (
+  if (maximum === 1) {
+    if (increment !== 1) {
+      throw createInvalidOptionError('increment', increment, `1 for '${unit}'`);
+    }
+  } else if (
     !Number.isInteger(increment) ||
     increment < 1 ||
     increment >= maximum ||
@@ -117,14 +126,57 @@ function _validate(
       `an integer that divides ${String(maximum)} and is less than it`,
     );
   }
+  validateRoundingMode('mode', mode);
+  return { step: size * increment, parent: size * maximum, mode };
+}
+
+/**
+ * 丸め方の名前を確かめる
+ * @param name オプションの名前
+ * @param mode 丸め方
+ */
+export function validateRoundingMode(name: string, mode: RoundingMode): void {
   if (!ROUNDING_MODES.includes(mode)) {
     throw createInvalidOptionError(
-      'mode',
+      name,
       mode,
-      ROUNDING_MODES.map((name) => `'${name}'`).join(', '),
+      ROUNDING_MODES.map((item) => `'${item}'`).join(', '),
     );
   }
-  return { step: size * increment, parent: size * maximum, mode };
+}
+
+/**
+ * 区切りの間にある値（0 以上）を、次の区切りへ切り上げるか
+ * @param remainder 前の区切りからの距離
+ * @param step 前の区切りから次の区切りまでの距離
+ * @param quotient 前の区切りの番号（`halfEven` の偶数を見る）
+ * @param mode 丸め方
+ */
+export function isRoundedUp(
+  remainder: number,
+  step: number,
+  quotient: number,
+  mode: RoundingMode,
+): boolean {
+  switch (mode) {
+    case 'trunc':
+    case 'floor': {
+      return false;
+    }
+    case 'expand':
+    case 'ceil': {
+      return remainder > 0;
+    }
+    case 'halfExpand': {
+      return remainder * 2 >= step;
+    }
+    default: {
+      // halfEven
+      return (
+        remainder * 2 > step || (remainder * 2 === step && quotient % 2 === 1)
+      );
+    }
+  }
 }
 
 /**
@@ -141,27 +193,6 @@ export function roundNonNegative(
 ): number {
   const quotient = Math.floor(value / step);
   const remainder = value - quotient * step;
-  let roundUp = false;
-  switch (mode) {
-    case 'trunc':
-    case 'floor': {
-      break;
-    }
-    case 'expand':
-    case 'ceil': {
-      roundUp = remainder > 0;
-      break;
-    }
-    case 'halfExpand': {
-      roundUp = remainder * 2 >= step;
-      break;
-    }
-    default: {
-      // halfEven
-      roundUp =
-        remainder * 2 > step || (remainder * 2 === step && quotient % 2 === 1);
-      break;
-    }
-  }
+  const roundUp = isRoundedUp(remainder, step, quotient, mode);
   return (roundUp ? quotient + 1 : quotient) * step;
 }
