@@ -6,6 +6,7 @@ import type { DateTime } from '../DateTime/types';
  *
  * 1日は24時間、1週は7日として数える。負の数も使用することができる。
  * 数値なので、`a + b` で加算し、`<` で比較し、合計は `reduce` で求めることができる。
+ * 時刻や日時に加算するときは、`Time.add(time, { milliseconds: duration })` のように渡す。
  * 年・月は日数が一定でないため、時間の長さを作るときには使用することができない。表示するときに `toParts` で分ける。
  * 「3か月後」を求めるときは、`CalendarDate.add(date, { months: 3 })` のように `add` に直接渡す。
  */

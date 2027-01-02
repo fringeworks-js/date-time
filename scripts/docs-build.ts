@@ -4,6 +4,7 @@ import applyTranslations from './docs/applyTranslations';
 import collectTexts from './docs/collectTexts';
 import createDocs from './docs/createDocs';
 import createProject from './docs/createProject';
+import type { Language } from './docs/docsTypes';
 import readmeFiles from './docs/readmeFiles';
 import replaceApiTables from './docs/replaceApiTables';
 import { removeComments, translateComments } from './docs/translateComments';
@@ -12,7 +13,7 @@ import {
   findUntranslated,
   readTranslations,
 } from './docs/translations';
-import type { Language } from './docs/types';
+import docsConfig from './docsConfig';
 
 /**
  * ビルドの結果のディレクトリ。`tsdown` のあとに実行し、中身を書き換える
@@ -22,7 +23,7 @@ const PACKAGE_FILE = path.join(DIST_DIR, 'package.json');
 
 const translations = readTranslations();
 const dictionary = createDictionary(translations);
-const { project } = await createProject('ja');
+const { project, declaredTypes } = await createProject('ja');
 const texts = collectTexts(project);
 
 const untranslated = findUntranslated(texts, translations);
@@ -43,7 +44,10 @@ for (const language of ['ja', 'en'] satisfies Language[]) {
   if (language === 'en') {
     applyTranslations(texts, dictionary);
   }
-  const docs = createDocs(project, language, packageJson.version);
+  const docs = createDocs(project, language, packageJson.version, {
+    ...docsConfig,
+    declaredTypes,
+  });
   const readmeFile = readmeFiles[language];
   const readme = fs.readFileSync(readmeFile, 'utf8').replaceAll('\r\n', '\n');
   if (replaceApiTables(readme, docs) !== readme) {

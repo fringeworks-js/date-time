@@ -1,12 +1,12 @@
 import applyTranslations from './docs/applyTranslations';
 import collectTexts from './docs/collectTexts';
 import createProject from './docs/createProject';
+import type { Language } from './docs/docsTypes';
 import {
   createDictionary,
   findUntranslated,
   readTranslations,
 } from './docs/translations';
-import type { Language } from './docs/types';
 
 /**
  * API のサイトの出力先。この下に言語ごとのディレクトリを作る

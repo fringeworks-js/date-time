@@ -1632,8 +1632,8 @@
     "en": "Day of the week"
   },
   "Duration.Duration": {
-    "ja": "時間の長さ（ミリ秒の整数。`5400000` なら1時間半）\n\n1日は24時間、1週は7日として数える。負の数も使用することができる。\n数値なので、`a + b` で加算し、`<` で比較し、合計は `reduce` で求めることができる。\n年・月は日数が一定でないため、時間の長さを作るときには使用することができない。表示するときに `toParts` で分ける。\n「3か月後」を求めるときは、`CalendarDate.add(date, { months: 3 })` のように `add` に直接渡す。",
-    "en": "Duration (an integer number of milliseconds; `5400000` is an hour and a half)\n\nA day is counted as 24 hours and a week as 7 days. Negative numbers are allowed.\nA duration is a number, so it can be added with `a + b`, compared with `<`, and totaled with `reduce`.\nYears and months cannot be used to create a duration, as their number of days varies. Use `toParts` to split a duration into them for display.\nTo get the date 3 months later, pass the months directly to `add`, as in `CalendarDate.add(date, { months: 3 })`."
+    "ja": "時間の長さ（ミリ秒の整数。`5400000` なら1時間半）\n\n1日は24時間、1週は7日として数える。負の数も使用することができる。\n数値なので、`a + b` で加算し、`<` で比較し、合計は `reduce` で求めることができる。\n時刻や日時に加算するときは、`Time.add(time, { milliseconds: duration })` のように渡す。\n年・月は日数が一定でないため、時間の長さを作るときには使用することができない。表示するときに `toParts` で分ける。\n「3か月後」を求めるときは、`CalendarDate.add(date, { months: 3 })` のように `add` に直接渡す。",
+    "en": "Duration (an integer number of milliseconds; `5400000` is an hour and a half)\n\nA day is counted as 24 hours and a week as 7 days. Negative numbers are allowed.\nA duration is a number, so it can be added with `a + b`, compared with `<`, and totaled with `reduce`.\nTo add one to a time or a date-time, pass it as `Time.add(time, { milliseconds: duration })`.\nYears and months cannot be used to create a duration, as their number of days varies. Use `toParts` to split a duration into them for display.\nTo get the date 3 months later, pass the months directly to `add`, as in `CalendarDate.add(date, { months: 3 })`."
   },
   "Duration.Fields": {
     "ja": "時間の長さに変換できるオブジェクト\n\nTemporal の `Duration` もそのまま渡すことができる（年・月が 0 でなければ `RangeError`。1ミリ秒未満は切り捨てる）。",
@@ -1690,6 +1690,42 @@
   "Duration.Parts": {
     "ja": "時間の長さを単位ごとに分けた結果\n\n`largestUnit` より大きい単位は含まない。負の値では、すべての単位が負の数（または 0）になる。\n`U` は `largestUnit` の値。`'minute'` なら、分・秒・ミリ秒だけになる。",
     "en": "Duration split into units\n\nUnits larger than `largestUnit` are not included. For a negative duration, every unit is negative (or 0).\n`U` is the value of `largestUnit`. With `'minute'`, only minutes, seconds, and milliseconds are included."
+  },
+  "Duration.Parts.days": {
+    "ja": "日数",
+    "en": "Number of days"
+  },
+  "Duration.Parts.days#2": {
+    "ja": "日数（`largestUnit` が `'day'`・`'week'` のとき）",
+    "en": "Number of days (when `largestUnit` is `'day'` or `'week'`)"
+  },
+  "Duration.Parts.hours": {
+    "ja": "時間",
+    "en": "Hours"
+  },
+  "Duration.Parts.milliseconds": {
+    "ja": "ミリ秒（0〜999。`largestUnit: 'millisecond'` のときは 1000 以上にもなる）",
+    "en": "Milliseconds (0 to 999, or 1000 or more with `largestUnit: 'millisecond'`)"
+  },
+  "Duration.Parts.minutes": {
+    "ja": "分（0〜59。`largestUnit: 'minute'` のときは 60 以上にもなる）",
+    "en": "Minutes (0 to 59, or 60 or more with `largestUnit: 'minute'`)"
+  },
+  "Duration.Parts.months": {
+    "ja": "月数（`largestUnit: 'year'` のときは 0〜11。`monthOverflow: 'month'` なら 12 以上にもなる）",
+    "en": "Number of months (0 to 11 with `largestUnit: 'year'`, or 12 or more with `monthOverflow: 'month'`)"
+  },
+  "Duration.Parts.seconds": {
+    "ja": "秒（0〜59。`largestUnit: 'second'` のときは 60 以上にもなる）",
+    "en": "Seconds (0 to 59, or 60 or more with `largestUnit: 'second'`)"
+  },
+  "Duration.Parts.weeks": {
+    "ja": "週数（`largestUnit: 'week'` のとき）",
+    "en": "Number of weeks (with `largestUnit: 'week'`)"
+  },
+  "Duration.Parts.years": {
+    "ja": "年数",
+    "en": "Number of years"
   },
   "Duration.RoundOptions": {
     "ja": "時間の長さを丸めるときのオプション\n\n時刻・日時の `RoundOptions` に、単位の `'millisecond'` と日〜年、年・月の数え方を加えたもの。",
@@ -1867,33 +1903,9 @@
     "ja": "最大の単位が週以下のときの結果",
     "en": "Result when the largest unit is weeks or smaller"
   },
-  "Duration/toParts/types:HourParts.days": {
-    "ja": "日数（`largestUnit` が `'day'`・`'week'` のとき）",
-    "en": "Number of days (when `largestUnit` is `'day'` or `'week'`)"
-  },
-  "Duration/toParts/types:HourParts.milliseconds": {
-    "ja": "ミリ秒（0〜999。`largestUnit: 'millisecond'` のときは 1000 以上にもなる）",
-    "en": "Milliseconds (0 to 999, or 1000 or more with `largestUnit: 'millisecond'`)"
-  },
-  "Duration/toParts/types:HourParts.minutes": {
-    "ja": "分（0〜59。`largestUnit: 'minute'` のときは 60 以上にもなる）",
-    "en": "Minutes (0 to 59, or 60 or more with `largestUnit: 'minute'`)"
-  },
-  "Duration/toParts/types:HourParts.seconds": {
-    "ja": "秒（0〜59。`largestUnit: 'second'` のときは 60 以上にもなる）",
-    "en": "Seconds (0 to 59, or 60 or more with `largestUnit: 'second'`)"
-  },
-  "Duration/toParts/types:HourParts.weeks": {
-    "ja": "週数（`largestUnit: 'week'` のとき）",
-    "en": "Number of weeks (with `largestUnit: 'week'`)"
-  },
   "Duration/toParts/types:MonthParts": {
     "ja": "最大の単位が月のときの結果（週には分けない）",
     "en": "Result when the largest unit is months (weeks are not used)"
-  },
-  "Duration/toParts/types:MonthParts.months": {
-    "ja": "月数（`largestUnit: 'year'` のときは 0〜11。`monthOverflow: 'month'` なら 12 以上にもなる）",
-    "en": "Number of months (0 to 11 with `largestUnit: 'year'`, or 12 or more with `monthOverflow: 'month'`)"
   },
   "Duration/toParts/types:YearParts": {
     "ja": "最大の単位が年のときの結果（週には分けない）",
@@ -2432,8 +2444,8 @@
     "en": "Number of years"
   },
   "FiscalYear.FiscalYear": {
-    "ja": "年度（`2026`）\n\n1〜9999 の整数。年（`Year`）とは型で区別しない。\n期間は、年度の定義（`startMonth`・`naming`）で決まる。",
-    "en": "Fiscal year (`2026`)\n\nAn integer from 1 to 9999. Its type is not distinguished from a year (`Year`).\nThe fiscal year definition (`startMonth`, `naming`) determines when it starts and ends."
+    "ja": "年度（`2026`）\n\n1〜9999 の整数。年（`Year`）とは型で区別しない。\n期間は、年度の定義（`startMonth`・`naming`）で決まる。デフォルトは4月始まりで、`2026` は2026年4月〜2027年3月。",
+    "en": "Fiscal year (`2026`)\n\nAn integer from 1 to 9999. Its type is not distinguished from a year (`Year`).\nThe fiscal year definition (`startMonth`, `naming`) determines when it starts and ends. It starts in April by default, so `2026` is April 2026 to March 2027."
   },
   "FiscalYear.add": {
     "ja": "年度に年数を加算する（負の数で減算する）",
@@ -4632,8 +4644,8 @@
     "en": "What to return for days outside the month (days of the adjacent months in the first and last weeks)\n\n- `'date'`: the date in the adjacent month (default), ready for calendars that show these days dimmed\n- `'null'`: `null`"
   },
   "YearMonth.YearMonth": {
-    "ja": "年月（`'2026-12'`）\n\nHTML の `month` の入力欄・Temporal の `PlainYearMonth` と同じ形式で、年は 0001〜9999。\n値は文字列なので、`===` で比較でき、文字列のまま並べ替えることができる。\n外部から受け取った文字列は `YearMonth.from` か `YearMonth.isValid` で検証してから使う。",
-    "en": "Year-month (`'2026-12'`)\n\nUses the same format as the HTML `month` input and Temporal's `PlainYearMonth`, with years from 0001 to 9999.\nThe value is a plain string, so it can be compared with `===` and sorted as a string.\nValidate strings from external sources with `YearMonth.from` or `YearMonth.isValid` before use."
+    "ja": "年月（`'2026-12'`）\n\nHTML の `month` の入力欄・Temporal の `PlainYearMonth` と同じ形式で、年は 0001〜9999。\n`closingDay` を受け取る関数では、締め日を基準にした月として扱うことができる（20日締めの12月分は、11月21日〜12月20日）。\n値は文字列なので、`===` で比較でき、文字列のまま並べ替えることができる。\n外部から受け取った文字列は `YearMonth.from` か `YearMonth.isValid` で検証してから使う。",
+    "en": "Year-month (`'2026-12'`)\n\nUses the same format as the HTML `month` input and Temporal's `PlainYearMonth`, with years from 0001 to 9999.\nFunctions that take `closingDay` can treat it as a month based on the closing day (with 20, December runs from November 21 to December 20).\nThe value is a plain string, so it can be compared with `===` and sorted as a string.\nValidate strings from external sources with `YearMonth.from` or `YearMonth.isValid` before use."
   },
   "YearMonth.add": {
     "ja": "年月に年・月を加算する（負の数で減算する）\n\n日を持たないので、月末の調整は起きない。",

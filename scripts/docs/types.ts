@@ -1,9 +1,4 @@
 /**
- * 説明の言語
- */
-export type Language = 'ja' | 'en';
-
-/**
  * 説明の文章1つ
  */
 export type DocText = {
@@ -47,69 +42,3 @@ export type Translation = {
  * 英訳のファイル（キーは `DocText` の `key`）
  */
 export type Translations = Record<string, Translation>;
-
-/**
- * 公開用の JSON の、引数・プロパティ
- */
-export type DocsField = {
-  name: string;
-  type: string;
-  optional?: true;
-  description?: string;
-};
-
-/**
- * 公開用の JSON の、呼び出し方1つ
- */
-export type DocsSignature = {
-  /**
-   * 関数と引数の名前（`getRange(yearMonth, options)` など）
-   */
-  signature: string;
-  description?: string;
-  params: DocsField[];
-  returns: { type: string; description?: string };
-  throws?: { type?: string; description: string }[];
-  deprecated?: string;
-};
-
-/**
- * 公開用の JSON の関数。呼び出し方が複数あるときは、2つ目からを `overloads` に入れる
- */
-export type DocsFunction = DocsSignature & {
-  name: string;
-  overloads?: DocsSignature[];
-};
-
-/**
- * 公開用の JSON の型
- */
-export type DocsType = {
-  name: string;
-
-  /**
-   * 型の中身。プロパティだけの型では、`properties` と同じなので省く
-   */
-  type?: string;
-  description?: string;
-  properties?: DocsField[];
-  deprecated?: string;
-};
-
-/**
- * 公開用の JSON（`docs/ja.json`・`docs/en.json`）
- */
-export type Docs = {
-  version: string;
-  language: Language;
-  namespaces: {
-    name: string;
-    functions: DocsFunction[];
-    types: DocsType[];
-  }[];
-
-  /**
-   * 名前空間の外の型（共通のオプションなど）
-   */
-  types: DocsType[];
-};

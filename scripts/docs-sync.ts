@@ -3,6 +3,7 @@ import applyTranslations from './docs/applyTranslations';
 import collectTexts from './docs/collectTexts';
 import createDocs from './docs/createDocs';
 import createProject from './docs/createProject';
+import type { Language } from './docs/docsTypes';
 import findInvalidSummaries from './docs/findInvalidSummaries';
 import readmeFiles from './docs/readmeFiles';
 import replaceApiTables from './docs/replaceApiTables';
@@ -14,10 +15,10 @@ import {
   TRANSLATIONS_FILE,
   writeTranslations,
 } from './docs/translations';
-import type { Language } from './docs/types';
+import docsConfig from './docsConfig';
 
 // JSDoc の説明を集め、概要の決まりに合っているかを調べる
-const { project } = await createProject('ja');
+const { project, declaredTypes } = await createProject('ja');
 const texts = collectTexts(project);
 const invalid = findInvalidSummaries(texts);
 if (invalid.length) {
@@ -52,7 +53,7 @@ for (const language of ['ja', 'en'] satisfies Language[]) {
   const readme = fs.readFileSync(readmeFile, 'utf8').replaceAll('\r\n', '\n');
   const nextReadme = replaceApiTables(
     readme,
-    createDocs(project, language, ''),
+    createDocs(project, language, '', { ...docsConfig, declaredTypes }),
   );
   if (nextReadme !== readme) {
     fs.writeFileSync(readmeFile, nextReadme);

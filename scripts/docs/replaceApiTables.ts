@@ -1,4 +1,4 @@
-import type { Docs, DocsFunction } from './types';
+import type { Docs, DocsFunction } from './docsTypes';
 
 /**
  * 名前空間の見出し（「#### `CalendarDate`」）
@@ -45,12 +45,11 @@ export default function replaceApiTables(readme: string, docs: Docs) {
 
 function _createRow(
   namespace: string,
-  { name, params, description }: DocsFunction,
+  { name, signature, description }: DocsFunction,
 ) {
   if (!description) {
     throw new Error(`説明がありません: ${namespace}.${name}`);
   }
-  const args = params.map((param) => param.name + (param.optional ? '?' : ''));
   const summary = description.split('\n')[0]!.replaceAll('|', '\\|');
-  return `| \`${name}(${args.join(', ')})\` | ${summary} |`;
+  return `| \`${signature}\` | ${summary} |`;
 }

@@ -5,6 +5,7 @@ import {
   validateDayStartHour,
 } from '../../_internal/_dayBoundary';
 import type { CalendarDate } from '../../CalendarDate/types';
+import type { DayBoundaryOptions } from '../../types';
 import type { DateTime } from '../types';
 
 /**
@@ -18,7 +19,7 @@ import type { DateTime } from '../types';
  */
 export default function toCalendarDate(
   dateTime: DateTime,
-  options: { dayStartHour?: number } = {},
+  options: Pick<DayBoundaryOptions, 'dayStartHour'> = {},
 ): CalendarDate {
   return fromParts(
     toDateParts(

@@ -1,4 +1,4 @@
-import type { Language } from './types';
+import type { Language } from './docsTypes';
 
 /**
  * 言語ごとの README のファイル名
