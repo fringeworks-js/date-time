@@ -2,10 +2,10 @@ import { intersectInclusive } from '../../_internal/_range';
 import type { Bounded, YearMonthRange } from '../types';
 
 /**
- * 2つの範囲の重なった部分
+ * 2つの範囲が重なる部分
  * @param a 年月の範囲
  * @param b 年月の範囲
- * @returns 重なった部分の範囲。重ならなければ `undefined`
+ * @returns 重なる部分の範囲。重ならなければ `undefined`
  */
 function getIntersection(a: Bounded, b: YearMonthRange): Bounded | undefined;
 function getIntersection(a: YearMonthRange, b: Bounded): Bounded | undefined;

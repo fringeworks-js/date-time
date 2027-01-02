@@ -2,7 +2,7 @@ import type { Year } from '../../Year/types';
 import type { DateTime } from '../types';
 
 /**
- * 日時の年の数
+ * 日時から年を取得する
  * @param dateTime 日時
  * @returns 年
  */

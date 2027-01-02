@@ -16,14 +16,15 @@ import type { DateTime } from '../types';
 import type { DurationLike } from './types';
 
 /**
- * 日時に長さを足す（負の数で引く）
- * 年と月を先に足し、足した先の月に同じ日が無ければ末日にしてから、週・日・時・分・秒を足す（Temporal の `add` と同じ）。
- * 日時は壁時計の値なので、1日は常に24時間（夏時間を考えない）。日をまたげば日付に繰り上がる
+ * 日時に年・月・週・日・時・分・秒・ミリ秒を加算する（負の数で減算する）
+ *
+ * 年と月を先に加算し、その月に同じ日がなければ末日にしてから、週以下の単位を加算する（Temporal の `add` と同じ）。
+ * 日時はタイムゾーンを持たないので、1日は常に24時間になる（夏時間は考慮しない）。
+ * ミリ秒も加算することができる（`Duration` は `{ milliseconds: d }` で渡す）。計算結果の1秒未満は切り捨てる。
  * @param dateTime 日時
- * ミリ秒も足せる（`Duration` は `{ milliseconds: d }` で渡す）。足した結果の1秒に満たない分は切り捨てる
- * @param duration 足す長さ（`{ hours: 1, minutes: 30 }` など）。型に無い単位は型エラーになる（実行時は無視する）
- * @returns 足した日時
- * @throws {RangeError} 整数でない長さを渡した場合や、0001〜9999 年を外れる場合
+ * @param duration 加算する値（`{ hours: 1, minutes: 30 }` など）。型にない単位は型エラーになる（実行時は無視する）
+ * @returns 計算後の日時
+ * @throws {RangeError} 整数でない値を渡した場合や、0001〜9999 年に収まらない場合
  */
 export default function add<D extends DurationLike>(
   dateTime: DateTime,

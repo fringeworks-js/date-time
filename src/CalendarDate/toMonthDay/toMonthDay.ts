@@ -4,7 +4,7 @@ import type { MonthDay } from '../../MonthDay/types';
 import type { CalendarDate } from '../types';
 
 /**
- * 日付の月日（`MonthDay.fromCalendarDate` と同じ）
+ * 日付から月日を取得する（`MonthDay.fromCalendarDate` と同じ）
  * @param date 日付
  * @returns 月日
  */

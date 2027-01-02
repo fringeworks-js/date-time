@@ -15,17 +15,17 @@ import type { Time } from '../../Time/types';
 import type { Duration } from '../types';
 
 /**
- * 2つの日付・時刻・日時・瞬間の差を、長さ（ミリ秒）で求める（`end - start`）
+ * 2つの日付・時刻・日時・タイムスタンプの差（ミリ秒。`end - start`）
+ *
  * `end` が `start` より前なら負の数になる。
- * - 日付は0時から0時までの長さ（`end` の日は含まない）。1日は24時間として数える
- * - 時刻は日をまたがない（23:00 から 01:00 は −22時間。日をまたぐ長さは `TimeRange` で求める）
- * - 日時は壁時計の値なので、夏時間をまたいでも1日は24時間として数える
- * - 瞬間は実際の経過時間。夏時間をまたぐと、時計の上の長さと1時間ずれる。
- *   年・月に分けるときは、始まりと終わりを日時に変えてから差を求める
- * @param start 始まり
- * @param end 終わり（`start` と同じ種類）
- * @returns 長さ（ミリ秒）
- * @throws {RangeError} 種類の違う値を渡した場合
+ * - 日付は、0時から0時までの長さ（`end` の日は含まない）。1日は24時間として数える
+ * - 時刻は、日付をまたがない（23:00 から 01:00 は −22時間。日付をまたぐ長さは `TimeRange` で求める）
+ * - 日時は、タイムゾーンを持たないので、夏時間の切り替えがある日も24時間として数える
+ * - タイムスタンプは、実際の経過時間。夏時間の切り替えをまたぐと、時計の表示の差とは1時間ずれる。年・月に分けるときは、開始と終了を日時に変換してから差を求める
+ * @param start 開始
+ * @param end 終了（`start` と同じ種類）
+ * @returns 時間の長さ（ミリ秒）
+ * @throws {RangeError} 種類が異なる値を渡した場合
  */
 function between(start: CalendarDate, end: CalendarDate): Duration;
 function between(start: Time, end: Time): Duration;

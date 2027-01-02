@@ -1,6 +1,7 @@
 /**
- * 月日にできるオブジェクト
- * `month` の代わりに `monthCode`（`'M12'`）を持つ Temporal の `PlainMonthDay` もそのまま渡せる
+ * 月日に変換できるオブジェクト
+ *
+ * `month` の代わりに `monthCode`（`'M12'`）を持つ Temporal の `PlainMonthDay` もそのまま渡すことができる。
  */
 export type Fields = {
   /**

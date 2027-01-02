@@ -1,55 +1,56 @@
 /**
- * 長さにできるオブジェクト
- * Temporal の `Duration` もそのまま渡せる（年・月が 0 でなければ `RangeError`、1ミリ秒より細かい値は切り捨てる）
+ * 時間の長さに変換できるオブジェクト
+ *
+ * Temporal の `Duration` もそのまま渡すことができる（年・月が 0 でなければ `RangeError`。1ミリ秒未満は切り捨てる）。
  */
 export type Fields = {
   /**
-   * 週の数
+   * 週数
    */
   weeks?: number;
 
   /**
-   * 日の数
+   * 日数
    */
   days?: number;
 
   /**
-   * 時の数
+   * 時間
    */
   hours?: number;
 
   /**
-   * 分の数
+   * 分
    */
   minutes?: number;
 
   /**
-   * 秒の数
+   * 秒
    */
   seconds?: number;
 
   /**
-   * ミリ秒の数
+   * ミリ秒
    */
   milliseconds?: number;
 
   /**
-   * マイクロ秒の数（ミリ秒より細かい部分は切り捨てる）
+   * マイクロ秒（1ミリ秒未満は切り捨てる）
    */
   microseconds?: number;
 
   /**
-   * ナノ秒の数（ミリ秒より細かい部分は切り捨てる）
+   * ナノ秒（1ミリ秒未満は切り捨てる）
    */
   nanoseconds?: number;
 
   /**
-   * 年の数（Temporal の `Duration` が持つ。0 だけを受け付ける）
+   * 年数（Temporal の `Duration` が持つ。0 だけを受け付ける）
    */
   years?: number;
 
   /**
-   * 月の数（Temporal の `Duration` が持つ。0 だけを受け付ける）
+   * 月数（Temporal の `Duration` が持つ。0 だけを受け付ける）
    */
   months?: number;
 };

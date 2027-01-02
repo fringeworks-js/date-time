@@ -7,15 +7,16 @@ import type { TimeRange } from '../types';
 import type { Step } from './types';
 
 /**
- * 範囲の時刻を、一定の間隔で順に返す（終わりは含まない）
- * `iterate({ start: '09:00:00', end: '12:00:00' }, { minutes: 30 })` は 09:00・09:30 … 11:30。
- * 日をまたぐ範囲では、0時を過ぎた時刻も続けて返す。
- * `includeEnd: true` を渡すと、刻みがちょうど終わりに届くときは終わりも返す（上の例なら 12:00 も）
+ * 範囲の時刻を、一定の間隔で順に返す（終了は含まない）
+ *
+ * `iterate({ start: '09:00:00', end: '12:00:00' }, { minutes: 30 })` は 09:00・09:30 … 11:30 を返す。
+ * 日付をまたぐ範囲では、0時以降の時刻も続けて返す。
+ * `includeEnd: true` を指定すると、間隔がちょうど終了時刻に届くときは終了時刻も返す（上の例なら 12:00 も返す）。
  * @param range 時刻の範囲
- * @param step 刻み（`{ minutes: 30 }` など）
- * @param options 終わりを含めるか
+ * @param step 間隔（`{ minutes: 30 }` など）
+ * @param options 終了を含めるかどうか
  * @returns 時刻を返す generator
- * @throws {RangeError} 刻みが正の長さでない場合や、秒の整数にならない場合
+ * @throws {RangeError} 間隔が 0 以下の場合や、秒の整数にならない場合
  */
 export default function* iterate(
   range: TimeRange,

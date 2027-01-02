@@ -3,8 +3,9 @@ import { toYearMonthParts } from '../../_internal/_yearMonth';
 import type { YearMonth } from '../types';
 
 /**
- * 年月の1日の0時の、ローカルの `Date` にする
- * `Intl.DateTimeFormat` などで年月を書式化するときに使う（`{ year: 'numeric', month: 'long' }` など）
+ * 年月の1日の0時を表す、ローカルの `Date` に変換する
+ *
+ * `Intl.DateTimeFormat` などで年月を書式化するときに使う（`{ year: 'numeric', month: 'long' }` など）。
  * @param yearMonth 年月
  * @returns 1日のローカルの0時の `Date`
  */

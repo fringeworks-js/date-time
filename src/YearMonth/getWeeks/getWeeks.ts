@@ -9,15 +9,16 @@ import type { YearMonth } from '../types';
 import type { GetWeeksOptions } from './types';
 
 /**
- * 月のカレンダーの週の並び
- * 1週は7日の配列で、週の始まりはデフォルトで日曜（`weekStartsOn`）。
- * 月の外の日は、デフォルトで前後の月の日付になる。`outsideDays: 'null'` で `null` になる。
- * 月の外の日かは `YearMonth.contains` で見分けられる。
- * ISO 8601 の週（月曜始まりで、年をまたぐ週の数え方が決まっている週）とは別のもの
+ * カレンダーの週の並び
+ *
+ * 1週は7日の配列で、週の最初の曜日はデフォルトで日曜（`weekStartsOn`）。
+ * 月の外の日は、デフォルトで前後の月の日付になる。`outsideDays: 'null'` を指定すると `null` になる。
+ * 月の外の日かどうかは `YearMonth.contains` で判定できる。
+ * ISO 8601 の週（月曜始まりで、年をまたぐ週の数え方が決まっている週）とは異なる。
  * @param yearMonth 年月
  * @param options オプション
  * @returns 週の配列（4〜6週）
- * @throws {RangeError} 正しくないオプションを渡した場合や、月の外の日が 0001〜9999 年を外れる場合
+ * @throws {RangeError} オプションが不正な場合や、月の外の日が 0001〜9999 年に収まらない場合
  */
 export default function getWeeks(
   yearMonth: YearMonth,

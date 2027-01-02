@@ -11,11 +11,12 @@ import type { FiscalYear } from '../types';
 
 /**
  * 年度の年月の範囲（両端を含む）
- * 4月始まりの2026年度は `{ start: '2026-04', end: '2027-03' }`
+ *
+ * 4月始まりの2026年度は `{ start: '2026-04', end: '2027-03' }`。
  * @param fiscalYear 年度
  * @param options 年度の定義
  * @returns `{ start, end }`（両端を含む）
- * @throws {RangeError} 年度が正しくない場合や、範囲が 0001〜9999 年を外れる場合
+ * @throws {RangeError} 年度が不正な場合や、範囲が 0001〜9999 年に収まらない場合
  */
 export default function getYearMonthRange(
   fiscalYear: FiscalYear,

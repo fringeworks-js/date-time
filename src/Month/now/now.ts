@@ -4,10 +4,11 @@ import type { DayBoundaryOptions } from '../../types';
 import type { Month } from '../types';
 
 /**
- * 今月の月
- * `timeZone` を省くと、実行している環境のローカルの今日の月になる。
- * `dayStartHour` を指定すると、区切りより前の時刻は前の日として扱う
- * @param options 場所と1日の区切りのオプション
+ * 今月の月番号
+ *
+ * `timeZone` を省略すると、実行環境のタイムゾーンでの今日の月になる。
+ * `dayStartHour` を指定すると、その時刻より前は前日として扱う。
+ * @param options タイムゾーンと、日付が変わる時刻のオプション
  * @returns 月
  */
 export default function now(options: DayBoundaryOptions = {}): Month {

@@ -5,7 +5,7 @@ import {
 } from '../../_internal/_week';
 
 /**
- * 週の年の、ISO の週の数
+ * 週の年にある ISO 週の数
  * @param weekYear 週の年（1〜9999）
  * @returns 52 か 53
  * @throws {RangeError} 1〜9999 の整数でない場合

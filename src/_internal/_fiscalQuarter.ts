@@ -122,7 +122,7 @@ export function getFiscalQuarterOf(
  * 年度の最初の月から何か月かの範囲を、年月の範囲にする
  * @param fiscalYear 年度
  * @param firstMonth 年度の何か月目から（0 から数える）
- * @param months 月の数
+ * @param months 月数
  * @param definition 年度の定義
  * @param kind 範囲を外れたときのエラーに出す値の種類の名前
  */
@@ -144,7 +144,7 @@ export function getFiscalYearMonthRange(
  * 年度の最初の月から何か月かの範囲を、日付の範囲にする（締め日を考える）
  * @param fiscalYear 年度
  * @param firstMonth 年度の何か月目から（0 から数える）
- * @param months 月の数
+ * @param months 月数
  * @param definition 年度の定義
  * @param closingDay 締め日（確かめた値）
  */

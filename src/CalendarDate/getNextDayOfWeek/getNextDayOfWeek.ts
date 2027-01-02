@@ -9,13 +9,14 @@ import type { InclusiveOptions } from '../../types';
 import type { CalendarDate } from '../types';
 
 /**
- * 日付の次のその曜日の日付（「次の月曜」）
- * 日付がその曜日のときは7日後を返す。`inclusive: true` なら日付そのものを返す
+ * 指定した曜日の、次の日付（「次の月曜」など）
+ *
+ * 基準の日付がその曜日なら、7日後を返す。`inclusive: true` を指定すると、基準の日付を返す。
  * @param date 基準の日付
  * @param dayOfWeek 曜日（ISO 8601 の 1〜7。日曜は `0` も受け付ける）
  * @param options オプション
- * @returns 次のその曜日の日付
- * @throws {RangeError} 正しくない曜日を渡した場合や、9999年12月31日より後になる場合
+ * @returns 指定した曜日の、次の日付
+ * @throws {RangeError} 曜日が不正な場合や、9999年12月31日より後になる場合
  */
 export default function getNextDayOfWeek(
   date: CalendarDate,

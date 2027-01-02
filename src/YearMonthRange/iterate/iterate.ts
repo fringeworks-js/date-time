@@ -12,7 +12,7 @@ import type { YearMonthRange } from '../types';
  * 範囲の年月を、1か月ずつ順に返す（両端を含む）
  * @param range 年月の範囲
  * @returns 年月を返す generator
- * @throws {RangeError} 開いた範囲の場合
+ * @throws {RangeError} 開始または終了のない範囲の場合
  */
 export default function* iterate(
   range: YearMonthRange,

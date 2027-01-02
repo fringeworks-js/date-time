@@ -6,13 +6,14 @@ import type { ExtendedTime } from '../types';
 import type { DurationLike } from './types';
 
 /**
- * 24時を超える時刻に時・分・秒を足す（負の数で引く）
- * 時刻（`Time.add`）と違って一周せず、00:00:00〜47:59:59 を外れたらエラーにする
+ * 24時を超える時刻に時・分・秒・ミリ秒を加算する（負の数で減算する）
+ *
+ * `Time.add` と異なり、0時に戻らない。00:00:00〜47:59:59 に収まらなければエラーになる。
+ * ミリ秒も加算することができる（`Duration` は `{ milliseconds: d }` で渡す）。計算結果の1秒未満は切り捨てる。
  * @param extendedTime 24時を超える時刻
- * ミリ秒も足せる（`Duration` は `{ milliseconds: d }` で渡す）。足した結果の1秒に満たない分は切り捨てる
- * @param duration 足す長さ（`{ hours: 2 }` など）。型に無い単位は型エラーになる（実行時は無視する）
- * @returns 足した時刻
- * @throws {RangeError} 整数でない長さを渡した場合や、範囲を外れる場合
+ * @param duration 加算する値（`{ hours: 2 }` など）。型にない単位は型エラーになる（実行時は無視する）
+ * @returns 計算後の時刻
+ * @throws {RangeError} 整数でない値を渡した場合や、範囲に収まらない場合
  */
 export default function add<D extends DurationLike>(
   extendedTime: ExtendedTime,

@@ -129,9 +129,9 @@ export function toMagnitudeMode(
 }
 
 /**
- * 符号のある整数を、刻みの倍数に丸める（0 から数える。Temporal の `Duration#round` と同じ）
+ * 符号のある整数を、丸めの間隔の倍数に丸める（0 から数える。Temporal の `Duration#round` と同じ）
  * @param value 整数
- * @param step 刻み
+ * @param step 丸めの間隔
  * @param mode 丸め方
  */
 export function roundSigned(

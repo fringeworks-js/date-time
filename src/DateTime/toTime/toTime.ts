@@ -2,7 +2,7 @@ import type { Time } from '../../Time/types';
 import type { DateTime } from '../types';
 
 /**
- * 日時の時刻の部分
+ * 日時から時刻を取得する
  * @param dateTime 日時
  * @returns 時刻
  */

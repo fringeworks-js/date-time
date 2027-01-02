@@ -20,18 +20,16 @@ const EXPECTED =
   '{ start, end } or an ISO 8601 interval such as "2026-12-01/2026-12-07" (".." for an open end)';
 
 /**
- * オブジェクト・文字列を確かめて、日付の範囲にする
+ * オブジェクト・文字列を検証し、日付の範囲に変換する
  *
- * - オブジェクトは `{ start, end }`。端は `CalendarDate.from` が受け付けるもの（日時の文字列・Temporal の `PlainDate` など）で、
- *   `null`・`undefined`・省略は開いた端になる
- * - 文字列は ISO 8601 の範囲（`'2026-12-01/2026-12-07'`）。開いた端は `..`（`'2026-12-01/..'`）
- * - 始まりが終わりより後なら `RangeError`（黙って入れ替えない）
- * - `excludeEnd: true` を渡すと、終わりの日を除いて前の日までの範囲にする（12/1〜12/3 の宿泊は `12-01`〜`12-02` の2泊）。
- *   始まりと終わりが同じ日なら、1日も残らないので `RangeError`
+ * - オブジェクトは `{ start, end }`。`start`・`end` には、`CalendarDate.from` が受け付ける値（日時の文字列、Temporal の `PlainDate` など）を渡すことができる。`null`・`undefined`・省略は、開始または終了がないものとして扱う
+ * - 文字列は ISO 8601 の範囲（`'2026-12-01/2026-12-07'`）。開始または終了がない側は `..` にする（`'2026-12-01/..'`）
+ * - 開始が終了より後なら `RangeError`（入れ替えない）
+ * - `excludeEnd: true` を指定すると、終了日を除き、前日までの範囲にする（12/1〜12/3 の宿泊は `12-01`〜`12-02` の2泊）。開始日と終了日が同じなら、日付が残らないので `RangeError`
  * @param value オブジェクトか文字列
- * @param options 端の文字列を読むときのオプション（`CalendarDate.from` と同じ）と、終わりを除くか
+ * @param options 文字列を読み取るときのオプション（`CalendarDate.from` と同じ）と、終了日を除くかどうか
  * @returns 日付の範囲
- * @throws {RangeError} 日付の範囲にできない場合
+ * @throws {RangeError} 日付の範囲に変換できない場合
  */
 export default function from(
   value: Fields | string,

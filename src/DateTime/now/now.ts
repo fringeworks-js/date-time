@@ -5,12 +5,13 @@ import type { DateTime } from '../types';
 import type { NowOptions } from './types';
 
 /**
- * 今の日時
- * `timeZone` を省くと、実行している環境のローカルの日時になる。
- * デフォルトは分まで（秒は 0）。秒まで欲しいときは `{ smallestUnit: 'second' }` を渡す
- * @param options 場所と細かさのオプション
- * @returns 今の日時
- * @throws {RangeError} オプションが正しくない場合
+ * 現在の日時
+ *
+ * `timeZone` を省略すると、実行環境のタイムゾーンでの日時になる。
+ * デフォルトでは分まで取得する（秒は 0）。秒まで必要なときは `{ smallestUnit: 'second' }` を指定する。
+ * @param options タイムゾーンと最小の単位のオプション
+ * @returns 現在の日時
+ * @throws {RangeError} オプションが不正な場合
  */
 export default function now(options: NowOptions = {}): DateTime {
   const { smallestUnit = 'minute' } = options;

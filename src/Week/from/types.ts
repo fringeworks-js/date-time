@@ -1,6 +1,7 @@
 /**
- * 週にできるオブジェクト
- * `{ weekYear, week }` か、日付（`{ year, month, day }`。Temporal の `PlainDate` もそのまま渡せる）
+ * 週に変換できるオブジェクト
+ *
+ * `{ weekYear, week }` か、日付（`{ year, month, day }`。Temporal の `PlainDate` もそのまま渡すことができる）。
  */
 export type Fields =
   | {

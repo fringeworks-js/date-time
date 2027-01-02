@@ -210,7 +210,7 @@ function _createGrid(
 
 /**
  * 長さを、年・月と、月に満たない残りに分ける
- * @param duration 長さ（ミリ秒）
+ * @param duration 時間の長さ（ミリ秒）
  * @param withYears 年に分けるか（`false` なら月だけで数える）
  * @param options 年・月の数え方
  * @returns 年・月の数と残りのミリ秒の数（どれも 0 以上。符号は付けない）
@@ -234,7 +234,7 @@ export function splitYearMonth(
  * 長さを、年・月の区切りに丸める。前後の区切りの真ん中を四捨五入の境にする
  * 起点が無いときは、年を使って数えるかどうかで月の区切りがずれるので、分けるときと同じ `withYears` を渡す
  * （545日は、年を使うと1年6か月ちょうど、月だけだと18か月と5日）
- * @param duration 長さ（ミリ秒）
+ * @param duration 時間の長さ（ミリ秒）
  * @param unit 丸める単位
  * @param mode 丸め方
  * @param withYears 年を使って数えるか

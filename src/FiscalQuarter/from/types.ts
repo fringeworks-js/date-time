@@ -1,5 +1,5 @@
 /**
- * 四半期にできるオブジェクト
+ * 四半期に変換できるオブジェクト
  */
 export type Fields = {
   /**
@@ -8,7 +8,7 @@ export type Fields = {
   fiscalYear: number;
 
   /**
-   * 何番目の四半期か（1〜4）
+   * 四半期の番号（1〜4）
    */
   quarter: number;
 };

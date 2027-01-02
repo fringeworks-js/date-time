@@ -2,9 +2,10 @@ import { compareRanges } from '../../_internal/_range';
 import type { DateRange } from '../types';
 
 /**
- * 2つの範囲の前後を比べる（始まり、次に終わりの順）
- * 開いた始まりは最も前、開いた終わりは最も後として並べる。
- * `Array#sort` の比較の関数としてそのまま渡せる
+ * 2つの範囲を比較する（開始、終了の順）
+ *
+ * 開始のない範囲は最も前、終了のない範囲は最も後になる。
+ * `Array#sort` の比較関数としてそのまま渡すことができる。
  * @param a 日付の範囲
  * @param b 日付の範囲
  * @returns `a` が前なら `-1`、同じなら `0`、後なら `1`

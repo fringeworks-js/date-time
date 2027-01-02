@@ -3,7 +3,7 @@ import type { Quarter } from '../../Quarter/types';
 import type { FiscalQuarter } from '../types';
 
 /**
- * 何番目の四半期か
+ * 四半期から番号を取得する
  * @param fiscalQuarter 四半期
  * @returns 1〜4
  */

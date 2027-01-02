@@ -6,9 +6,10 @@ import type { CalendarDate } from '../../CalendarDate/types';
 import type { YearMonth } from '../types';
 
 /**
- * 年月の中の日を指して、日付にする
- * その月の日数より大きい日は末日にする（「毎月31日」は、2月は28日か29日になる）。
- * `'last'` で末日になる
+ * 年月に日を指定して、日付にする
+ *
+ * その月の日数より大きい日は末日になる（「毎月31日」は、2月は28日か29日）。
+ * `'last'` を指定すると末日になる。
  * @param yearMonth 年月
  * @param day 日（1〜31 の整数）か、末日を表す `'last'`
  * @returns 日付

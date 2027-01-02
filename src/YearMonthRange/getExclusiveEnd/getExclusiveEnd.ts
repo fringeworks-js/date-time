@@ -9,10 +9,10 @@ import type { YearMonth } from '../../YearMonth/types';
 import type { Bounded, YearMonthRange } from '../types';
 
 /**
- * 範囲の終わりの次の月（終わりを含まない比べ方に使う。`year_month < getExclusiveEnd(r)`）
+ * 範囲の終了の翌月（終了の月を含まない条件で比較するときに使う。`year_month < getExclusiveEnd(r)`）
  * @param range 年月の範囲
- * @returns 終わりの次の月。終わりが開いていれば `null`
- * @throws {RangeError} 終わりが 9999-12 の場合
+ * @returns 終了の翌月。終了のない範囲では `null`
+ * @throws {RangeError} 終了が 9999-12 の場合
  */
 function getExclusiveEnd(range: Bounded): YearMonth;
 function getExclusiveEnd(range: YearMonthRange): YearMonth | null;

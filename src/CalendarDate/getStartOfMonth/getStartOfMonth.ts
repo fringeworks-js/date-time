@@ -2,7 +2,7 @@ import { fromParts, toParts } from '../../_internal/_calendarDate';
 import type { CalendarDate } from '../types';
 
 /**
- * 日付の月の1日
+ * 日付が属する月の1日
  * @param date 日付
  * @returns その月の1日
  */

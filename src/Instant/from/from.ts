@@ -29,7 +29,7 @@ function _fromEpochMilliseconds(value: unknown, original: unknown): Instant {
 }
 
 /**
- * 日時の文字列を瞬間にする
+ * 日時の文字列をタイムスタンプにする
  */
 function _fromString(value: string, options: TimeZoneOptions): Instant {
   const { precision, wallClock, millisecond, offsetMinutes } =
@@ -53,17 +53,16 @@ function _fromString(value: string, options: TimeZoneOptions): Instant {
 }
 
 /**
- * 値を確かめて、瞬間にする
+ * 値を検証し、タイムスタンプに変換する
  *
- * - `Date`・エポックからのミリ秒（整数）・`{ epochMilliseconds }`（Temporal の `Instant`）
- * - `Z` 付き・オフセット付きの日時の文字列（`'2026-12-03T20:30:00+09:00'`）は、`Z` の形に揃える。1ミリ秒より細かい値は切り捨てる
- * - タイムゾーンの無い日時の文字列は、`timeZone` を指定しないと `RangeError`。指定すると、その場所の壁時計の日時として読む
- *   （夏時間で時計が飛ぶ・重なる時刻は `DateTime.toDate` と同じ）
+ * - `Date`・エポックからのミリ秒（整数）・`{ epochMilliseconds }`（Temporal の `Instant`）を受け付ける
+ * - `Z` 付き・オフセット付きの日時の文字列（`'2026-12-03T20:30:00+09:00'`）は、`Z` の形式に揃える。1ミリ秒未満は切り捨てる
+ * - タイムゾーンのない日時の文字列は、`timeZone` を指定すると、そのタイムゾーンの日時として扱う。指定しなければ `RangeError`（夏時間の切り替えで存在しない時刻・2回ある時刻の扱いは `DateTime.toDate` と同じ）
  * - 日付だけ・年月の文字列は `RangeError`
- * @param value 瞬間にする値
- * @param options タイムゾーンの無い文字列を、どの場所の壁時計の日時として読むか
- * @returns 瞬間
- * @throws {RangeError} 瞬間にできない場合や、0001〜9999 年を外れる場合
+ * @param value 変換する値
+ * @param options タイムゾーンのない文字列を、どのタイムゾーンの日時として扱うか
+ * @returns タイムスタンプ
+ * @throws {RangeError} タイムスタンプに変換できない場合や、0001〜9999 年に収まらない場合
  */
 export default function from(
   value: Date | number | string | Fields,

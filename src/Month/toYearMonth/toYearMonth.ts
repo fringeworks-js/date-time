@@ -7,11 +7,11 @@ import type { YearMonth } from '../../YearMonth/types';
 import type { Month } from '../types';
 
 /**
- * 月を、ある年の年月にする（`Year.toYearMonth(year, month)` と同じ）
+ * 月に年を指定して、年月にする（`Year.toYearMonth(year, month)` と同じ）
  * @param month 月
  * @param year 年
  * @returns 年月
- * @throws {RangeError} 月・年が正しくない場合
+ * @throws {RangeError} 月・年が不正な場合
  */
 export default function toYearMonth(month: Month, year: Year): YearMonth {
   assertMonth(month);

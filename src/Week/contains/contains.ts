@@ -5,11 +5,12 @@ import type { DateTime } from '../../DateTime/types';
 import type { Week } from '../types';
 
 /**
- * 日付・日時が、その週に入っているか
- * 日時は日付の部分で判定する
+ * 日付・日時が週に含まれるかどうか
+ *
+ * 日時は日付の部分で判定する。
  * @param week 週
  * @param value 日付・日時
- * @returns 入っていれば `true`
+ * @returns 含まれていれば `true`
  */
 export default function contains(
   week: Week,

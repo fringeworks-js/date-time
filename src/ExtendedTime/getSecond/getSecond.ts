@@ -1,7 +1,7 @@
 import type { ExtendedTime } from '../types';
 
 /**
- * 24時を超える時刻の秒の数
+ * 24時を超える時刻から秒を取得する
  * @param extendedTime 24時を超える時刻
  * @returns 0〜59
  */

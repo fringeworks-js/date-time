@@ -23,18 +23,17 @@ import type { YearMonth } from '../types';
 import type { Fields } from './types';
 
 /**
- * 文字列・オブジェクトを確かめて、年月にする
+ * 文字列・オブジェクトを検証し、年月に変換する
  *
  * 文字列は、年月（`'2026-12'`）・日付（`'2026-12-03'`）・日時（`'2026-12-03T20:30'`）を受け付ける。
- * 日付・日時はどの月かを返し、`closingDay` を指定すれば何月分か（締め日）、
- * `dayStartHour` を指定すれば1日の区切りを考える。
- * `Z` 付き・オフセット付きの日時の扱いは `CalendarDate.from` と同じ
+ * 日付・日時は、属する月に変換する。`closingDay` で締め日を、`dayStartHour` で日付が変わる時刻を指定できる。
+ * `Z` 付き・オフセット付きの日時の扱いは `CalendarDate.from` と同じ。
  *
- * オブジェクトは `{ year, month }` を受け付ける。Temporal の `PlainYearMonth`（ISO の暦）もそのまま渡せる
+ * オブジェクトは `{ year, month }` を受け付ける。Temporal の `PlainYearMonth`（ISO 暦）もそのまま渡すことができる。
  * @param value 文字列か `{ year, month }`
- * @param options 文字列を読むときのオプションと締め日
+ * @param options 文字列を読み取るときのオプションと締め日
  * @returns 年月
- * @throws {RangeError} 年月にできない場合
+ * @throws {RangeError} 年月に変換できない場合
  */
 export default function from(
   value: string | Fields,

@@ -5,12 +5,13 @@ import type { TimeZoneOptions } from '../../types';
 import type { Instant } from '../types';
 
 /**
- * 瞬間を、ある場所の壁時計の日時にする（`DateTime.from(i, { timeZone })` と同じ）
- * `timeZone` を省くとローカル（`DateTime.fromDate` と同じ）。1秒より細かい値は切り捨てる
- * @param instant 瞬間
- * @param options どの場所の壁時計で読むか
+ * タイムスタンプを、指定したタイムゾーンの日時に変換する（`DateTime.from(i, { timeZone })` と同じ）
+ *
+ * `timeZone` を省略するとローカルの日時になる（`DateTime.fromDate` と同じ）。1秒未満は切り捨てる。
+ * @param instant タイムスタンプ
+ * @param options 変換先のタイムゾーン
  * @returns 日時
- * @throws {RangeError} タイムゾーンの名前が正しくない場合や、0001〜9999 年を外れる場合
+ * @throws {RangeError} タイムゾーン名が不正な場合や、0001〜9999 年に収まらない場合
  */
 export default function toDateTime(
   instant: Instant,

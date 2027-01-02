@@ -9,11 +9,11 @@ import type { ClosingDayOptions, FiscalYearOptions } from '../../types';
 import type { FiscalYear } from '../types';
 
 /**
- * `Date` が UTC でどの年度か
+ * `Date` が UTC で属する年度
  * @param date `Date`
  * @param options 年度の定義と締め日
  * @returns 年度
- * @throws {RangeError} 正しくない `Date` や、範囲を外れる場合
+ * @throws {RangeError} 不正な `Date` の場合や、範囲に収まらない場合
  */
 export default function fromUtcDate(
   date: Date,

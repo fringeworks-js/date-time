@@ -3,7 +3,7 @@ import type { FiscalYear } from '../../FiscalYear/types';
 import type { FiscalQuarter } from '../types';
 
 /**
- * 四半期の年度
+ * 四半期から年度を取得する
  * @param fiscalQuarter 四半期
  * @returns 年度
  */

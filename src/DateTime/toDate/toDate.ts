@@ -4,13 +4,14 @@ import type { TimeZoneOptions } from '../../types';
 import type { DateTime } from '../types';
 
 /**
- * 日時を、ある場所の壁時計の日時として `Date`（瞬間）にする
- * `timeZone` を省くとローカル。夏時間で時計が飛ぶ時刻は後ろへずらし（ニューヨークの `02:30` は `03:30`）、
- * 重なる時刻は早い方にする（Temporal の `disambiguation: 'compatible'` と同じ）
+ * 日時を、指定したタイムゾーンの日時として `Date` に変換する
+ *
+ * `timeZone` を省略するとローカルの日時として扱う。
+ * 夏時間の開始で存在しない時刻は後ろへずらし（ニューヨークの `02:30` は `03:30`）、終了で2回ある時刻は早い方にする（Temporal の `disambiguation: 'compatible'` と同じ）。
  * @param dateTime 日時
- * @param options どの場所の壁時計の日時か
+ * @param options 日時のタイムゾーン
  * @returns `Date`
- * @throws {RangeError} タイムゾーンの名前が正しくない場合
+ * @throws {RangeError} タイムゾーン名が不正な場合
  */
 export default function toDate(
   dateTime: DateTime,

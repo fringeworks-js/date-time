@@ -39,20 +39,19 @@ function _readTimeField(value: Fields, key: 'hour' | 'minute' | 'second') {
 }
 
 /**
- * 文字列・オブジェクトを確かめて、日時にする
+ * 文字列・オブジェクトを検証し、日時に変換する
  *
- * 文字列は、日時（`'2026-12-03T20:30:00'`）、秒の無い形（`'2026-12-03T20:30'`。HTML の `datetime-local`）、
- * 空白の区切り（`'2026-12-03 20:30:00'`。データベースの `DATETIME`）を受け付け、1秒より細かい値は切り捨てる。
- * - `Z` 付きは、`timeZone` を指定しないと `RangeError`。指定すると、その場所の壁時計の日時にする
- * - オフセット付きは、`timeZone` か `offset: 'ignore'`（書かれた時刻のまま読む）を指定しないと `RangeError`
- * - タイムゾーンの無い文字列は、`timeZone` を指定してもそのまま読む（すでにその場所の日時とみなす）
- * - 日付だけ（`'2026-12-03'`）・年月は `RangeError`（`CalendarDate.toDateTime` で時刻を決めてから日時にする）
+ * 文字列は、日時（`'2026-12-03T20:30:00'`）、秒のない形式（`'2026-12-03T20:30'`。HTML の `datetime-local`）、空白区切り（`'2026-12-03 20:30:00'`。データベースの `DATETIME`）を受け付け、1秒未満は切り捨てる。
+ * - `Z` 付きは、`timeZone` を指定すると、そのタイムゾーンの日時に変換する。指定しなければ `RangeError`
+ * - オフセット付きは、`timeZone` か `offset: 'ignore'`（オフセットを無視する）を指定しなければ `RangeError`
+ * - タイムゾーンのない文字列は、`timeZone` を指定しても変換しない（すでにそのタイムゾーンの日時とみなす）
+ * - 日付だけ（`'2026-12-03'`）・年月は `RangeError`（`CalendarDate.toDateTime` で時刻を指定して日時にする）
  *
- * オブジェクトは `{ year, month, day, hour?, minute?, second? }` を受け付ける。Temporal の `PlainDateTime` もそのまま渡せる
+ * オブジェクトは `{ year, month, day, hour?, minute?, second? }` を受け付ける。Temporal の `PlainDateTime` もそのまま渡すことができる。
  * @param value 文字列かオブジェクト
- * @param options 文字列を読むときのオプション
+ * @param options 文字列を読み取るときのオプション
  * @returns 日時
- * @throws {RangeError} 日時にできない場合
+ * @throws {RangeError} 日時に変換できない場合
  */
 export default function from(
   value: string | Fields,

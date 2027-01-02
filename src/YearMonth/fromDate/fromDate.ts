@@ -3,10 +3,10 @@ import { fromYearMonthParts, YEAR_MONTH } from '../../_internal/_yearMonth';
 import type { YearMonth } from '../types';
 
 /**
- * `Date` がローカルでどの月かを、年月にする
+ * `Date` のローカルでの年月
  * @param date `Date`
  * @returns 年月
- * @throws {RangeError} 正しくない `Date` や、0001〜9999 年を外れる場合
+ * @throws {RangeError} 不正な `Date` の場合や、0001〜9999 年に収まらない場合
  */
 export default function fromDate(date: Date): YearMonth {
   return fromYearMonthParts(readDate(date, false, YEAR_MONTH));

@@ -5,7 +5,8 @@ import type { CalendarDate } from '../types';
 
 /**
  * 日付の曜日
- * ISO 8601 の数で、1 が月曜、7 が日曜（`Date#getDay()` の日曜の 0 とは違う）
+ *
+ * ISO 8601 の番号で、1 が月曜、7 が日曜（`Date#getDay()` では日曜が 0）。
  * @param date 日付
  * @returns 曜日（1〜7）
  */

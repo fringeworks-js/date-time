@@ -9,9 +9,10 @@ import type { YearMonth } from '../types';
 
 /**
  * 2つの年月の間の年月を、1か月ずつ順に返す（両端を含む）
- * `start` が `end` より後なら入れ替え、前の年月から順に返す
- * @param start 始まりの年月
- * @param end 終わりの年月
+ *
+ * `start` が `end` より後なら入れ替え、前の年月から順に返す。
+ * @param start 開始の年月
+ * @param end 終了の年月
  * @returns 年月を返す generator
  */
 export default function* iterate(

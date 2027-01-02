@@ -10,7 +10,7 @@ import { parseDateTime, validateParseOptions } from './_parseDateTime';
  * 日時は `dayStartHour` を考える。年月の文字列は `RangeError`
  * @param value 文字列
  * @param target 値の種類とその期待する形（エラーのメッセージに使う）
- * @param options 文字列を読むときのオプション
+ * @param options 文字列を読み取るときのオプション
  */
 export function parseDateParts(
   value: string,

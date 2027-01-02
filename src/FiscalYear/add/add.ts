@@ -9,11 +9,11 @@ import type { FiscalYear } from '../types';
 import type { DurationLike } from './types';
 
 /**
- * 年度に年を足す（負の数で引く）
+ * 年度に年数を加算する（負の数で減算する）
  * @param fiscalYear 年度
- * @param duration 足す長さ（`{ years: 1 }`）。型に無い単位は型エラーになる（実行時は無視する）
- * @returns 足した年度
- * @throws {RangeError} 整数でない長さを渡した場合や、1〜9999 を外れる場合
+ * @param duration 加算する値（`{ years: 1 }`）。型にない単位は型エラーになる（実行時は無視する）
+ * @returns 計算後の年度
+ * @throws {RangeError} 整数でない値を渡した場合や、1〜9999 に収まらない場合
  */
 export default function add<D extends DurationLike>(
   fiscalYear: FiscalYear,

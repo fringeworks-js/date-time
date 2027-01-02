@@ -23,8 +23,10 @@
   "main": "./src/index.ts",
   "module": "./src/index.ts",
   "scripts": {
-    "build": "tsdown",
+    "build": "tsdown && tsx scripts/docs-build.ts",
     "check": "tsc --noEmit",
+    "docs:site": "tsx scripts/docs-site.ts",
+    "docs:sync": "tsx scripts/docs-sync.ts",
     "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json}\"",
     "indexes": "tsx scripts/indexes.ts",
     "lint": "eslint .",
@@ -42,6 +44,7 @@
     "temporal-polyfill": "^1.0.9",
     "tsdown": "^0.23.10",
     "tsx": "^4.23.15",
+    "typedoc": "^0.28.20",
     "typescript": "^6.0.3",
     "vitest": "^4.1.12"
   },

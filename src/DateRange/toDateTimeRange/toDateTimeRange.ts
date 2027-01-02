@@ -8,11 +8,12 @@ import type {
 import type { Bounded, DateRange } from '../types';
 
 /**
- * 日付の範囲を、日時の範囲（終わりを含まない）にする（`DateTimeRange.toDateRange` の逆）
- * `12/1〜12/7` は `2026-12-01T00:00:00`〜`2026-12-08T00:00:00`（終わりの次の日の0時）。開いた端は開いたまま
+ * 日付の範囲を、日時の範囲（終了を含まない）に変換する（`DateTimeRange.toDateRange` の逆）
+ *
+ * `12/1〜12/7` は `2026-12-01T00:00:00`〜`2026-12-08T00:00:00`（終了日の翌日の0時）になる。`null` はそのまま残す。
  * @param range 日付の範囲
  * @returns 日時の範囲
- * @throws {RangeError} 終わりが 9999-12-31 の場合
+ * @throws {RangeError} 終了日が 9999-12-31 の場合
  */
 function toDateTimeRange(range: Bounded): BoundedDateTimeRange;
 function toDateTimeRange(range: DateRange): DateTimeRange;

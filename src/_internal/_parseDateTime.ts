@@ -207,7 +207,7 @@ export function parseDateTime(
 }
 
 /**
- * 瞬間をある場所の壁時計の日時として読み、扱える年の範囲かを確かめる
+ * タイムスタンプをある場所の壁時計の日時として読み、扱える年の範囲かを確かめる
  */
 function _readInTimeZone(
   instant: Date,

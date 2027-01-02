@@ -1,10 +1,11 @@
 import type { Instant } from '../types';
 
 /**
- * 2つの瞬間の前後を比べる
- * `Array#sort` の比較の関数としてそのまま渡せる。文字列のまま `<`・`>` でも比べられる
- * @param a 瞬間
- * @param b 瞬間
+ * 2つのタイムスタンプを比較する
+ *
+ * `Array#sort` の比較関数としてそのまま渡すことができる。文字列のまま `<`・`>` でも比較できる。
+ * @param a タイムスタンプ
+ * @param b タイムスタンプ
  * @returns `a` が前なら `-1`、同じなら `0`、後なら `1`
  */
 export default function compare(a: Instant, b: Instant): -1 | 0 | 1 {

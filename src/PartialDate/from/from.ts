@@ -77,17 +77,15 @@ function _fromFields(value: Fields): PartialDate {
 }
 
 /**
- * 数・文字列・オブジェクトを確かめて、精度が分からない日付にする
+ * 数値・文字列・オブジェクトを検証し、年や年月までしか分からない日付に変換する
  *
- * - 数は年（1〜9999 の整数）として受け付ける（`2026` は `'2026'`）
- * - 文字列は `'YYYY'`・`'YYYY-MM'`・`'YYYY-MM-DD'` と日時を受け付ける。日時は日付の精度になり、
- *   扱い（`Z` 付き・オフセット付き・`dayStartHour`）は `CalendarDate.from` と同じ
- * - オブジェクトは `{ year, month?, day? }` を受け付ける（月を省いて日だけは `RangeError`）。
- *   Temporal の `PlainDate`・`PlainYearMonth` もそのまま渡せる
- * @param value 数・文字列・オブジェクト
- * @param options 文字列を読むときのオプション
- * @returns 精度が分からない日付
- * @throws {RangeError} 精度が分からない日付にできない場合
+ * - 数値は年（1〜9999 の整数）として受け付ける（`2026` は `'2026'`）
+ * - 文字列は `'YYYY'`・`'YYYY-MM'`・`'YYYY-MM-DD'` と日時を受け付ける。日時は日付に変換し、扱い（`Z` 付き・オフセット付き・`dayStartHour`）は `CalendarDate.from` と同じ
+ * - オブジェクトは `{ year, month?, day? }` を受け付ける（月を省略して日だけを指定すると `RangeError`）。Temporal の `PlainDate`・`PlainYearMonth` もそのまま渡すことができる
+ * @param value 数値・文字列・オブジェクト
+ * @param options 文字列を読み取るときのオプション
+ * @returns 年や年月までしか分からない日付
+ * @throws {RangeError} 年や年月までしか分からない日付に変換できない場合
  */
 export default function from(
   value: number | string | Fields,

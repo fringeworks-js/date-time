@@ -12,13 +12,14 @@ import type { Year } from '../../Year/types';
 import type { MonthDay } from '../types';
 
 /**
- * 月日を、ある年の日付にする（`Year.toCalendarDate(year, monthDay)` と同じ）
- * 2月29日は、うるう年でない年にはデフォルトで2月28日にする（Temporal と同じ）。`{ leapDay: 'mar1' }` で3月1日になる
+ * 月日に年を指定して、日付にする（`Year.toCalendarDate(year, monthDay)` と同じ）
+ *
+ * 2月29日は、うるう年でない年にはデフォルトで2月28日になる（Temporal と同じ）。`{ leapDay: 'mar1' }` を指定すると3月1日になる。
  * @param monthDay 月日
  * @param year 年
  * @param options 2月29日の扱い
  * @returns 日付
- * @throws {RangeError} 年・オプションが正しくない場合
+ * @throws {RangeError} 年・オプションが不正な場合
  */
 export default function toCalendarDate(
   monthDay: MonthDay,

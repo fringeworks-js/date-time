@@ -50,7 +50,7 @@ export function isExtendedTime(value: unknown): value is ExtendedTime {
 
 /**
  * 0時からの秒の数を、24時を超える時刻にする。範囲を外れたら `RangeError`
- * @param seconds 秒の数
+ * @param seconds 秒
  */
 export function fromExtendedSecondsChecked(seconds: number): ExtendedTime {
   if (seconds < 0 || seconds >= EXTENDED_SECONDS) {

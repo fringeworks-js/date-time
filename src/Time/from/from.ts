@@ -21,7 +21,7 @@ import type { Fields, FromOptions } from './types';
 const EXPECTED = '"HH:mm", "HH:mm:ss" or a date-time (00:00:00-23:59:59)';
 
 /**
- * 時・分・秒を確かめて時刻にする
+ * 時・分・秒を検証し、時刻に変換する
  * 24時〜47時台は、`ExtendedTime` を案内する
  */
 function _toTime(parts: TimeParts, value: unknown): Time {
@@ -39,19 +39,18 @@ function _toTime(parts: TimeParts, value: unknown): Time {
 }
 
 /**
- * 文字列・オブジェクトを確かめて、時刻にする
+ * 文字列・オブジェクトを検証し、時刻に変換する
  *
- * 文字列は、時刻（`'20:30:00'`）、秒の無い形（`'20:30'`。HTML の `time` の入力欄）、日時を受け付け、
- * 1秒より細かい値は切り捨てる。日時は時刻の部分を取り、`Z` 付き・オフセット付きの扱いは `DateTime.from` と同じ。
- * - 日付だけ・年月の文字列は `RangeError`（時刻が無い）
- * - オフセット付きの時刻だけの文字列（`'20:30Z'`）は `RangeError`（日付が無いとずれを決められない）
- * - `'24:00'`、24時を超える時刻（`'25:00'`）は `RangeError`（`ExtendedTime` で扱う）
+ * 文字列は、時刻（`'20:30:00'`）、秒のない形式（`'20:30'`。HTML の `time` の入力欄）、日時を受け付け、1秒未満は切り捨てる。日時は時刻の部分を使い、`Z` 付き・オフセット付きの扱いは `DateTime.from` と同じ。
+ * - 日付だけ・年月の文字列は `RangeError`
+ * - オフセット付きの時刻だけの文字列（`'20:30Z'`）は、日付がないとタイムゾーンを変換できないので `RangeError`
+ * - `'24:00'` と24時を超える時刻（`'25:00'`）は `RangeError`（`ExtendedTime` で扱う）
  *
- * オブジェクトは `{ hour, minute?, second? }` を受け付ける。Temporal の `PlainTime` もそのまま渡せる
+ * オブジェクトは `{ hour, minute?, second? }` を受け付ける。Temporal の `PlainTime` もそのまま渡すことができる。
  * @param value 文字列かオブジェクト
- * @param options 文字列を読むときのオプション
+ * @param options 文字列を読み取るときのオプション
  * @returns 時刻
- * @throws {RangeError} 時刻にできない場合
+ * @throws {RangeError} 時刻に変換できない場合
  */
 export default function from(
   value: string | Fields,

@@ -35,19 +35,16 @@ const SECOND = 1000n;
 const MILLISECOND_NANOSECONDS = 1_000_000n;
 
 /**
- * 数・文字列・オブジェクトを確かめて、長さ（ミリ秒の整数）にする
+ * 数値・文字列・オブジェクトを検証し、時間の長さ（ミリ秒の整数）に変換する
  *
- * - 数は、安全な整数をミリ秒としてそのまま返す
- * - 文字列は ISO 8601 の長さ（`'PT1H30M'`・`'P3D'`・`'P1W'`・`'-PT1H'`）を受け付ける。1日は24時間として読む。
- *   小数は秒だけに認める（`'PT9.58S'` は `9580`）。`'PT1.5H'` は `RangeError`
- * - オブジェクトは `{ weeks?, days?, hours?, minutes?, seconds?, milliseconds? }` と Temporal の `Duration` を受け付ける。
- *   単位の符号が混ざっていてもよい
- * - 1ミリ秒より細かい値は 0 の方へ切り捨てる
- * - 年・月（`'P1M'`・`{ months: 1 }`）は、0 でなければ `RangeError`（日数が決まらないため。
- *   「3か月後」は `CalendarDate.add(date, { months: 3 })` のように、`add` に直接渡す）
- * @param value 数・文字列・オブジェクト
- * @returns 長さ（ミリ秒）
- * @throws {RangeError} 長さにできない場合
+ * - 数値は、安全な整数だけを受け付け、ミリ秒としてそのまま返す
+ * - 文字列は、ISO 8601 の時間の長さ（`'PT1H30M'`・`'P3D'`・`'P1W'`・`'-PT1H'`）を受け付ける。1日は24時間として扱う。小数は秒だけに使用することができる（`'PT9.58S'` は `9580`）。`'PT1.5H'` は `RangeError`
+ * - オブジェクトは、`{ weeks?, days?, hours?, minutes?, seconds?, milliseconds? }` と Temporal の `Duration` を受け付ける。単位ごとに符号が異なってもよい
+ * - 1ミリ秒未満は 0 の方向へ切り捨てる
+ * - 年・月（`'P1M'`・`{ months: 1 }`）は日数が一定でないため、0 でなければ `RangeError`（「3か月後」を求めるときは、`CalendarDate.add(date, { months: 3 })` のように `add` に直接渡す）
+ * @param value 数値・文字列・オブジェクト
+ * @returns 時間の長さ（ミリ秒）
+ * @throws {RangeError} 時間の長さに変換できない場合
  */
 export default function from(value: number | string | Fields): Duration {
   if (typeof value === 'number') {

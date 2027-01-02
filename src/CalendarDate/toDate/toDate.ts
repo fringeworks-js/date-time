@@ -3,9 +3,10 @@ import { createLocalDate } from '../../_internal/_date';
 import type { CalendarDate } from '../types';
 
 /**
- * 日付の0時の、ローカルの `Date` にする
- * date-fns・`Intl.DateTimeFormat`（`timeZone` を省いたとき）など、`Date` をローカルで読むライブラリに渡すときに使う。
- * 夏時間で0時が無い地域では、同じ日の1時になる
+ * 日付の0時を表す、ローカルの `Date` に変換する
+ *
+ * date-fns や `Intl.DateTimeFormat`（`timeZone` を省略した場合）など、`Date` をローカルで扱うライブラリに渡すときに使う。
+ * 夏時間で0時が存在しない地域では、その日の1時になる。
  * @param date 日付
  * @returns ローカルの0時の `Date`
  */

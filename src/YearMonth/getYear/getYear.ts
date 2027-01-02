@@ -3,7 +3,7 @@ import type { Year } from '../../Year/types';
 import type { YearMonth } from '../types';
 
 /**
- * 年月の年の数
+ * 年月から年を取得する
  * @param yearMonth 年月
  * @returns 年
  */

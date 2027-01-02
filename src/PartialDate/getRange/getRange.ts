@@ -6,10 +6,11 @@ import type { Bounded as BoundedDateRange } from '../../DateRange/types';
 import type { PartialDate } from '../types';
 
 /**
- * 精度が分からない日付が指しうる日付の範囲（両端を含む）
- * `'2026'` は `2026-01-01〜2026-12-31`、`'2026-12'` は `2026-12-01〜2026-12-31`、日付はその日だけ。
- * ほかの日付・範囲との判定は、この範囲を日付の範囲の関数に渡して行う
- * @param partialDate 精度が分からない日付
+ * 値に当てはまる日付の範囲（両端を含む）
+ *
+ * `'2026'` は `2026-01-01〜2026-12-31`、`'2026-12'` は `2026-12-01〜2026-12-31`、日付はその日だけになる。
+ * ほかの日付・範囲との前後や重なりは、この範囲を `DateRange` の関数に渡して判定する。
+ * @param partialDate 年や年月までしか分からない日付
  * @returns 日付の範囲
  */
 export default function getRange(partialDate: PartialDate): BoundedDateRange {

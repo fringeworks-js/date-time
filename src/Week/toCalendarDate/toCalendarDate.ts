@@ -5,11 +5,11 @@ import type { DayOfWeek } from '../../DayOfWeek/types';
 import type { Week } from '../types';
 
 /**
- * 週の中のその曜日の日付
+ * 曜日を指定して、その週の日付にする
  * @param week 週
  * @param dayOfWeek 曜日（ISO 8601 の 1〜7。日曜は `0` も受け付ける）
  * @returns 日付
- * @throws {RangeError} 正しくない曜日を渡した場合や、0001〜9999 年を外れる場合
+ * @throws {RangeError} 曜日が不正な場合や、0001〜9999 年に収まらない場合
  */
 export default function toCalendarDate(
   week: Week,

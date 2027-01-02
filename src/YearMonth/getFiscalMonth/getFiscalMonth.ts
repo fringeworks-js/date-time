@@ -8,7 +8,8 @@ import type { YearMonth } from '../types';
 
 /**
  * 年月が年度の何か月目か
- * 4月始まり（デフォルト）なら、`'2026-04'` は 1、`'2027-03'` は 12
+ *
+ * 4月始まり（デフォルト）なら、`'2026-04'` は 1、`'2027-03'` は 12。
  * @param yearMonth 年月
  * @param options 年度の定義（`startMonth` を使う）
  * @returns 1〜12

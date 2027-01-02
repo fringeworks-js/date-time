@@ -3,10 +3,10 @@ import { readDate } from '../../_internal/_date';
 import type { CalendarDate } from '../types';
 
 /**
- * `Date` がローカルでどの日かを、日付にする
+ * `Date` のローカルでの日付
  * @param date `Date`
  * @returns 日付
- * @throws {RangeError} 正しくない `Date` や、0001〜9999 年を外れる場合
+ * @throws {RangeError} 不正な `Date` の場合や、0001〜9999 年に収まらない場合
  */
 export default function fromDate(date: Date): CalendarDate {
   return fromParts(readDate(date, false, CALENDAR_DATE));

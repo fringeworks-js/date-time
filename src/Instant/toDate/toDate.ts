@@ -1,8 +1,8 @@
 import type { Instant } from '../types';
 
 /**
- * 瞬間を `Date` にする
- * @param instant 瞬間
+ * タイムスタンプを `Date` に変換する
+ * @param instant タイムスタンプ
  * @returns `Date`
  */
 export default function toDate(instant: Instant): Date {

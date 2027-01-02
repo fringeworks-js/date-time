@@ -48,16 +48,15 @@ function _readMonthDayFields(value: Fields): MonthDayParts {
 }
 
 /**
- * 文字列・オブジェクトを確かめて、月日にする
+ * 文字列・オブジェクトを検証し、月日に変換する
  *
- * 文字列は、月日（`'12-03'`・`'--12-03'`）、日付・日時を受け付ける。日付・日時は月日の部分を取り、
- * 日時の扱い（`Z` 付き・オフセット付き・`dayStartHour`）は `CalendarDate.from` と同じ。年月の文字列は `RangeError`。
- * オブジェクトは `{ month, day }` を受け付ける。Temporal の `PlainMonthDay`（`monthCode`）・`PlainDate` もそのまま渡せる。
- * 実在しない月日（`'02-30'`）は `RangeError`（Temporal のように丸めない）。2月29日は受け付ける
+ * 文字列は月日（`'12-03'`・`'--12-03'`）・日付・日時を受け付ける。日付・日時は月日の部分を使い、日時の扱い（`Z` 付き・オフセット付き・`dayStartHour`）は `CalendarDate.from` と同じ。年月の文字列は `RangeError`。
+ * オブジェクトは `{ month, day }` を受け付ける。Temporal の `PlainMonthDay`（`monthCode`）・`PlainDate` もそのまま渡すことができる。
+ * 実在しない月日（`'02-30'`）は `RangeError`（Temporal のように丸めない）。2月29日は受け付ける。
  * @param value 文字列かオブジェクト
- * @param options 文字列を読むときのオプション
+ * @param options 文字列を読み取るときのオプション
  * @returns 月日
- * @throws {RangeError} 月日にできない場合
+ * @throws {RangeError} 月日に変換できない場合
  */
 export default function from(
   value: string | Fields,

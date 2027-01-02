@@ -19,19 +19,18 @@ import type { CalendarDate } from '../types';
 import type { Fields } from './types';
 
 /**
- * 文字列・オブジェクトを確かめて、日付にする
+ * 文字列・オブジェクトを検証し、日付に変換する
  *
- * 文字列は、日付（`'2026-12-03'`）と日時（`'2026-12-03T20:30'`・`'2026-12-03 20:30:00'`）を受け付け、
- * 日時は日付の部分を取る（`dayStartHour` を指定すれば1日の区切りを考える）。
- * - `Z` 付きの日時は、`timeZone` を指定しないと `RangeError`。指定すると、その場所の日付にする
- * - オフセット付きの日時は、`timeZone` か `offset: 'ignore'` を指定しないと `RangeError`
- * - 年月（`'2026-12'`）、区切りの無い形、拡張した年、暦の注記、表示用の形（`'2026/12/03'`）は `RangeError`
+ * 文字列は、日付（`'2026-12-03'`）と日時（`'2026-12-03T20:30'`・`'2026-12-03 20:30:00'`）を受け付ける。日時は日付の部分を使う（`dayStartHour` で、日付が変わる時刻を指定できる）。
+ * - `Z` 付きの日時は、`timeZone` を指定すると、そのタイムゾーンの日付に変換する。指定しなければ `RangeError`
+ * - オフセット付きの日時は、`timeZone` か `offset: 'ignore'` を指定しなければ `RangeError`
+ * - 年月（`'2026-12'`）、区切りのない形式、拡張した年、暦の注記、表示用の形式（`'2026/12/03'`）は `RangeError`
  *
- * オブジェクトは `{ year, month, day }` を受け付ける。Temporal の `PlainDate`（ISO の暦）もそのまま渡せる
+ * オブジェクトは `{ year, month, day }` を受け付ける。Temporal の `PlainDate`（ISO 暦）もそのまま渡すことができる。
  * @param value 文字列か `{ year, month, day }`
- * @param options 文字列を読むときのオプション
+ * @param options 文字列を読み取るときのオプション
  * @returns 日付
- * @throws {RangeError} 日付にできない場合
+ * @throws {RangeError} 日付に変換できない場合
  */
 export default function from(
   value: string | Fields,

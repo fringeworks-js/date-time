@@ -46,9 +46,9 @@ function _getFormatter(timeZone: string): Intl.DateTimeFormat {
 }
 
 /**
- * 瞬間（`Date`）を、ある場所の壁時計の日時として読む
+ * タイムスタンプ（`Date`）を、ある場所の壁時計の日時として読む
  * タイムゾーンの名前が正しくない場合は、`Intl` が `RangeError` を投げる
- * @param date 瞬間
+ * @param date タイムスタンプ
  * @param timeZone IANA のタイムゾーンの名前か `'local'`
  */
 export function getWallClock(date: Date, timeZone: string): WallClock {
@@ -100,7 +100,7 @@ export function getWallClock(date: Date, timeZone: string): WallClock {
 }
 
 /**
- * UTC の壁時計の日時を、瞬間（`Date`）にする
+ * UTC の壁時計の日時を、タイムスタンプ（`Date`）にする
  * `Date.UTC` は 0〜99 年を 1900 年代として読むので、`setUTCFullYear` で年を入れる
  * @param wallClock UTC の壁時計の日時
  * @param offsetMinutes 壁時計の日時の UTC からのずれ（分）。`+09:00` なら 540
@@ -130,11 +130,11 @@ function _toUtcMilliseconds(wallClock: WallClock): number {
 }
 
 /**
- * ある瞬間の、その場所の UTC からのずれ（ミリ秒）
+ * あるタイムスタンプの、その場所の UTC からのずれ（ミリ秒）
  */
 function _getOffsetMilliseconds(epochMilliseconds: number, timeZone: string) {
   const wallClock = getWallClock(new Date(epochMilliseconds), timeZone);
-  // 壁時計は秒までなので、瞬間のミリ秒を除いて比べる
+  // 壁時計は秒までなので、タイムスタンプのミリ秒を除いて比べる
   const truncated =
     epochMilliseconds - (((epochMilliseconds % 1000) + 1000) % 1000);
   return _toUtcMilliseconds(wallClock) - truncated;
@@ -155,7 +155,7 @@ function _isSameWallClock(a: WallClock, b: WallClock): boolean {
 }
 
 /**
- * ある場所の壁時計の日時を、瞬間（`Date`）にする
+ * ある場所の壁時計の日時を、タイムスタンプ（`Date`）にする
  * 夏時間で時計が重なる時刻は早い方、時計が飛ぶ時刻は飛ぶ前のずれで読んで後ろへずらす
  * （Temporal の `disambiguation: 'compatible'` と同じ。ニューヨークの `02:30` は `03:30`）
  * @param wallClock 壁時計の日時

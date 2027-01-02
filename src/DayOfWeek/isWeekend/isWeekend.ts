@@ -7,12 +7,13 @@ import type { DayOfWeek } from '../types';
 import type { IsWeekendOptions } from './types';
 
 /**
- * 曜日が週末か
- * デフォルトは土日。地域による違いは `weekend` で渡す（`{ weekend: [5, 6] }`）
+ * 曜日が週末かどうか
+ *
+ * デフォルトは土日。ほかの曜日が週末の地域では `weekend` を指定する（`{ weekend: [5, 6] }`）。
  * @param dayOfWeek 曜日
  * @param options 週末の曜日のオプション
  * @returns 週末なら `true`
- * @throws {RangeError} 正しくない曜日・`weekend` を渡した場合
+ * @throws {RangeError} 曜日・`weekend` が不正な場合
  */
 export default function isWeekend(
   dayOfWeek: DayOfWeek,

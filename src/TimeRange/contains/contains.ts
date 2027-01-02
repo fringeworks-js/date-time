@@ -7,13 +7,14 @@ import type { IncludeEndOptions } from '../../types';
 import type { TimeRange } from '../types';
 
 /**
- * 時刻・日時（時刻の部分）が範囲に入っているか（終わりは含まない）
- * 日をまたぐ範囲（22:00〜02:00）では、23:00 も 01:00 も入る。
- * 「17:00 まで受け付け」のように、終わりちょうども入れるときは `includeEnd: true` を渡す
+ * 時刻・日時（時刻の部分）が範囲に含まれるかどうか（終了は含まない）
+ *
+ * 日付をまたぐ範囲（22:00〜02:00）には、23:00 も 01:00 も含まれる。
+ * 「17:00 まで受け付け」のように、終了時刻ちょうども含めるときは `includeEnd: true` を指定する。
  * @param range 時刻の範囲
  * @param value 時刻か日時
- * @param options 終わりを含めるか
- * @returns 入っていれば `true`
+ * @param options 終了を含めるかどうか
+ * @returns 含まれていれば `true`
  */
 export default function contains(
   range: TimeRange,

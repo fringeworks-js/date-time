@@ -3,8 +3,9 @@ import { toParts } from '../../_internal/_calendarDate';
 import type { CalendarDate } from '../types';
 
 /**
- * 日付の月の数
- * `Date#getMonth()` と違い、1 から数える
+ * 日付から月を取得する
+ *
+ * `Date#getMonth()` と異なり、1 から数える。
  * @param date 日付
  * @returns 月（1〜12）
  */

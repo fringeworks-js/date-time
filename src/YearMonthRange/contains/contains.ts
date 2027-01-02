@@ -9,12 +9,13 @@ import type { ClosingDayOptions } from '../../types';
 import type { YearMonthRange } from '../types';
 
 /**
- * 年月・日付・日時が範囲に入っているか（両端を含む）
- * 日付・日時は、`closingDay` を渡すと締めの期間で何月分かを決める（`YearMonth.contains` と同じ）。年月は締め日に左右されない
+ * 年月・日付・日時が範囲に含まれるかどうか（両端を含む）
+ *
+ * `closingDay` を指定すると、日付・日時は締め日を基準にした月で判定する（`YearMonth.contains` と同じ）。年月は締め日の影響を受けない。
  * @param range 年月の範囲
  * @param value 年月・日付・日時
  * @param options 締め日のオプション
- * @returns 入っていれば `true`
+ * @returns 含まれていれば `true`
  */
 export default function contains(
   range: YearMonthRange,

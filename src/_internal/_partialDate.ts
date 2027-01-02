@@ -20,14 +20,14 @@ export const PARTIAL_DATE_EXPECTED =
 const YEAR_PATTERN = /^\d{4}$/;
 
 /**
- * 精度が分からない日付の精度
+ * どこまで分かっているか
  */
 export type PartialDatePrecision = 'year' | 'month' | 'day';
 
 /**
- * 精度が分からない日付の精度（確かめた値を受け取る）
+ * 年や年月までしか分からない日付が、どこまで分かっているか（確かめた値を受け取る）
  * 持つ形の長さで見分ける（`'2026'` は4文字、`'2026-12'` は7文字、`'2026-12-03'` は10文字）
- * @param partialDate 精度が分からない日付
+ * @param partialDate 年や年月までしか分からない日付
  */
 export function getPartialDatePrecision(
   partialDate: PartialDate,
@@ -39,7 +39,7 @@ export function getPartialDatePrecision(
 }
 
 /**
- * 持つ形で、実在する精度が分からない日付か
+ * 持つ形で、実在する値か
  * @param value 値
  */
 export function isPartialDate(value: unknown): value is PartialDate {

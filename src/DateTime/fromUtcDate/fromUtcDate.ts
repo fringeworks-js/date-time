@@ -3,11 +3,12 @@ import { createInvalidValueError } from '../../_internal/_errors';
 import type { DateTime } from '../types';
 
 /**
- * `Date` を、UTC の日時として読む
- * 1秒より細かい値は切り捨てる
+ * `Date` を、UTC の日時に変換する
+ *
+ * 1秒未満は切り捨てる。
  * @param date `Date`
  * @returns 日時
- * @throws {RangeError} 正しくない `Date` や、範囲を外れる場合
+ * @throws {RangeError} 不正な `Date` の場合や、範囲に収まらない場合
  */
 export default function fromUtcDate(date: Date): DateTime {
   if (!(date instanceof Date) || Number.isNaN(date.getTime())) {

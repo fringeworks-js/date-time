@@ -10,11 +10,12 @@ import type { FiscalQuarter } from '../types';
 
 /**
  * 四半期の年月の範囲（両端を含む）
- * 4月始まりの `'2026-Q1'` は `{ start: '2026-04', end: '2026-06' }`
+ *
+ * 4月始まりの `'2026-Q1'` は `{ start: '2026-04', end: '2026-06' }`。
  * @param fiscalQuarter 四半期
  * @param options 年度の定義
  * @returns `{ start, end }`（両端を含む）
- * @throws {RangeError} 範囲が 0001〜9999 年を外れる場合
+ * @throws {RangeError} 範囲が 0001〜9999 年に収まらない場合
  */
 export default function getYearMonthRange(
   fiscalQuarter: FiscalQuarter,

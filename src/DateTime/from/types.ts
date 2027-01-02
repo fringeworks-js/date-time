@@ -1,8 +1,9 @@
 import type { ParseOptions } from '../../types';
 
 /**
- * 日時にできるオブジェクト
- * Temporal の `PlainDateTime`（ISO の暦）もそのまま渡せる（1秒より細かい値は切り捨てる）
+ * 日時に変換できるオブジェクト
+ *
+ * Temporal の `PlainDateTime`（ISO 暦）もそのまま渡すことができる（1秒未満は切り捨てる）。
  */
 export type Fields = {
   /**
@@ -43,6 +44,7 @@ export type Fields = {
 
 /**
  * `DateTime.from` のオプション
- * 日時はそのまま日時にするので、1日の区切り（`dayStartHour`）は受け取らない
+ *
+ * 日付には変換しないので、日付が変わる時刻（`dayStartHour`）は指定できない。
  */
 export type FromOptions = Omit<ParseOptions, 'dayStartHour'>;

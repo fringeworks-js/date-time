@@ -4,7 +4,7 @@ import { YEAR } from '../../_internal/_year';
 import type { Year } from '../types';
 
 /**
- * うるう年か（4で割り切れ、100で割り切れない年。400で割り切れる年もうるう年）
+ * うるう年かどうか（4で割り切れ、100で割り切れない年。400で割り切れる年もうるう年）
  * @param year 年
  * @returns うるう年なら `true`
  * @throws {RangeError} 1〜9999 の整数でない場合

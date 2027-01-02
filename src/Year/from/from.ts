@@ -21,15 +21,15 @@ import type { Year } from '../types';
 const EXPECTED = '"YYYY", "YYYY-MM", a date or a date-time (years 0001-9999)';
 
 /**
- * 数・文字列を確かめて、年にする
+ * 数値・文字列を検証し、年に変換する
  *
- * 数は 1〜9999 の整数を受け付ける。文字列は、4桁の年（`'2026'`）、年月・日付・日時を受け付け、年の部分を取る。
+ * 数値は 1〜9999 の整数を受け付ける。文字列は4桁の年（`'2026'`）・年月・日付・日時を受け付け、年の部分を使う。
  * 日時の扱い（`Z` 付き・オフセット付き・`dayStartHour`）は `CalendarDate.from` と同じ。
- * 2桁の年（`'26'`）、拡張した年（`'+002026'`）は `RangeError`
- * @param value 数か文字列
- * @param options 文字列を読むときのオプション
+ * 2桁の年（`'26'`）、拡張した年（`'+002026'`）は `RangeError`。
+ * @param value 数値か文字列
+ * @param options 文字列を読み取るときのオプション
  * @returns 年
- * @throws {RangeError} 年にできない場合
+ * @throws {RangeError} 年に変換できない場合
  */
 export default function from(
   value: number | string,

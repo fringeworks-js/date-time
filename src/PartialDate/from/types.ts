@@ -1,6 +1,7 @@
 /**
- * 精度が分からない日付にできるオブジェクト
- * Temporal の `PlainDate`・`PlainYearMonth`（ISO の暦）もそのまま渡せる
+ * 年や年月までしか分からない日付に変換できるオブジェクト
+ *
+ * Temporal の `PlainDate`・`PlainYearMonth`（ISO 暦）もそのまま渡すことができる。
  */
 export type Fields = {
   /**
@@ -9,12 +10,12 @@ export type Fields = {
   year: number;
 
   /**
-   * 月（1〜12）。省くと年の精度になる
+   * 月（1〜12）。省略すると、年だけの値になる
    */
   month?: number;
 
   /**
-   * 日。省くと年月の精度になる（月を省いて日だけは書けない）
+   * 日。省略すると、年月までの値になる（月を省略して日だけを指定することはできない）
    */
   day?: number;
 

@@ -58,7 +58,7 @@ export function assertDayOfWeek(
 
 /**
  * 週の始まりのオプションを確かめる（デフォルトは日曜の 7）
- * @param options 週の始まりのオプション
+ * @param options 週の最初の曜日のオプション
  */
 export function validateWeekStart(options: WeekStartOptions): DayOfWeek {
   return normalizeDayOfWeek(options.weekStartsOn ?? 7, 'weekStartsOn');

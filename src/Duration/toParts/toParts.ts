@@ -11,7 +11,7 @@ import type { LargestUnit, Parts, ToPartsOptions } from './types';
 
 /**
  * 単位の大きい順の一覧
- * 年・月は日数が決まらないので、ミリ秒の数を持たない
+ * 年・月は日数が一定でないため、ミリ秒の数を持たない
  */
 const UNITS = [
   { unit: 'year', key: 'years', milliseconds: undefined },
@@ -42,23 +42,23 @@ function _getUnitIndex(name: string, value: LargestUnit): number {
 }
 
 /**
- * 長さを、年・月・週・日・時・分・秒・ミリ秒に分ける
- * いちばん大きい単位はデフォルトで時（`{ hours: 160, minutes: 30, seconds: 0, milliseconds: 0 }`）。0 の単位も含める。
- * 競技の計時・上映時間のように時へ繰り上げない長さは、`largestUnit: 'minute'` で分ける。
- * 結果は `Intl.DurationFormat` の `format` にそのまま渡せる
+ * 時間の長さを、年・月・週・日・時・分・秒・ミリ秒に分ける
  *
- * `smallestUnit` を渡すと、その単位に丸めてから分ける（それより小さい単位は 0 になる）。渡さなければ丸めない。
- * 丸め方は `roundingMode` で選び、デフォルトは切り捨て
+ * 最大の単位は、デフォルトで時（`{ hours: 160, minutes: 30, seconds: 0, milliseconds: 0 }`）。0 の単位も含める。
+ * 競技の記録や上映時間のように、時に繰り上げないときは `largestUnit: 'minute'` を指定する。
+ * 結果は `Intl.DurationFormat` の `format` にそのまま渡すことができる。
  *
- * 年・月（`largestUnit: 'year'`・`'month'`）は日数が決まっていないので、分け方が2つある。どちらも週には分けない
+ * `smallestUnit` を指定すると、その単位に丸めてから分ける（それより小さい単位は 0 になる）。省略すると丸めない。
+ * 丸め方は `roundingMode` で指定する。デフォルトは切り捨て。
+ *
+ * 年・月（`largestUnit: 'year'`・`'month'`）は日数が一定でないので、次の2つの分け方がある。どちらも週には分けない。
  *
  * - `relativeTo` に起点を渡すと、実際の暦で分ける（契約期間など）
- * - 起点が無ければ、1年を365日、1か月を30日と数えた目安になる（経験年数など）。
- *   日数は `daysPerYear`・`daysPerMonth`、1年に届かずに12か月分になった端数の扱いは `monthOverflow` で変えられる
- * @param duration 長さ（ミリ秒）
+ * - `relativeTo` を省略すると、1年を365日、1か月を30日と数えた目安になる（経験年数など）。日数は `daysPerYear`・`daysPerMonth`、12か月分になった端数の扱いは `monthOverflow` で変更することができる
+ * @param duration 時間の長さ（ミリ秒）
  * @param options 単位の範囲・丸め方・年と月の数え方のオプション
- * @returns 単位に分けた長さ
- * @throws {RangeError} 長さ・オプションが正しくない場合
+ * @returns 単位ごとに分けた時間の長さ
+ * @throws {RangeError} 時間の長さ・オプションが不正な場合
  */
 export default function toParts<U extends LargestUnit = 'hour'>(
   duration: Duration,

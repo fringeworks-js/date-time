@@ -8,12 +8,13 @@ import type { Instant } from '../types';
 import type { DurationLike } from './types';
 
 /**
- * 瞬間に経過時間を足す（負の数で引く）
- * 夏時間に左右されない（1時間足すと、どの場所でも1時間後の瞬間）
- * @param instant 瞬間
- * @param duration 足す長さ（`{ hours: 1 }` など）。型に無い単位は型エラーになる（実行時は無視する）
- * @returns 足した瞬間
- * @throws {RangeError} 整数でない長さを渡した場合や、0001〜9999 年を外れる場合
+ * タイムスタンプに経過時間を加算する（負の数で減算する）
+ *
+ * 夏時間の影響を受けない（1時間加算すると、どのタイムゾーンでも1時間後になる）。
+ * @param instant タイムスタンプ
+ * @param duration 加算する値（`{ hours: 1 }` など）。型にない単位は型エラーになる（実行時は無視する）
+ * @returns 計算後のタイムスタンプ
+ * @throws {RangeError} 整数でない値を渡した場合や、0001〜9999 年に収まらない場合
  */
 export default function add<D extends DurationLike>(
   instant: Instant,

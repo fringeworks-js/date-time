@@ -22,11 +22,11 @@ function _getFullYears(start: DateParts, end: DateParts): number {
 
 /**
  * 2つの日付の間の満年数（年齢など）
- * 2月29日の記念日は、うるう年でない年は2月28日として数える
- * （2024年2月29日生まれは、2025年2月28日に1歳）。
- * `end` が `start` より前なら、入れ替えて数えた年数を負の数にする
- * @param start 始まりの日付（生年月日など）
- * @param end 終わりの日付（基準の日）
+ *
+ * 2月29日は、うるう年でない年には2月28日として数える（2024年2月29日生まれなら、2025年2月28日に1歳になる）。
+ * `end` が `start` より前なら、負の数になる。
+ * @param start 開始日（生年月日など）
+ * @param end 終了日（基準の日）
  * @returns 満年数
  */
 export default function getYearsBetween(

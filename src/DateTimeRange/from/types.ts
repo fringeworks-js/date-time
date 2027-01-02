@@ -1,17 +1,18 @@
 import type { Fields as DateTimeFields } from '../../DateTime/from/types';
 
 /**
- * 日時の範囲にできるオブジェクト
- * 端は `DateTime.from` が受け付けるもの。`null`・`undefined`・省略は開いた端になる
+ * 日時の範囲に変換できるオブジェクト
+ *
+ * `start`・`end` には、`DateTime.from` が受け付ける値を渡すことができる。`null`・`undefined`・省略は、開始または終了がないものとして扱う。
  */
 export type Fields = {
   /**
-   * 始まりの日時
+   * 開始日時
    */
   start?: string | DateTimeFields | null;
 
   /**
-   * 終わりの日時
+   * 終了日時
    */
   end?: string | DateTimeFields | null;
 };

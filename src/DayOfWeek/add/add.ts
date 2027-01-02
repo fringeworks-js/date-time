@@ -5,12 +5,13 @@ import type { DayOfWeek } from '../types';
 import type { DurationLike } from './types';
 
 /**
- * 曜日に日を足す（負の数で引く）
- * 一周する（日曜に1日足すと月曜）
+ * 曜日に日数を加算する（負の数で減算する）
+ *
+ * 日曜の次は月曜に戻る。
  * @param dayOfWeek 曜日
- * @param duration 足す長さ（`{ days: 1 }`）。型に無い単位は型エラーになる（実行時は無視する）
- * @returns 足した曜日
- * @throws {RangeError} 正しくない曜日や、整数でない長さを渡した場合
+ * @param duration 加算する値（`{ days: 1 }`）。型にない単位は型エラーになる（実行時は無視する）
+ * @returns 計算後の曜日
+ * @throws {RangeError} 曜日が不正な場合や、整数でない値を渡した場合
  */
 export default function add<D extends DurationLike>(
   dayOfWeek: DayOfWeek,

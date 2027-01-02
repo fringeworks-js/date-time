@@ -1,7 +1,7 @@
 import type { DateTime } from '../types';
 
 /**
- * 日時の分の数
+ * 日時から分を取得する
  * @param dateTime 日時
  * @returns 0〜59
  */

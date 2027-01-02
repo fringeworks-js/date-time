@@ -1,5 +1,5 @@
 /**
- * 瞬間にできるオブジェクト（Temporal の `Instant` もそのまま渡せる）
+ * タイムスタンプに変換できるオブジェクト（Temporal の `Instant` もそのまま渡すことができる）
  */
 export type Fields = {
   /**

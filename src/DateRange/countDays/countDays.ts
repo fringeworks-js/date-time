@@ -7,7 +7,7 @@ import type { DateRange } from '../types';
  * 範囲の日数（両端を含む。12/1〜12/7 は 7）
  * @param range 日付の範囲
  * @returns 日数
- * @throws {RangeError} 開いた範囲の場合
+ * @throws {RangeError} 開始または終了のない範囲の場合
  */
 export default function countDays(range: DateRange): number {
   assertBounded(range, DATE_RANGE);

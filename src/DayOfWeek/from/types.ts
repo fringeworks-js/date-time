@@ -1,6 +1,7 @@
 /**
- * 曜日にできるオブジェクト（その日の曜日を求める）
- * Temporal の `PlainDate`・`PlainDateTime`（ISO の暦）もそのまま渡せる
+ * 曜日に変換できるオブジェクト（その日付の曜日になる）
+ *
+ * Temporal の `PlainDate`・`PlainDateTime`（ISO 暦）もそのまま渡すことができる。
  */
 export type Fields = {
   /**

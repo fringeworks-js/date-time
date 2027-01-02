@@ -3,14 +3,15 @@ import type { WeekStartOptions } from '../../types';
 import type { DayOfWeek } from '../types';
 
 /**
- * 2つの曜日の前後を、週の始まりから数えて比べる
+ * 2つの曜日を、週の最初の曜日から数えて比較する
+ *
  * デフォルトは日曜始まり（日曜が最初、土曜が最後）。`{ weekStartsOn: 1 }` なら月曜始まり。
- * `Array#sort` の比較の関数としてそのまま渡せる（`days.sort(DayOfWeek.compare)`）
+ * `Array#sort` の比較関数としてそのまま渡すことができる（`days.sort(DayOfWeek.compare)`）。
  * @param a 曜日
  * @param b 曜日
- * @param options 週の始まりのオプション
+ * @param options 週の最初の曜日のオプション
  * @returns `a` が前なら `-1`、同じなら `0`、後なら `1`
- * @throws {RangeError} 正しくない曜日を渡した場合
+ * @throws {RangeError} 曜日が不正な場合
  */
 export default function compare(
   a: DayOfWeek,

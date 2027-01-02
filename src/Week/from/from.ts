@@ -27,15 +27,14 @@ import type { Fields } from './types';
 const EXPECTED = `${WEEK_EXPECTED}, a date or a date-time`;
 
 /**
- * 文字列・オブジェクトを確かめて、週にする
+ * 文字列・オブジェクトを検証し、週に変換する
  *
- * 文字列は、週（`'2026-W49'`）・日付・日時を受け付け、日付・日時はどの週かを返す。
- * 日時の扱い（`Z` 付き・オフセット付き・`dayStartHour`）は `CalendarDate.from` と同じ。年月は `RangeError`。
- * オブジェクトは `{ weekYear, week }` と、日付（`{ year, month, day }`・Temporal の `PlainDate`）を受け付ける
+ * 文字列は週（`'2026-W49'`）・日付・日時を受け付け、日付・日時は属する週に変換する。日時の扱い（`Z` 付き・オフセット付き・`dayStartHour`）は `CalendarDate.from` と同じ。年月は `RangeError`。
+ * オブジェクトは `{ weekYear, week }` と、日付（`{ year, month, day }`・Temporal の `PlainDate`）を受け付ける。
  * @param value 文字列かオブジェクト
- * @param options 文字列を読むときのオプション
+ * @param options 文字列を読み取るときのオプション
  * @returns 週
- * @throws {RangeError} 週にできない場合
+ * @throws {RangeError} 週に変換できない場合
  */
 export default function from(
   value: string | Fields,

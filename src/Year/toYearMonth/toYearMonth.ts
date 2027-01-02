@@ -6,11 +6,11 @@ import type { YearMonth } from '../../YearMonth/types';
 import type { Year } from '../types';
 
 /**
- * 年のある月を、年月にする
+ * 年に月を指定して、年月にする
  * @param year 年
  * @param month 月（1〜12）
  * @returns 年月
- * @throws {RangeError} 年・月が正しくない場合
+ * @throws {RangeError} 年・月が不正な場合
  */
 export default function toYearMonth(year: Year, month: Month): YearMonth {
   assertYearNumber(year, YEAR);

@@ -7,9 +7,10 @@ import type { Week } from '../types';
 
 /**
  * 2つの週の間の週を、1週ずつ順に返す（両端を含む）
- * `start` が `end` より後なら入れ替え、前の週から順に返す
- * @param start 始まりの週
- * @param end 終わりの週
+ *
+ * `start` が `end` より後なら入れ替え、前の週から順に返す。
+ * @param start 開始の週
+ * @param end 終了の週
  * @returns 週を返す generator
  */
 export default function* iterate(

@@ -11,10 +11,11 @@ import type { DayBoundaryOptions, FiscalYearOptions } from '../../types';
 import type { FiscalQuarter } from '../types';
 
 /**
- * 今の四半期
- * `timeZone` を省くと、実行している環境のローカルの今日で数える
- * @param options 年度の定義と、場所と1日の区切りのオプション
- * @returns 今の四半期
+ * 現在の四半期
+ *
+ * `timeZone` を省略すると、実行環境のタイムゾーンでの今日を基準にする。
+ * @param options 年度の定義・タイムゾーン・日付が変わる時刻のオプション
+ * @returns 現在の四半期
  */
 export default function now(
   options: FiscalYearOptions & DayBoundaryOptions = {},

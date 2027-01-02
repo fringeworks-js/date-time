@@ -2,12 +2,13 @@ import { assertDuration } from '../../_internal/_durationValue';
 import type { Duration } from '../types';
 
 /**
- * 長さを ISO 8601 の長さの文字列にする（`5400000` は `'PT1H30M'`、`9580` は `'PT9.58S'`）
- * いちばん大きい単位は時（1日1時間は `'PT25H'`）。Temporal は `'P1D'` をタイムゾーン付きの日時で暦の1日として扱うので、
- * 外へ出すときに日を使わないようにした。0 は `'PT0S'`、負の長さは `'-PT1H30M'`
- * @param duration 長さ（ミリ秒）
- * @returns ISO 8601 の長さの文字列
- * @throws {RangeError} 長さが正しくない場合
+ * 時間の長さを ISO 8601 の文字列に変換する（`5400000` は `'PT1H30M'`、`9580` は `'PT9.58S'`）
+ *
+ * 最大の単位は時（1日1時間は `'PT25H'`）。Temporal では `'P1D'` が24時間にならない場合があるため、日は使わない。
+ * 0 は `'PT0S'`、負の値は `'-PT1H30M'` のようになる。
+ * @param duration 時間の長さ（ミリ秒）
+ * @returns ISO 8601 の文字列
+ * @throws {RangeError} 時間の長さが不正な場合
  */
 export default function toIsoString(duration: Duration): string {
   assertDuration(duration);

@@ -5,9 +5,10 @@ import type { DayBoundaryOptions } from '../../types';
 import type { Week } from '../types';
 
 /**
- * 今週（ISO の週）
- * `timeZone` を省くと、実行している環境のローカルの今日の週になる
- * @param options 場所と1日の区切りのオプション
+ * 今週（ISO 週）
+ *
+ * `timeZone` を省略すると、実行環境のタイムゾーンでの今日の週になる。
+ * @param options タイムゾーンと、日付が変わる時刻のオプション
  * @returns 今週
  */
 export default function now(options: DayBoundaryOptions = {}): Week {

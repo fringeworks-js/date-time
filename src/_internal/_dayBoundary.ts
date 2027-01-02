@@ -6,8 +6,8 @@ import type { WallClock } from './_wallClock';
 import { LOCAL_TIME_ZONE, getWallClock } from './_wallClock';
 
 /**
- * 1日の区切りの時を確かめて返す
- * @param dayStartHour 1日の区切りの時（0〜23 の整数）。省略すると 0
+ * 日付が変わる時刻を確かめて返す
+ * @param dayStartHour 日付が変わる時刻（0〜23 の整数）。省略すると 0
  */
 export function validateDayStartHour(dayStartHour: number | undefined): number {
   if (dayStartHour === undefined) {
@@ -28,10 +28,10 @@ export function validateDayStartHour(dayStartHour: number | undefined): number {
 }
 
 /**
- * 壁時計の日時がどの日か（1日の区切りを考える）
+ * 壁時計の日時がどの日か（日付が変わる時刻を考慮する）
  * 区切りより前の時刻は前の日にする
  * @param wallClock 壁時計の日時
- * @param dayStartHour 1日の区切りの時（確かめた値）
+ * @param dayStartHour 日付が変わる時刻（確かめた値）
  * @param kind 範囲を外れたときのエラーに出す値の種類の名前
  */
 export function toDateParts(
@@ -52,7 +52,7 @@ export function toDateParts(
 
 /**
  * 今日がどの日か（「今日・今月」を取る `now` の共通の処理）
- * @param options 場所と1日の区切りのオプション
+ * @param options タイムゾーンと、日付が変わる時刻のオプション
  * @param kind 範囲を外れたときのエラーに出す値の種類の名前
  */
 export function getTodayParts(

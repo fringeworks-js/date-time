@@ -14,12 +14,12 @@ export const INSTANT = 'Instant';
 export const INSTANT_EXPECTED = '"YYYY-MM-DDTHH:mm:ss.sssZ" (years 0001-9999)';
 
 /**
- * 瞬間の持つ形
+ * タイムスタンプの持つ形
  */
 const INSTANT_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 
 /**
- * 扱える最も前の瞬間（0001-01-01T00:00:00.000Z）のエポックからのミリ秒
+ * 扱える最も前のタイムスタンプ（0001-01-01T00:00:00.000Z）のエポックからのミリ秒
  */
 const MIN_EPOCH_MILLISECONDS = toInstant({
   year: 1,
@@ -31,7 +31,7 @@ const MIN_EPOCH_MILLISECONDS = toInstant({
 }).getTime();
 
 /**
- * 扱える最も後の瞬間（9999-12-31T23:59:59.999Z）のエポックからのミリ秒
+ * 扱える最も後のタイムスタンプ（9999-12-31T23:59:59.999Z）のエポックからのミリ秒
  */
 const MAX_EPOCH_MILLISECONDS =
   toInstant({
@@ -44,7 +44,7 @@ const MAX_EPOCH_MILLISECONDS =
   }).getTime() + 999;
 
 /**
- * 持つ形で、実在する瞬間か
+ * 持つ形で、実在するタイムスタンプか
  * @param value 値
  */
 export function isInstant(value: unknown): value is Instant {
@@ -61,7 +61,7 @@ export function isInstant(value: unknown): value is Instant {
 }
 
 /**
- * エポックからのミリ秒を、瞬間にする。0001〜9999 年を外れたら `RangeError`
+ * エポックからのミリ秒を、タイムスタンプにする。0001〜9999 年を外れたら `RangeError`
  * @param epochMilliseconds エポックからのミリ秒（整数）
  */
 export function fromEpochMillisecondsChecked(
@@ -77,8 +77,8 @@ export function fromEpochMillisecondsChecked(
 }
 
 /**
- * 瞬間を、エポックからのミリ秒にする（確かめた値を受け取る）
- * @param instant 瞬間
+ * タイムスタンプを、エポックからのミリ秒にする（確かめた値を受け取る）
+ * @param instant タイムスタンプ
  */
 export function toEpochMillisecondsOf(instant: Instant): number {
   return new Date(instant).getTime();

@@ -5,8 +5,9 @@ import type { TimeZoneOptions } from '../../types';
  */
 export type NowOptions = TimeZoneOptions & {
   /**
-   * どこまでの細かさで取るか。デフォルトは `'minute'`（秒は 0）
-   * 画面に出す・保存する日時は分までのことが多いので、分を既定にした
+   * 取得する値の最小の単位。デフォルトは `'minute'`（秒は 0）
+   *
+   * 画面に表示・保存する日時は分までのことが多いため、分をデフォルトにしている。
    */
   smallestUnit?: 'minute' | 'second';
 };

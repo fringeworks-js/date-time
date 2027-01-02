@@ -17,12 +17,13 @@ import type {
 import type { Bounded, DateRange } from '../types';
 
 /**
- * 日付の範囲がかかる月の範囲（`2026-04-15〜2026-06-10` は `2026-04〜2026-06`）
- * `closingDay` を渡すと、締めの期間で何月分かを数える。開いた端は開いたまま
+ * 日付の範囲に含まれる月の範囲（`2026-04-15〜2026-06-10` なら `2026-04〜2026-06`）
+ *
+ * `closingDay` を指定すると、締め日を基準にした月になる。`null` はそのまま残す。
  * @param range 日付の範囲
  * @param options 締め日のオプション
  * @returns 年月の範囲
- * @throws {RangeError} 締め日で 9999年12月より後の月になる場合
+ * @throws {RangeError} 締め日を基準にした月が 9999年12月より後になる場合
  */
 function toYearMonthRange(
   range: Bounded,

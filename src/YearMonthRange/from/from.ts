@@ -26,18 +26,16 @@ const EXPECTED =
   '{ start, end } or an ISO 8601 interval such as "2026-04/2027-03" (".." for an open end)';
 
 /**
- * オブジェクト・文字列を確かめて、年月の範囲にする
+ * オブジェクト・文字列を検証し、年月の範囲に変換する
  *
- * - オブジェクトは `{ start, end }`。端は `YearMonth.from` が受け付けるもの（日付・日時の文字列も。`closingDay` を渡せる）で、
- *   `null`・`undefined`・省略は開いた端になる
- * - 文字列は ISO 8601 の範囲（`'2026-04/2027-03'`）。開いた端は `..`
- * - 始まりが終わりより後なら `RangeError`
- * - `excludeEnd: true` を渡すと、終わりの月を除いて前の月までの範囲にする（`2026-04` と、その12か月後の `2027-04` から12か月の範囲を作るときなど）。
- *   端に日付を渡したときは、年月にしてから除く。始まりと終わりが同じ月なら、1か月も残らないので `RangeError`
+ * - オブジェクトは `{ start, end }`。`start`・`end` には、`YearMonth.from` が受け付ける値を渡すことができる（日付・日時の文字列も可。`closingDay` も使用することができる）。`null`・`undefined`・省略は、開始または終了がないものとして扱う
+ * - 文字列は ISO 8601 の範囲（`'2026-04/2027-03'`）。開始または終了がない側は `..` にする
+ * - 開始が終了より後なら `RangeError`
+ * - `excludeEnd: true` を指定すると、終了の月を除き、前の月までの範囲にする（`2026-04` と、12か月後の `2027-04` から12か月の範囲を作るときなど）。日付を渡したときは、年月に変換してから除く。開始と終了が同じ月なら、月が残らないので `RangeError`
  * @param value オブジェクトか文字列
- * @param options 端を読むときのオプション（`YearMonth.from` と同じ）と、終わりを除くか
+ * @param options 値を読み取るときのオプション（`YearMonth.from` と同じ）と、終了の月を除くかどうか
  * @returns 年月の範囲
- * @throws {RangeError} 年月の範囲にできない場合
+ * @throws {RangeError} 年月の範囲に変換できない場合
  */
 export default function from(
   value: Fields | string,

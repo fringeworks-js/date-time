@@ -5,12 +5,13 @@ import type { TimeZoneOptions } from '../../types';
 import type { DateTime } from '../types';
 
 /**
- * `Date`（瞬間）を、ある場所の壁時計の日時として読む
- * `timeZone` を省くとローカル。1秒より細かい値は切り捨てる
+ * `Date` を、指定したタイムゾーンの日時に変換する
+ *
+ * `timeZone` を省略するとローカルの日時になる。1秒未満は切り捨てる。
  * @param date `Date`
- * @param options どの場所の壁時計で読むか
+ * @param options 変換先のタイムゾーン
  * @returns 日時
- * @throws {RangeError} 正しくない `Date` や、範囲を外れる場合
+ * @throws {RangeError} 不正な `Date` の場合や、範囲に収まらない場合
  */
 export default function fromDate(
   date: Date,

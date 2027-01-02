@@ -3,7 +3,7 @@ import type { RoundOptions, RoundingMode } from '../types';
 import { createInvalidOptionError } from './_errors';
 
 /**
- * 丸める単位の表。単位ごとの大きさと、刻みの上限（上の単位の大きさ。`1` なら、刻みは `1` だけ）
+ * 丸める単位の表。単位ごとの大きさと、丸めの間隔の上限（上の単位の大きさ。`1` なら、丸めの間隔は `1` だけ）
  */
 type RoundUnits = Readonly<Record<string, { size: number; maximum: number }>>;
 
@@ -48,7 +48,7 @@ const ROUNDING_MODES: readonly RoundingMode[] = [
  */
 type ValidatedRoundOptions = {
   /**
-   * 刻みの大きさ
+   * 丸めの間隔の大きさ
    */
   step: number;
 
@@ -60,8 +60,8 @@ type ValidatedRoundOptions = {
 };
 
 /**
- * 時刻・日時の丸めのオプションを確かめ、刻みの秒の数・上の単位の秒の数・丸め方を返す
- * 刻みは上の単位の始まりから数える（halfEven の偶数も、上の単位の中で数える。Temporal と同じ）
+ * 時刻・日時の丸めのオプションを確かめ、丸めの間隔の秒の数・上の単位の秒の数・丸め方を返す
+ * 丸めの間隔は上の単位の始まりから数える（halfEven の偶数も、上の単位の中で数える。Temporal と同じ）
  * @param options 丸めのオプション
  */
 export function validateRoundOptions(
@@ -71,7 +71,7 @@ export function validateRoundOptions(
 }
 
 /**
- * 長さの丸めのオプションを確かめ、刻みのミリ秒の数・上の単位のミリ秒の数・丸め方を返す
+ * 長さの丸めのオプションを確かめ、丸めの間隔のミリ秒の数・上の単位のミリ秒の数・丸め方を返す
  * @param options 丸めのオプション
  */
 export function validateDurationRoundOptions(
@@ -180,10 +180,10 @@ export function isRoundedUp(
 }
 
 /**
- * 0 以上の整数を、刻みの倍数に丸める
+ * 0 以上の整数を、丸めの間隔の倍数に丸める
  * 0 以上の値だけを受け取るので、`trunc` と `floor`、`expand` と `ceil` は同じになる
  * @param value 0 以上の整数
- * @param step 刻み
+ * @param step 丸めの間隔
  * @param mode 丸め方
  */
 export function roundNonNegative(

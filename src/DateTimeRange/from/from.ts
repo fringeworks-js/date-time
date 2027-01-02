@@ -18,16 +18,15 @@ const EXPECTED =
   '{ start, end } or an ISO 8601 interval such as "2026-12-03T20:00:00/2026-12-04T06:00:00" (".." for an open end)';
 
 /**
- * オブジェクト・文字列を確かめて、日時の範囲にする
+ * オブジェクト・文字列を検証し、日時の範囲に変換する
  *
- * - オブジェクトは `{ start, end }`。端は `DateTime.from` が受け付けるもの（`Z` 付きは `timeZone` を渡す）で、
- *   `null`・`undefined`・省略は開いた端になる
- * - 文字列は ISO 8601 の範囲（`'2026-12-03T20:00:00/2026-12-04T06:00:00'`）。開いた端は `..`
- * - 始まりが終わりより後なら `RangeError`（同じなら長さ0の範囲）
+ * - オブジェクトは `{ start, end }`。`start`・`end` には、`DateTime.from` が受け付ける値を渡すことができる（`Z` 付きは `timeZone` を指定する）。`null`・`undefined`・省略は、開始または終了がないものとして扱う
+ * - 文字列は ISO 8601 の範囲（`'2026-12-03T20:00:00/2026-12-04T06:00:00'`）。開始または終了がない側は `..` にする
+ * - 開始が終了より後なら `RangeError`（同じなら長さ0の範囲）
  * @param value オブジェクトか文字列
- * @param options 端の文字列を読むときのオプション（`DateTime.from` と同じ）
+ * @param options 文字列を読み取るときのオプション（`DateTime.from` と同じ）
  * @returns 日時の範囲
- * @throws {RangeError} 日時の範囲にできない場合
+ * @throws {RangeError} 日時の範囲に変換できない場合
  */
 export default function from(
   value: Fields | string,

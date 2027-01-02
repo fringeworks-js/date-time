@@ -241,8 +241,8 @@ export function equalsRanges(a: StringRange, b: StringRange): boolean {
 }
 
 /**
- * `iterate` の刻みを秒にする（0 以下や、秒の整数にならない長さは `RangeError`）
- * @param step 刻み。`milliseconds` はいつも受け付ける（`Duration` を渡せるように）
+ * `iterate` の間隔を秒にする（0 以下や、秒の整数にならない長さは `RangeError`）
+ * @param step 間隔。`milliseconds` はいつも受け付ける（`Duration` を渡せるように）
  * @param keys そのほかに受け付ける単位と、その秒の数
  */
 export function toStepSeconds(

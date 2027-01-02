@@ -3,11 +3,12 @@ import type { MonthStartOptions } from '../../types';
 import type { Month } from '../types';
 
 /**
- * 12の月を、年の始まりの月から順に並べる
- * デフォルトは1月始まり。年度順の選択肢には `{ startMonth: 4 }` を渡す（`[4, 5, …, 12, 1, 2, 3]`）
- * @param options 年の始まりの月のオプション
+ * 12の月を、年の最初の月から順に並べる
+ *
+ * デフォルトは1月始まり。年度の順に並べるときは `{ startMonth: 4 }` を指定する（`[4, 5, …, 12, 1, 2, 3]`）。
+ * @param options 年の最初の月のオプション
  * @returns 12の月
- * @throws {RangeError} 正しくない `startMonth` を渡した場合
+ * @throws {RangeError} `startMonth` が不正な場合
  */
 export default function list(options: MonthStartOptions = {}): Month[] {
   const startMonth = validateMonthStart(options);

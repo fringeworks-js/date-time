@@ -4,11 +4,12 @@ import type { CalendarDate } from '../../CalendarDate/types';
 import type { Bounded, DateRange } from '../types';
 
 /**
- * 範囲の終わりの次の日（終わりを含まない比べ方に使う）
- * データベースの日時の列を絞り込むときは、`created_at < getExclusiveEnd(r)` のように書くと終わりの日が丸ごと入る
+ * 範囲の終了日の翌日（終了日を含まない条件で比較するときに使う）
+ *
+ * データベースの日時の列を絞り込むときは、`created_at < getExclusiveEnd(r)` と書くと、終了日の終わりまで含めることができる。
  * @param range 日付の範囲
- * @returns 終わりの次の日。終わりが開いていれば `null`
- * @throws {RangeError} 終わりが 9999-12-31 の場合
+ * @returns 終了日の翌日。終了のない範囲では `null`
+ * @throws {RangeError} 終了日が 9999-12-31 の場合
  */
 function getExclusiveEnd(range: Bounded): CalendarDate;
 function getExclusiveEnd(range: DateRange): CalendarDate | null;

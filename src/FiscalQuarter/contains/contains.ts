@@ -10,12 +10,13 @@ import type { ClosingDayOptions, FiscalYearOptions } from '../../types';
 import type { FiscalQuarter } from '../types';
 
 /**
- * 日付・日時・年月が、その四半期に入っているか
- * 日時は日付の部分で判定する。`closingDay` を指定すると、日付・日時は何月分かで判定する
+ * 日付・日時・年月が四半期に含まれるかどうか
+ *
+ * 日時は日付の部分で判定する。`closingDay` を指定すると、日付・日時は締め日を基準にした月で判定する。
  * @param fiscalQuarter 四半期
  * @param value 日付・日時・年月
  * @param options 年度の定義と締め日
- * @returns 入っていれば `true`
+ * @returns 含まれていれば `true`
  */
 export default function contains(
   fiscalQuarter: FiscalQuarter,

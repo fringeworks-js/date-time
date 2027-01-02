@@ -1,6 +1,7 @@
 /**
- * 日付にできるオブジェクト
- * Temporal の `PlainDate`（ISO の暦）もそのまま渡せる
+ * 日付に変換できるオブジェクト
+ *
+ * Temporal の `PlainDate`（ISO 暦）もそのまま渡すことができる。
  */
 export type Fields = {
   /**
@@ -20,7 +21,8 @@ export type Fields = {
 
   /**
    * 暦の名前（Temporal のオブジェクトが持つ）
-   * `'iso8601'` 以外の暦は受け付けない
+   *
+   * `'iso8601'` 以外の暦は受け付けない。
    */
   calendarId?: string;
 };

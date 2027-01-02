@@ -7,12 +7,13 @@ import type { ExtendedTime } from '../types';
 import type { FromTimeOptions } from './types';
 
 /**
- * 時刻を、1日の区切りより前なら24時を足して表す
- * `dayStartHour: 5` なら、`'01:30:00'` は `'25:30:00'`、`'05:00:00'` はそのまま
+ * 時刻を、24時を超える時刻に変換する（日付が変わる時刻より前なら24時間を加算する）
+ *
+ * `dayStartHour: 5` なら、`'01:30:00'` は `'25:30:00'`、`'05:00:00'` はそのまま。
  * @param time 時刻
- * @param options 1日の区切りのオプション
+ * @param options 日付が変わる時刻のオプション
  * @returns 24時を超える時刻
- * @throws {RangeError} `dayStartHour` が正しくない場合
+ * @throws {RangeError} `dayStartHour` が不正な場合
  */
 export default function fromTime(
   time: Time,

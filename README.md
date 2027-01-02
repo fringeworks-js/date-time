@@ -176,30 +176,30 @@ A date without a time or a time zone, as `'YYYY-MM-DD'`.
 | --- | --- |
 | `add(date, duration)` | Adds years, months, weeks, and days to a date (negative numbers subtract) |
 | `compare(a, b)` | Compares two dates |
-| `from(value, options?)` | Validates a string or an object and makes a date |
-| `fromDate(date)` | The local date of a `Date` |
-| `fromUtcDate(date)` | The UTC date of a `Date` |
-| `getDayOfMonth(date)` | The day of the month |
-| `getDayOfWeek(date)` | The day of the week |
-| `getDaysBetween(start, end)` | The difference in days (`end - start`) |
-| `getMonth(date)` | The month number |
-| `getNextDayOfWeek(date, dayOfWeek, options?)` | The next date on that day of the week ("next Monday") |
-| `getNextMonthDay(date, monthDay, options?)` | The next date on that month-day ("next birthday") |
-| `getPreviousDayOfWeek(date, dayOfWeek, options?)` | The previous date on that day of the week ("last Monday") |
-| `getPreviousMonthDay(date, monthDay, options?)` | The previous date on that month-day ("last birthday") |
-| `getStartOfMonth(date)` | The first day of the date's month |
-| `getStartOfWeek(date, options?)` | The first day of the date's week |
-| `getYear(date)` | The year number |
-| `getYearsBetween(start, end)` | Full years from `start` to `end` (ages, years of service) |
-| `isValid(value)` | Whether the value is a date in the stored form (`'YYYY-MM-DD'`) that exists |
-| `iterate(start, end)` | Yields the dates between two dates, one day at a time (both ends included) |
-| `now(options?)` | Today's date |
-| `toDate(date)` | A local `Date` at midnight of the date |
-| `toDateTime(date, time)` | Combines the date with a time into a date-time (same as `Time.toDateTime(time, date)`) |
-| `toMonthDay(date)` | The month-day of the date (same as `MonthDay.fromCalendarDate`) |
-| `toUtcDate(date)` | A UTC `Date` at midnight of the date |
-| `toWeek(date)` | The ISO week of the date (`'2026-W49'`) |
-| `toYearMonth(date, options?)` | The month the date belongs to (`closingDay` gives the billing month) |
+| `from(value, options?)` | Validates a string or object and converts it to a date |
+| `fromDate(date)` | Returns the date of a `Date` in local time |
+| `fromUtcDate(date)` | Returns the date of a `Date` in UTC |
+| `getDayOfMonth(date)` | Returns the day of the month of a date |
+| `getDayOfWeek(date)` | Returns the day of the week of a date |
+| `getDaysBetween(start, end)` | Returns the number of days between two dates (`end - start`) |
+| `getMonth(date)` | Returns the month of a date |
+| `getNextDayOfWeek(date, dayOfWeek, options?)` | Returns the next date on a day of the week (such as "next Monday") |
+| `getNextMonthDay(date, monthDay, options?)` | Returns the next date on a month-day (such as "next birthday") |
+| `getPreviousDayOfWeek(date, dayOfWeek, options?)` | Returns the previous date on a day of the week (such as "last Monday") |
+| `getPreviousMonthDay(date, monthDay, options?)` | Returns the previous date on a month-day (such as "last birthday") |
+| `getStartOfMonth(date)` | Returns the first day of the month a date belongs to |
+| `getStartOfWeek(date, options?)` | Returns the first day of the week a date belongs to |
+| `getYear(date)` | Returns the year of a date |
+| `getYearsBetween(start, end)` | Returns the number of full years between two dates (such as an age) |
+| `isValid(value)` | Checks whether a value is an existing date in the `'YYYY-MM-DD'` format |
+| `iterate(start, end)` | Iterates over the dates between two dates, one day at a time (both ends included) |
+| `now(options?)` | Returns today's date |
+| `toDate(date)` | Converts a date to a local `Date` at midnight |
+| `toDateTime(date, time)` | Combines a date with a time into a date-time (same as `Time.toDateTime(time, date)`) |
+| `toMonthDay(date)` | Returns the month-day of a date (same as `MonthDay.fromCalendarDate`) |
+| `toUtcDate(date)` | Converts a date to a UTC `Date` at midnight |
+| `toWeek(date)` | Returns the ISO week a date belongs to (`'2026-W49'`) |
+| `toYearMonth(date, options?)` | Returns the month a date belongs to |
 
 #### `YearMonth`
 
@@ -207,29 +207,29 @@ A month of a year, as `'YYYY-MM'`. Options take a `closingDay` for billing perio
 
 | Function | Description |
 | --- | --- |
-| `add(yearMonth, duration)` | Adds years and months (negative numbers subtract) |
+| `add(yearMonth, duration)` | Adds years and months to a year-month (negative numbers subtract) |
 | `compare(a, b)` | Compares two year-months |
-| `contains(yearMonth, value, options?)` | Whether a date, date-time, or year-month is in the month (`closingDay` gives the billing month) |
-| `from(value, options?)` | Validates a string or an object and makes a year-month |
-| `fromCalendarDate(date, options?)` | The month a date belongs to |
-| `fromDate(date)` | The month of a `Date`, read locally |
-| `fromUtcDate(date)` | The month of a `Date`, read in UTC |
-| `getDaysInMonth(yearMonth)` | The number of days in the month |
-| `getFiscalMonth(yearMonth, options?)` | Which month of the fiscal year |
-| `getFiscalYear(yearMonth, options?)` | The fiscal year |
-| `getMonth(yearMonth)` | The month number |
-| `getMonthsBetween(start, end)` | The difference in months (`end - start`) |
-| `getQuarter(yearMonth, options?)` | Which quarter of the fiscal year |
-| `getRange(yearMonth, options?)` | The date range of the month (both ends included; `closingDay` gives the billing period) |
-| `getWeeks(yearMonth, options?)` | The weeks of the month's calendar (the rows of a calendar view) |
-| `getYear(yearMonth)` | The year number |
-| `isValid(value)` | Whether the value is a year-month in the stored form (`'YYYY-MM'`) |
-| `iterate(start, end)` | Yields the year-months between two year-months (both ends included) |
-| `now(options?)` | The current year-month |
-| `toCalendarDate(yearMonth, day)` | The date of a day in the month |
-| `toDate(yearMonth)` | A local `Date` at midnight of the first day |
-| `toFiscalQuarter(yearMonth, options?)` | The quarter the year-month belongs to (`'2026-Q1'`) |
-| `toUtcDate(yearMonth)` | A UTC `Date` at midnight of the first day |
+| `contains(yearMonth, value, options?)` | Checks whether a date, date-time, or year-month is in the month |
+| `from(value, options?)` | Validates a string or object and converts it to a year-month |
+| `fromCalendarDate(date, options?)` | Returns the month a date belongs to |
+| `fromDate(date)` | Returns the year-month of a `Date` in local time |
+| `fromUtcDate(date)` | Returns the year-month of a `Date` in UTC |
+| `getDaysInMonth(yearMonth)` | Returns the number of days in a year-month |
+| `getFiscalMonth(yearMonth, options?)` | Returns the position of a year-month in its fiscal year |
+| `getFiscalYear(yearMonth, options?)` | Returns the fiscal year of a year-month |
+| `getMonth(yearMonth)` | Returns the month number of a year-month |
+| `getMonthsBetween(start, end)` | Returns the number of months between two year-months (`end - start`) |
+| `getQuarter(yearMonth, options?)` | Returns the fiscal quarter of a year-month |
+| `getRange(yearMonth, options?)` | Returns the date range of a year-month (both ends included) |
+| `getWeeks(yearMonth, options?)` | Returns the weeks of a monthly calendar |
+| `getYear(yearMonth)` | Returns the year of a year-month |
+| `isValid(value)` | Checks whether a value is a valid year-month in the `'YYYY-MM'` format |
+| `iterate(start, end)` | Iterates over the year-months between two year-months, one month at a time (both ends included) |
+| `now(options?)` | Returns the current month |
+| `toCalendarDate(yearMonth, day)` | Converts a year-month to a date by specifying a day |
+| `toDate(yearMonth)` | Converts a year-month to a local `Date` at midnight on the 1st |
+| `toFiscalQuarter(yearMonth, options?)` | Returns the quarter a year-month belongs to (`'2026-Q1'`) |
+| `toUtcDate(yearMonth)` | Converts a year-month to a UTC `Date` at midnight on the 1st |
 
 #### `Year`
 
@@ -237,21 +237,21 @@ A year, as a number from 1 to 9999.
 
 | Function | Description |
 | --- | --- |
-| `add(year, duration)` | Adds years (negative numbers subtract) |
+| `add(year, duration)` | Adds years to a year (negative numbers subtract) |
 | `compare(a, b)` | Compares two years |
-| `contains(year, value)` | Whether a date, date-time, or year-month is in the year |
-| `from(value, options?)` | Validates a number or a string and makes a year |
-| `fromDate(date)` | The local year of a `Date` |
-| `fromUtcDate(date)` | The UTC year of a `Date` |
-| `getDaysInYear(year)` | The number of days in the year |
-| `getRange(year)` | The date range of the year (January 1 to December 31) |
-| `isLeapYear(year)` | Whether the year is a leap year |
-| `isValid(value)` | Whether the value is a year (an integer from 1 to 9999) |
-| `now(options?)` | The current year |
-| `toCalendarDate(year, monthDay, options?)` | The date of a month-day in the year (same as `MonthDay.toCalendarDate(monthDay, year)`) |
-| `toDate(year)` | A local `Date` at midnight of January 1 |
-| `toUtcDate(year)` | A UTC `Date` at midnight of January 1 |
-| `toYearMonth(year, month)` | The year-month of a month in the year |
+| `contains(year, value)` | Checks whether a date, date-time, or year-month is in the year |
+| `from(value, options?)` | Validates a number or string and converts it to a year |
+| `fromDate(date)` | Returns the year of a `Date` in local time |
+| `fromUtcDate(date)` | Returns the year of a `Date` in UTC |
+| `getDaysInYear(year)` | Returns the number of days in a year |
+| `getRange(year)` | Returns the date range of a year (January 1 to December 31, both ends included) |
+| `isLeapYear(year)` | Checks whether a year is a leap year (divisible by 4 but not by 100, or divisible by 400) |
+| `isValid(value)` | Checks whether a value is a year (an integer from 1 to 9999) |
+| `now(options?)` | Returns the current year |
+| `toCalendarDate(year, monthDay, options?)` | Converts a year to a date by specifying a month-day (same as `MonthDay.toCalendarDate(monthDay, year)`) |
+| `toDate(year)` | Converts a year to a local `Date` at midnight on January 1 |
+| `toUtcDate(year)` | Converts a year to a UTC `Date` at midnight on January 1 |
+| `toYearMonth(year, month)` | Converts a year to a year-month by specifying a month |
 
 #### `Week`
 
@@ -259,24 +259,24 @@ An ISO 8601 week (Monday to Sunday), as `'YYYY-Www'`.
 
 | Function | Description |
 | --- | --- |
-| `add(week, duration)` | Adds weeks (negative numbers subtract) |
+| `add(week, duration)` | Adds weeks to a week (negative numbers subtract) |
 | `compare(a, b)` | Compares two weeks |
-| `contains(week, value)` | Whether a date or date-time is in the week |
-| `from(value, options?)` | Validates a string or an object and makes a week |
-| `fromCalendarDate(date)` | The week a date belongs to |
-| `fromDate(date)` | The week of a `Date`, read locally |
-| `fromUtcDate(date)` | The week of a `Date`, read in UTC |
-| `getRange(week)` | The date range of the week (Monday to Sunday, both ends included) |
-| `getWeek(week)` | The week number |
-| `getWeekYear(week)` | The week-numbering year |
-| `getWeeksBetween(start, end)` | The difference in weeks (`end - start`) |
-| `getWeeksInYear(weekYear)` | The number of ISO weeks in a week-numbering year |
-| `isValid(value)` | Whether the value is a week in the stored form (`'YYYY-Www'`) that exists in that year |
-| `iterate(start, end)` | Yields the weeks between two weeks (both ends included) |
-| `now(options?)` | The current ISO week |
-| `toCalendarDate(week, dayOfWeek)` | The date of a day of the week in the week |
-| `toDate(week)` | A local `Date` at midnight of the week's Monday |
-| `toUtcDate(week)` | A UTC `Date` at midnight of the week's Monday |
+| `contains(week, value)` | Checks whether a date or date-time is in the week |
+| `from(value, options?)` | Validates a string or object and converts it to a week |
+| `fromCalendarDate(date)` | Returns the week a date belongs to |
+| `fromDate(date)` | Returns the week of a `Date` in local time |
+| `fromUtcDate(date)` | Returns the week of a `Date` in UTC |
+| `getRange(week)` | Returns the date range of a week (Monday to Sunday, both ends included) |
+| `getWeek(week)` | Returns the week number of a week |
+| `getWeeksBetween(start, end)` | Returns the number of weeks between two weeks (`end - start`) |
+| `getWeeksInYear(weekYear)` | Returns the number of ISO weeks in a week-numbering year |
+| `getWeekYear(week)` | Returns the week-numbering year of a week |
+| `isValid(value)` | Checks whether a value is a week in the `'YYYY-Www'` format that exists in that year |
+| `iterate(start, end)` | Iterates over the weeks between two weeks, one week at a time (both ends included) |
+| `now(options?)` | Returns the current ISO week |
+| `toCalendarDate(week, dayOfWeek)` | Converts a week to a date by specifying a day of the week |
+| `toDate(week)` | Converts a week to a local `Date` at midnight on Monday |
+| `toUtcDate(week)` | Converts a week to a UTC `Date` at midnight on Monday |
 
 ### Fiscal years and quarters
 
@@ -286,18 +286,18 @@ A fiscal year, as a number. It starts in April by default; change this with `sta
 
 | Function | Description |
 | --- | --- |
-| `add(fiscalYear, duration)` | Adds years (negative numbers subtract) |
+| `add(fiscalYear, duration)` | Adds years to a fiscal year (negative numbers subtract) |
 | `compare(a, b)` | Compares two fiscal years |
-| `contains(fiscalYear, value, options?)` | Whether a date, date-time, or year-month is in the fiscal year |
-| `from(value, options?)` | Validates a number or a string and makes a fiscal year |
-| `fromDate(date, options?)` | The fiscal year of a `Date`, read locally |
-| `fromUtcDate(date, options?)` | The fiscal year of a `Date`, read in UTC |
-| `getRange(fiscalYear, options?)` | The date range of the fiscal year (both ends included) |
-| `getYearMonthRange(fiscalYear, options?)` | The year-month range of the fiscal year (both ends included) |
-| `isValid(value)` | Whether the value is a fiscal year (an integer from 1 to 9999) |
-| `now(options?)` | The current fiscal year |
-| `toFiscalQuarter(fiscalYear, quarter)` | The quarter with that number in the fiscal year (`'2026-Q1'`) |
-| `toYearMonth(fiscalYear, fiscalMonth, options?)` | The year-month of the nth month of the fiscal year (month 1 of FY2026 starting in April is `2026-04`) |
+| `contains(fiscalYear, value, options?)` | Checks whether a date, date-time, or year-month is in the fiscal year |
+| `from(value, options?)` | Validates a number or string and converts it to a fiscal year |
+| `fromDate(date, options?)` | Returns the fiscal year of a `Date` in local time |
+| `fromUtcDate(date, options?)` | Returns the fiscal year of a `Date` in UTC |
+| `getRange(fiscalYear, options?)` | Returns the date range of a fiscal year (both ends included) |
+| `getYearMonthRange(fiscalYear, options?)` | Returns the year-month range of a fiscal year (both ends included) |
+| `isValid(value)` | Checks whether a value is a fiscal year (an integer from 1 to 9999) |
+| `now(options?)` | Returns the current fiscal year |
+| `toFiscalQuarter(fiscalYear, quarter)` | Creates a quarter from a fiscal year and a quarter number (`'2026-Q1'`) |
+| `toYearMonth(fiscalYear, fiscalMonth, options?)` | Converts a fiscal year to a year-month by specifying the position of the month (month 1 of fiscal year 2026 with an April start is `2026-04`) |
 
 #### `FiscalQuarter`
 
@@ -305,21 +305,21 @@ A quarter of a fiscal year, as `'YYYY-Qn'`. The year part is the fiscal year, so
 
 | Function | Description |
 | --- | --- |
-| `add(fiscalQuarter, duration)` | Adds years and quarters (negative numbers subtract) |
+| `add(fiscalQuarter, duration)` | Adds years and quarters to a quarter (negative numbers subtract) |
 | `compare(a, b)` | Compares two quarters |
-| `contains(fiscalQuarter, value, options?)` | Whether a date, date-time, or year-month is in the quarter |
-| `from(value, options?)` | Validates a string or an object and makes a quarter |
-| `fromDate(date, options?)` | The quarter of a `Date`, read locally |
-| `fromUtcDate(date, options?)` | The quarter of a `Date`, read in UTC |
-| `fromYearMonth(yearMonth, options?)` | The quarter a year-month belongs to |
-| `getFiscalYear(fiscalQuarter)` | The fiscal year of the quarter |
-| `getQuarter(fiscalQuarter)` | The quarter number |
-| `getQuartersBetween(start, end)` | The difference in quarters (`end - start`) |
-| `getRange(fiscalQuarter, options?)` | The date range of the quarter (both ends included) |
-| `getYearMonthRange(fiscalQuarter, options?)` | The year-month range of the quarter (both ends included) |
-| `isValid(value)` | Whether the value is a quarter in the stored form (`'YYYY-Qn'`) |
-| `iterate(start, end)` | Yields the quarters between two quarters (both ends included) |
-| `now(options?)` | The current quarter |
+| `contains(fiscalQuarter, value, options?)` | Checks whether a date, date-time, or year-month is in the quarter |
+| `from(value, options?)` | Validates a string or object and converts it to a quarter |
+| `fromDate(date, options?)` | Returns the quarter of a `Date` in local time |
+| `fromUtcDate(date, options?)` | Returns the quarter of a `Date` in UTC |
+| `fromYearMonth(yearMonth, options?)` | Returns the quarter a year-month belongs to |
+| `getFiscalYear(fiscalQuarter)` | Returns the fiscal year of a quarter |
+| `getQuarter(fiscalQuarter)` | Returns the number of a quarter |
+| `getQuartersBetween(start, end)` | Returns the number of quarters between two quarters (`end - start`) |
+| `getRange(fiscalQuarter, options?)` | Returns the date range of a quarter (both ends included) |
+| `getYearMonthRange(fiscalQuarter, options?)` | Returns the year-month range of a quarter (both ends included) |
+| `isValid(value)` | Checks whether a value is a quarter in the `'YYYY-Qn'` format |
+| `iterate(start, end)` | Iterates over the quarters between two quarters, one at a time (both ends included) |
+| `now(options?)` | Returns the current quarter |
 
 #### `Quarter`
 
@@ -327,8 +327,8 @@ A quarter number, from 1 to 4.
 
 | Function | Description |
 | --- | --- |
-| `getMonths(quarter, options?)` | The months in the quarter |
-| `isValid(value)` | Whether the value is a quarter number (an integer from 1 to 4) |
+| `getMonths(quarter, options?)` | Returns the months in a quarter |
+| `isValid(value)` | Checks whether a value is a quarter number (an integer from 1 to 4) |
 
 ### Times and date-times
 
@@ -338,21 +338,21 @@ A time of day, as `'HH:mm:ss'` (to the second).
 
 | Function | Description |
 | --- | --- |
-| `add(time, duration)` | Adds hours, minutes, seconds, and milliseconds, wrapping at 24 hours (negative numbers subtract; a fraction of a second in the result is dropped) |
+| `add(time, duration)` | Adds hours, minutes, seconds, and milliseconds to a time (negative numbers subtract) |
 | `compare(a, b)` | Compares two times |
-| `from(value, options?)` | Validates a string or an object and makes a time |
-| `fromDate(date)` | The local time of a `Date` |
-| `fromUtcDate(date)` | The UTC time of a `Date` |
-| `getHour(time)` | The hour |
-| `getMinute(time)` | The minute |
-| `getMinutesBetween(start, end)` | The difference in minutes (`end - start`) |
-| `getSecond(time)` | The second |
-| `isValid(value)` | Whether the value is a time in the stored form (`'HH:mm:ss'`) from 00:00:00 to 23:59:59 |
-| `now(options?)` | The current time |
-| `round(time, options)` | Rounds to an increment of hours, minutes, or seconds (reservation slots, the `step` of an input) |
-| `toDate(time, date?)` | A local `Date` |
-| `toDateTime(time, date)` | Combines the time with a date into a date-time (same as `CalendarDate.toDateTime(date, time)`) |
-| `toUtcDate(time, date?)` | A UTC `Date` |
+| `from(value, options?)` | Validates a string or object and converts it to a time |
+| `fromDate(date)` | Returns the time of a `Date` in local time |
+| `fromUtcDate(date)` | Returns the time of a `Date` in UTC |
+| `getHour(time)` | Returns the hour of a time |
+| `getMinute(time)` | Returns the minute of a time |
+| `getMinutesBetween(start, end)` | Returns the difference between two times in minutes (`end - start`) |
+| `getSecond(time)` | Returns the second of a time |
+| `isValid(value)` | Checks whether a value is a time from 00:00:00 to 23:59:59 in the `'HH:mm:ss'` format |
+| `now(options?)` | Returns the current time |
+| `round(time, options)` | Rounds a time to a unit of hours, minutes, or seconds (such as 15-minute booking slots or the `step` of an input) |
+| `toDate(time, date?)` | Converts a time to a local `Date` |
+| `toDateTime(time, date)` | Combines a time with a date into a date-time (same as `CalendarDate.toDateTime(date, time)`) |
+| `toUtcDate(time, date?)` | Converts a time to a UTC `Date` |
 
 #### `ExtendedTime`
 
@@ -360,18 +360,18 @@ A time past 24:00, such as `'25:30:00'` for 1:30 the next morning (up to `'47:59
 
 | Function | Description |
 | --- | --- |
-| `add(extendedTime, duration)` | Adds hours, minutes, seconds, and milliseconds (negative numbers subtract; a fraction of a second in the result is dropped) |
+| `add(extendedTime, duration)` | Adds hours, minutes, seconds, and milliseconds to an extended time (negative numbers subtract) |
 | `compare(a, b)` | Compares two extended times |
-| `from(value)` | Validates a string or an object and makes an extended time |
-| `fromDateTime(dateTime, date)` | A date-time as the time counted from midnight of a base date |
-| `fromTime(time, options?)` | A time, adding 24 hours if it is before the start of the day (`dayStartHour`) |
-| `getDayOffset(extendedTime)` | How many days after the base date (`'25:30:00'` is 1, `'23:00:00'` is 0) |
-| `getHour(extendedTime)` | The hour |
-| `getMinute(extendedTime)` | The minute |
-| `getSecond(extendedTime)` | The second |
-| `isValid(value)` | Whether the value is a time in the stored form (`'HH:mm:ss'`) from 00:00:00 to 47:59:59 |
-| `toDateTime(extendedTime, date)` | Combines with a base date into a date-time |
-| `toTime(extendedTime)` | The time wrapped at 24 hours (`'25:30:00'` is `'01:30:00'`) |
+| `from(value)` | Validates a string or object and converts it to an extended time |
+| `fromDateTime(dateTime, date)` | Converts a date-time to a time counted from midnight of a base date |
+| `fromTime(time, options?)` | Converts a time to an extended time (adds 24 hours if it is before the hour at which the day changes) |
+| `getDayOffset(extendedTime)` | Returns the number of days after the base date (1 for `'25:30:00'`, 0 for `'23:00:00'`) |
+| `getHour(extendedTime)` | Returns the hour of an extended time |
+| `getMinute(extendedTime)` | Returns the minute of an extended time |
+| `getSecond(extendedTime)` | Returns the second of an extended time |
+| `isValid(value)` | Checks whether a value is a time from 00:00:00 to 47:59:59 in the `'HH:mm:ss'` format |
+| `toDateTime(extendedTime, date)` | Combines an extended time with a base date into a date-time |
+| `toTime(extendedTime)` | Returns the time wrapped around at 24 hours (`'01:30:00'` for `'25:30:00'`) |
 
 #### `DateTime`
 
@@ -379,25 +379,25 @@ A date-time without a time zone, as `'YYYY-MM-DDTHH:mm:ss'`.
 
 | Function | Description |
 | --- | --- |
-| `add(dateTime, duration)` | Adds a duration to a date-time (negative numbers subtract; a fraction of a second in the result is dropped) |
+| `add(dateTime, duration)` | Adds years, months, weeks, days, hours, minutes, seconds, and milliseconds to a date-time (negative numbers subtract) |
 | `compare(a, b)` | Compares two date-times |
-| `from(value, options?)` | Validates a string or an object and makes a date-time |
-| `fromDate(date, options?)` | Reads a `Date` (an instant) as the wall-clock date-time of a place |
-| `fromUtcDate(date)` | Reads a `Date` as a UTC date-time |
-| `getDayOfMonth(dateTime)` | The day of the month |
-| `getHour(dateTime)` | The hour |
-| `getMinute(dateTime)` | The minute |
-| `getMinutesBetween(start, end)` | The difference in minutes (`end - start`) |
-| `getMonth(dateTime)` | The month number |
-| `getSecond(dateTime)` | The second |
-| `getYear(dateTime)` | The year number |
-| `isValid(value)` | Whether the value is a date-time in the stored form (`'YYYY-MM-DDTHH:mm:ss'`) that exists |
-| `now(options?)` | The current date-time |
-| `round(dateTime, options)` | Rounds to an increment of hours, minutes, or seconds (every 15 minutes, for example) |
-| `toCalendarDate(dateTime, options?)` | The date of the date-time (`dayStartHour` moves the start of a day) |
-| `toDate(dateTime, options?)` | A `Date` (an instant) for the wall-clock date-time of a place |
-| `toTime(dateTime)` | The time part |
-| `toUtcDate(dateTime)` | A `Date` for the date-time read as UTC |
+| `from(value, options?)` | Validates a string or object and converts it to a date-time |
+| `fromDate(date, options?)` | Converts a `Date` to the date-time in a time zone |
+| `fromUtcDate(date)` | Converts a `Date` to the date-time in UTC |
+| `getDayOfMonth(dateTime)` | Returns the day of the month of a date-time |
+| `getHour(dateTime)` | Returns the hour of a date-time |
+| `getMinute(dateTime)` | Returns the minute of a date-time |
+| `getMinutesBetween(start, end)` | Returns the difference between two date-times in minutes (`end - start`) |
+| `getMonth(dateTime)` | Returns the month of a date-time |
+| `getSecond(dateTime)` | Returns the second of a date-time |
+| `getYear(dateTime)` | Returns the year of a date-time |
+| `isValid(value)` | Checks whether a value is an existing date-time in the `'YYYY-MM-DDTHH:mm:ss'` format |
+| `now(options?)` | Returns the current date-time |
+| `round(dateTime, options)` | Rounds a date-time to a unit of hours, minutes, or seconds (such as every 15 minutes) |
+| `toCalendarDate(dateTime, options?)` | Returns the date a date-time belongs to |
+| `toDate(dateTime, options?)` | Converts a date-time in a time zone to a `Date` |
+| `toTime(dateTime)` | Returns the time of a date-time |
+| `toUtcDate(dateTime)` | Converts a date-time in UTC to a `Date` |
 
 #### `Instant`
 
@@ -405,14 +405,14 @@ A timestamp, as a UTC string with milliseconds (`'YYYY-MM-DDTHH:mm:ss.sssZ'`).
 
 | Function | Description |
 | --- | --- |
-| `add(instant, duration)` | Adds elapsed time (negative numbers subtract) |
-| `compare(a, b)` | Compares two instants |
-| `from(value, options?)` | Validates a value and makes an instant |
-| `isValid(value)` | Whether the value is an instant in the stored form (`'YYYY-MM-DDTHH:mm:ss.sssZ'`) that exists |
-| `now()` | The current instant |
-| `toDate(instant)` | A `Date` |
-| `toDateTime(instant, options?)` | The wall-clock date-time of a place (same as `DateTime.from(i, { timeZone })`) |
-| `toEpochMilliseconds(instant)` | Milliseconds since the epoch (1970-01-01T00:00:00Z) |
+| `add(instant, duration)` | Adds elapsed time to a timestamp (negative numbers subtract) |
+| `compare(a, b)` | Compares two timestamps |
+| `from(value, options?)` | Validates a value and converts it to a timestamp |
+| `isValid(value)` | Checks whether a value is an existing timestamp in the `'YYYY-MM-DDTHH:mm:ss.sssZ'` format |
+| `now()` | Returns the current timestamp |
+| `toDate(instant)` | Converts a timestamp to a `Date` |
+| `toDateTime(instant, options?)` | Converts a timestamp to the date-time in a time zone (same as `DateTime.from(i, { timeZone })`) |
+| `toEpochMilliseconds(instant)` | Converts a timestamp to milliseconds since the epoch (1970-01-01T00:00:00Z) |
 
 ### Repeating values
 
@@ -422,19 +422,19 @@ A month without a year, as a number from 1 to 12.
 
 | Function | Description |
 | --- | --- |
-| `add(month, duration)` | Adds months (negative numbers subtract) |
-| `compare(a, b, options?)` | Compares two months, counting from the first month of the year (`startMonth`) |
-| `from(value, options?)` | Validates a number or a string and makes a month |
-| `fromDate(date)` | The local month of a `Date` |
-| `fromUtcDate(date)` | The UTC month of a `Date` |
-| `getFiscalMonth(month, options?)` | Which month of the fiscal year (same as `YearMonth.getFiscalMonth`) |
-| `getMaxDayOfMonth(month)` | The largest number of days in the month (29 for February) |
-| `getMonthsUntil(from, to)` | Months from one month to the next occurrence of another |
-| `getQuarter(month, options?)` | Which quarter of the fiscal year (same as `YearMonth.getQuarter`) |
-| `isValid(value)` | Whether the value is a month (an integer from 1 to 12) |
-| `list(options?)` | The twelve months, in order from the first month of the year |
-| `now(options?)` | The current month |
-| `toYearMonth(month, year)` | The year-month in a given year (same as `Year.toYearMonth(year, month)`) |
+| `add(month, duration)` | Adds months to a month (negative numbers subtract) |
+| `compare(a, b, options?)` | Compares two months, counting from the first month of the year |
+| `from(value, options?)` | Validates a number or string and converts it to a month |
+| `fromDate(date)` | Returns the month of a `Date` in local time |
+| `fromUtcDate(date)` | Returns the month of a `Date` in UTC |
+| `getFiscalMonth(month, options?)` | Returns the position of a month in the fiscal year (same as `YearMonth.getFiscalMonth`) |
+| `getMaxDayOfMonth(month)` | Returns the largest number of days a month can have (29 for February) |
+| `getMonthsUntil(from, to)` | Returns the number of months from one month to the next occurrence of another |
+| `getQuarter(month, options?)` | Returns the fiscal quarter of a month (same as `YearMonth.getQuarter`) |
+| `isValid(value)` | Checks whether a value is a month (an integer from 1 to 12) |
+| `list(options?)` | Returns the 12 months, in order from the first month of the year |
+| `now(options?)` | Returns the number of the current month |
+| `toYearMonth(month, year)` | Converts a month to a year-month by specifying a year (same as `Year.toYearMonth(year, month)`) |
 
 #### `DayOfWeek`
 
@@ -443,15 +443,15 @@ A day of the week, as a number from 1 (Monday) to 7 (Sunday).
 | Function | Description |
 | --- | --- |
 | `add(dayOfWeek, duration)` | Adds days to a day of the week (negative numbers subtract) |
-| `compare(a, b, options?)` | Compares two days of the week, counting from the start of the week |
-| `from(value, options?)` | Validates a number, a string, or an object and makes a day of the week |
-| `fromDate(date)` | The local day of the week of a `Date` |
-| `fromUtcDate(date)` | The UTC day of the week of a `Date` |
-| `getDaysUntil(from, to)` | Days from one day of the week to the next occurrence of another |
-| `isValid(value)` | Whether the value is a day of the week (an ISO 8601 integer from 1 to 7) |
-| `isWeekend(dayOfWeek, options?)` | Whether the day of the week is a weekend day |
-| `list(options?)` | The seven days of the week, in order from the start of the week |
-| `now(options?)` | Today's day of the week |
+| `compare(a, b, options?)` | Compares two days of the week, counting from the first day of the week |
+| `from(value, options?)` | Validates a number, string, or object and converts it to a day of the week |
+| `fromDate(date)` | Returns the day of the week of a `Date` in local time |
+| `fromUtcDate(date)` | Returns the day of the week of a `Date` in UTC |
+| `getDaysUntil(from, to)` | Returns the number of days from one day of the week to the next occurrence of another |
+| `isValid(value)` | Checks whether a value is a day of the week (an integer from 1 to 7 as in ISO 8601) |
+| `isWeekend(dayOfWeek, options?)` | Checks whether a day of the week is on the weekend |
+| `list(options?)` | Returns the 7 days of the week, in order from the first day of the week |
+| `now(options?)` | Returns today's day of the week |
 
 #### `MonthDay`
 
@@ -460,15 +460,15 @@ A month and day without a year, as `'MM-DD'`.
 | Function | Description |
 | --- | --- |
 | `compare(a, b, options?)` | Compares two month-days, counting from the first month of the year |
-| `from(value, options?)` | Validates a string or an object and makes a month-day |
-| `fromCalendarDate(date)` | The month-day of a date (same as `CalendarDate.toMonthDay`) |
-| `fromDate(date)` | The local month-day of a `Date` |
-| `fromUtcDate(date)` | The UTC month-day of a `Date` |
-| `getDayOfMonth(monthDay)` | The day of the month |
-| `getMonth(monthDay)` | The month number |
-| `isValid(value)` | Whether the value is a month-day in the stored form (`'MM-DD'`) that exists in some year |
-| `now(options?)` | Today's month-day |
-| `toCalendarDate(monthDay, year, options?)` | The date in a given year (same as `Year.toCalendarDate(year, monthDay)`) |
+| `from(value, options?)` | Validates a string or object and converts it to a month-day |
+| `fromCalendarDate(date)` | Returns the month-day of a date (same as `CalendarDate.toMonthDay`) |
+| `fromDate(date)` | Returns the month-day of a `Date` in local time |
+| `fromUtcDate(date)` | Returns the month-day of a `Date` in UTC |
+| `getDayOfMonth(monthDay)` | Returns the day of a month-day |
+| `getMonth(monthDay)` | Returns the month of a month-day |
+| `isValid(value)` | Checks whether a value is a month-day in the `'MM-DD'` format that exists in some year |
+| `now(options?)` | Returns today's month-day |
+| `toCalendarDate(monthDay, year, options?)` | Converts a month-day to a date by specifying a year (same as `Year.toCalendarDate(year, monthDay)`) |
 
 ### Durations and partial dates
 
@@ -478,13 +478,13 @@ A length of time, as an integer number of milliseconds. To add one to a time or 
 
 | Function | Description |
 | --- | --- |
-| `between(start, end)` | The difference between two dates, times, date-times, or instants, in milliseconds (`end - start`) |
+| `between(start, end)` | Returns the difference between two dates, times, date-times, or timestamps in milliseconds (`end - start`) |
 | `compare(a, b)` | Compares two durations |
-| `from(value)` | Validates a number, a string, or an object and makes a duration (an integer of milliseconds); anything finer than a millisecond is dropped |
-| `isValid(value)` | Whether the value is a duration (a safe integer; negative numbers allowed) |
-| `round(duration, options)` | Rounds to a unit from years to milliseconds (work hours down to 15 minutes, or a race time to 1/100 second, for example). Rounds half up by default |
-| `toIsoString(duration)` | An ISO 8601 duration string (`5400000` is `'PT1H30M'`, `9580` is `'PT9.58S'`) |
-| `toParts(duration, options?)` | Splits into years, months, weeks, days, hours, minutes, seconds, and milliseconds (`largestUnit` sets the largest unit, hours by default; `smallestUnit` rounds to that unit) |
+| `from(value)` | Validates a number, string, or object and converts it to a duration (an integer number of milliseconds) |
+| `isValid(value)` | Checks whether a value is a duration (a safe integer, including negative numbers) |
+| `round(duration, options)` | Rounds a duration to a unit from years to milliseconds (such as working hours down to 15 minutes, race times to 1/100 second, or "about 3 years") |
+| `toIsoString(duration)` | Converts a duration to an ISO 8601 string (`'PT1H30M'` for `5400000`, `'PT9.58S'` for `9580`) |
+| `toParts(duration, options?)` | Splits a duration into years, months, weeks, days, hours, minutes, seconds, and milliseconds |
 
 ##### Splitting into years and months
 
@@ -504,14 +504,14 @@ A date known only to the year or month, as `'YYYY'`, `'YYYY-MM'`, or `'YYYY-MM-D
 
 | Function | Description |
 | --- | --- |
-| `compare(a, b)` | Compares two partial dates in string order |
-| `from(value, options?)` | Validates a number, a string, or an object and makes a partial date |
-| `getDayOfMonth(partialDate)` | The day of the month (`undefined` if not known) |
-| `getMonth(partialDate)` | The month number (`undefined` if not known) |
-| `getPrecision(partialDate)` | The precision (`'year'`, `'month'`, or `'day'`) |
-| `getRange(partialDate)` | The range of dates the value can mean (both ends included) |
-| `getYear(partialDate)` | The year number |
-| `isValid(value)` | Whether the value is `'YYYY'`, `'YYYY-MM'`, or `'YYYY-MM-DD'` and exists |
+| `compare(a, b)` | Compares two values in string order |
+| `from(value, options?)` | Validates a number, string, or object and converts it to a partial date |
+| `getDayOfMonth(partialDate)` | Returns the day of a partial date |
+| `getMonth(partialDate)` | Returns the month of a partial date |
+| `getPrecision(partialDate)` | Returns the precision of a partial date (year, month, or day) |
+| `getRange(partialDate)` | Returns the range of dates that a partial date can refer to (both ends included) |
+| `getYear(partialDate)` | Returns the year of a partial date |
+| `isValid(value)` | Checks whether a value is in the `'YYYY'`, `'YYYY-MM'`, or `'YYYY-MM-DD'` format and exists |
 
 ### Ranges
 
@@ -522,18 +522,18 @@ A range of dates, as `{ start, end }` with the end date included.
 | Function | Description |
 | --- | --- |
 | `compare(a, b)` | Compares two ranges (by start, then by end) |
-| `contains(range, value)` | Whether a date or date-time is in the range (both ends included) |
-| `countDays(range)` | The number of days (both ends included; 12/1–12/7 is 7) |
-| `equals(a, b)` | Whether two ranges are equal (ranges are objects, so `===` does not work) |
-| `from(value, options?)` | Validates an object or an ISO 8601 interval string and makes a date range (`excludeEnd` leaves out the end date) |
-| `getExclusiveEnd(range)` | The day after the end (for comparisons that exclude the end) |
-| `getIntersection(a, b)` | The overlapping part of two ranges |
-| `isValid(value)` | Whether the value is `{ start, end }` with dates or `null`, and `start <= end` |
-| `iterate(range)` | Yields the dates in the range, one day at a time (both ends included) |
-| `overlaps(a, b)` | Whether two ranges share at least one day |
-| `toDateTimeRange(range)` | Converts to a date-time range that excludes the end (the reverse of `DateTimeRange.toDateRange`) |
-| `toIsoString(range)` | An ISO 8601 interval string (`'2026-12-01/2026-12-07'`) |
-| `toYearMonthRange(range, options?)` | The months the range covers (`2026-04-15`–`2026-06-10` is `2026-04`–`2026-06`) |
+| `contains(range, value)` | Checks whether a date or date-time is in the range (both ends included) |
+| `countDays(range)` | Returns the number of days in the range (both ends included; 7 for 12/1 to 12/7) |
+| `equals(a, b)` | Checks whether two ranges are equal (ranges are objects, so they cannot be compared with `===`) |
+| `from(value, options?)` | Validates an object or string and converts it to a range of dates |
+| `getExclusiveEnd(range)` | Returns the day after the end of the range (for comparisons that exclude the end) |
+| `getIntersection(a, b)` | Returns the overlapping part of two ranges |
+| `isValid(value)` | Checks whether a value has the form `{ start, end }`, where each is a date or `null` and `start <= end` |
+| `iterate(range)` | Iterates over the dates in the range, one day at a time (both ends included) |
+| `overlaps(a, b)` | Checks whether two ranges overlap (share at least one day) |
+| `toDateTimeRange(range)` | Converts a range of dates to a range of date-times that excludes its end (the reverse of `DateTimeRange.toDateRange`) |
+| `toIsoString(range)` | Converts a range to an ISO 8601 interval string (`'2026-12-01/2026-12-07'`) |
+| `toYearMonthRange(range, options?)` | Returns the range of months that a range of dates covers (`2026-04–2026-06` for `2026-04-15–2026-06-10`) |
 
 #### `YearMonthRange`
 
@@ -542,17 +542,17 @@ A range of months, as `{ start, end }` with the end month included.
 | Function | Description |
 | --- | --- |
 | `compare(a, b)` | Compares two ranges (by start, then by end) |
-| `contains(range, value, options?)` | Whether a year-month, date, or date-time is in the range (both ends included) |
-| `countMonths(range)` | The number of months (both ends included; 2026-04–2027-03 is 12) |
-| `equals(a, b)` | Whether two ranges are equal (ranges are objects, so `===` does not work) |
-| `from(value, options?)` | Validates an object or an ISO 8601 interval string and makes a year-month range (`excludeEnd` leaves out the end month) |
-| `getExclusiveEnd(range)` | The month after the end (for comparisons that exclude the end) |
-| `getIntersection(a, b)` | The overlapping part of two ranges |
-| `isValid(value)` | Whether the value is `{ start, end }` with year-months or `null`, and `start <= end` |
-| `iterate(range)` | Yields the year-months in the range, one month at a time (both ends included) |
-| `overlaps(a, b)` | Whether two ranges share at least one month |
-| `toDateRange(range, options?)` | Converts to a date range (`closingDay` gives the billing periods) |
-| `toIsoString(range)` | An ISO 8601 interval string (`'2026-04/2027-03'`) |
+| `contains(range, value, options?)` | Checks whether a year-month, date, or date-time is in the range (both ends included) |
+| `countMonths(range)` | Returns the number of months in the range (both ends included; 12 for 2026-04 to 2027-03) |
+| `equals(a, b)` | Checks whether two ranges are equal (ranges are objects, so they cannot be compared with `===`) |
+| `from(value, options?)` | Validates an object or string and converts it to a range of year-months |
+| `getExclusiveEnd(range)` | Returns the month after the end of the range (for comparisons that exclude the end; `year_month < getExclusiveEnd(r)`) |
+| `getIntersection(a, b)` | Returns the overlapping part of two ranges |
+| `isValid(value)` | Checks whether a value has the form `{ start, end }`, where each is a year-month or `null` and `start <= end` |
+| `iterate(range)` | Iterates over the year-months in the range, one month at a time (both ends included) |
+| `overlaps(a, b)` | Checks whether two ranges overlap (share at least one month) |
+| `toDateRange(range, options?)` | Converts a range of year-months to a range of dates |
+| `toIsoString(range)` | Converts a range to an ISO 8601 interval string (`'2026-04/2027-03'`) |
 
 #### `TimeRange`
 
@@ -560,16 +560,16 @@ A time slot that repeats every day, as `{ start, end }` with the end time exclud
 
 | Function | Description |
 | --- | --- |
-| `contains(range, value, options?)` | Whether a time, or the time of a date-time, is in the range (the end is excluded unless `includeEnd` is set) |
-| `crossesMidnight(range)` | Whether the range goes past midnight |
-| `equals(a, b)` | Whether two ranges have the same values |
-| `from(value, options?)` | Validates an object and makes a time range |
-| `getDuration(range)` | The length in milliseconds (22:00–02:00 is 4 hours, 14400000) |
-| `isValid(value)` | Whether the value is `{ start, end }` with times or `null` |
-| `iterate(range, step, options?)` | Yields times at a fixed step (the end is excluded unless `includeEnd` is set) |
-| `overlaps(a, b)` | Whether two ranges overlap for some length of time (touching ends do not overlap) |
-| `toDateTimeRange(range, date)` | The date-time range on a given day |
-| `toExtended(range)` | The range in extended times, so that the end comes after the start (for display) |
+| `contains(range, value, options?)` | Checks whether a time, or the time of a date-time, is in the range (end excluded) |
+| `crossesMidnight(range)` | Checks whether a range crosses midnight (continues past 24:00) |
+| `equals(a, b)` | Checks whether the values of two ranges are the same |
+| `from(value, options?)` | Validates an object and converts it to a range of times |
+| `getDuration(range)` | Returns the length of the range in milliseconds (14400000, or 4 hours, for 22:00 to 02:00) |
+| `isValid(value)` | Checks whether a value has the form `{ start, end }`, where each is a time or `null` |
+| `iterate(range, step, options?)` | Iterates over the times in the range at a fixed interval (end excluded) |
+| `overlaps(a, b)` | Checks whether two ranges overlap (ranges that only touch do not overlap) |
+| `toDateTimeRange(range, date)` | Converts a range of times to a range of date-times by specifying a date |
+| `toExtended(range)` | Converts a range to extended times so that the end is after the start (for display) |
 
 #### `DateTimeRange`
 
@@ -578,18 +578,18 @@ A range of date-times, as `{ start, end }` with the end excluded.
 | Function | Description |
 | --- | --- |
 | `compare(a, b)` | Compares two ranges (by start, then by end) |
-| `contains(range, dateTime, options?)` | Whether a date-time is in the range (the end is excluded unless `includeEnd` is set) |
-| `equals(a, b)` | Whether two ranges are equal (ranges are objects, so `===` does not work) |
-| `from(value, options?)` | Validates an object or an ISO 8601 interval string and makes a date-time range |
-| `getDuration(range)` | The length in milliseconds |
-| `getDurationInTimeRange(range, timeRange)` | The part of the range that falls in a daily time range, in milliseconds (night hours of a shift) |
-| `getIntersection(a, b)` | The overlapping part of two ranges |
-| `isValid(value)` | Whether the value is `{ start, end }` with date-times or `null`, and `start <= end` |
-| `iterate(range, step, options?)` | Yields date-times at a fixed step (the end is excluded unless `includeEnd` is set) |
-| `overlaps(a, b)` | Whether two ranges overlap (reservations, for example) |
-| `splitByDate(range, options?)` | Splits the range by day (for daily totals) |
-| `toDateRange(range)` | The dates the range covers (the reverse of `DateRange.toDateTimeRange`) |
-| `toIsoString(range)` | An ISO 8601 interval string (`'2026-12-03T20:00:00/2026-12-04T06:00:00'`) |
+| `contains(range, dateTime, options?)` | Checks whether a date-time is in the range (end excluded) |
+| `equals(a, b)` | Checks whether two ranges are equal (ranges are objects, so they cannot be compared with `===`) |
+| `from(value, options?)` | Validates an object or string and converts it to a range of date-times |
+| `getDuration(range)` | Returns the length of the range in milliseconds |
+| `getDurationInTimeRange(range, timeRange)` | Returns how much of the range falls within a daily time slot, in milliseconds |
+| `getIntersection(a, b)` | Returns the overlapping part of two ranges |
+| `isValid(value)` | Checks whether a value has the form `{ start, end }`, where each is a date-time or `null` and `start <= end` |
+| `iterate(range, step, options?)` | Iterates over the date-times in the range at a fixed interval (end excluded) |
+| `overlaps(a, b)` | Checks whether two ranges overlap (such as double bookings) |
+| `splitByDate(range, options?)` | Splits a range by date (for daily totals) |
+| `toDateRange(range)` | Returns the range of dates that a range of date-times covers (the reverse of `DateRange.toDateTimeRange`) |
+| `toIsoString(range)` | Converts a range to an ISO 8601 interval string (`'2026-12-03T20:00:00/2026-12-04T06:00:00'`) |
 
 ## License
 

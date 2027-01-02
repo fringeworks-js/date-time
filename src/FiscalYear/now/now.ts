@@ -10,9 +10,10 @@ import type { FiscalYear } from '../types';
 
 /**
  * 今年度
- * `timeZone` を省くと、実行している環境のローカルの今日で数える。
- * `dayStartHour` を指定すると、区切りより前の時刻は前の日として扱う
- * @param options 年度の定義と、場所と1日の区切りのオプション
+ *
+ * `timeZone` を省略すると、実行環境のタイムゾーンでの今日を基準にする。
+ * `dayStartHour` を指定すると、その時刻より前は前日として扱う。
+ * @param options 年度の定義・タイムゾーン・日付が変わる時刻のオプション
  * @returns 今年度
  */
 export default function now(

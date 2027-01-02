@@ -21,7 +21,7 @@ export function toExtendedSeconds(range: TimeRange): [number, number] {
  * 時刻の範囲を、`includeEnd` に合わせた秒の数 `[start, limit)` にする
  * 秒の整数なので、終わりを含めるときは1秒後の手前までにする。開いた終わりは時刻が無いので変えない
  * @param range 時刻の範囲
- * @param includeEnd 終わりを含めるか
+ * @param includeEnd 終了を含めるかどうか
  */
 export function toSecondsWithin(
   range: TimeRange,

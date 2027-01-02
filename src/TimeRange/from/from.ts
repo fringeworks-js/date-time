@@ -29,15 +29,14 @@ function _readSide(side: unknown, options: FromOptions): Time | null {
 }
 
 /**
- * オブジェクトを確かめて、時刻の範囲にする
+ * オブジェクトを検証し、時刻の範囲に変換する
  *
- * 端は `Time.from` が受け付けるもの（`'20:30'`・日時の文字列・Temporal の `PlainTime` など）と、
- * 24時を超える時刻の文字列（`{ start: '18:00', end: '26:00' }` は `{ start: '18:00:00', end: '02:00:00' }`）。
- * `null`・`undefined`・省略は開いた端になる。終わりが始まり以前でもよい（日をまたぐ）
+ * `start`・`end` には、`Time.from` が受け付ける値（`'20:30'`・日時の文字列・Temporal の `PlainTime` など）と、24時を超える時刻の文字列を渡すことができる（`{ start: '18:00', end: '26:00' }` は `{ start: '18:00:00', end: '02:00:00' }`）。
+ * `null`・`undefined`・省略は、開始または終了がないものとして扱う。終了が開始以前でもよい（日付をまたぐ）。
  * @param value `{ start, end }`
- * @param options 端の文字列を読むときのオプション（`Time.from` と同じ）
+ * @param options 文字列を読み取るときのオプション（`Time.from` と同じ）
  * @returns 時刻の範囲
- * @throws {RangeError} 時刻の範囲にできない場合
+ * @throws {RangeError} 時刻の範囲に変換できない場合
  */
 export default function from(
   value: Fields,

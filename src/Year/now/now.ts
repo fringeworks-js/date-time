@@ -5,9 +5,10 @@ import type { Year } from '../types';
 
 /**
  * 今年
- * `timeZone` を省くと、実行している環境のローカルの今日の年になる。
- * `dayStartHour` を指定すると、区切りより前の時刻は前の日として扱う
- * @param options 場所と1日の区切りのオプション
+ *
+ * `timeZone` を省略すると、実行環境のタイムゾーンでの今日の年になる。
+ * `dayStartHour` を指定すると、その時刻より前は前日として扱う。
+ * @param options タイムゾーンと、日付が変わる時刻のオプション
  * @returns 今年
  */
 export default function now(options: DayBoundaryOptions = {}): Year {

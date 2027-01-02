@@ -5,7 +5,8 @@ import type { CalendarDate } from '../types';
 
 /**
  * 日付を時刻と組み合わせて、日時にする（`Time.toDateTime(time, date)` と同じ）
- * その日の始まりは `CalendarDate.toDateTime(date, '00:00:00')` で書ける
+ *
+ * その日の0時は `CalendarDate.toDateTime(date, '00:00:00')` で作ることができる。
  * @param date 日付
  * @param time 時刻
  * @returns 日時

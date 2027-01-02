@@ -15,13 +15,14 @@ import type { CalendarDate } from '../types';
 import type { DurationLike } from './types';
 
 /**
- * 日付に年・月・週・日を足す（負の数で引く）
- * 年と月を先に足し、足した先の月に同じ日が無ければ末日にしてから、週と日を足す（Temporal の `add` と同じ）。
- * 1月31日に1か月足すと2月28日（うるう年は29日）になる
+ * 日付に年・月・週・日を加算する（負の数で減算する）
+ *
+ * 年と月を先に加算し、その月に同じ日がなければ末日にしてから、週と日を加算する（Temporal の `add` と同じ）。
+ * 1月31日に1か月加算すると2月28日（うるう年は29日）になる。
  * @param date 日付
- * @param duration 足す長さ（`{ days: 1 }` など）。型に無い単位は型エラーになる（実行時は無視する）
- * @returns 足した日付
- * @throws {RangeError} 整数でない長さを渡した場合や、0001〜9999 年を外れる場合
+ * @param duration 加算する値（`{ days: 1 }` など）。型にない単位は型エラーになる（実行時は無視する）
+ * @returns 計算後の日付
+ * @throws {RangeError} 整数でない値を渡した場合や、0001〜9999 年に収まらない場合
  */
 export default function add<D extends DurationLike>(
   date: CalendarDate,

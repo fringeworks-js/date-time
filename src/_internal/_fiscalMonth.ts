@@ -24,10 +24,10 @@ export function getMonthOf(
 
 /**
  * 年月・日付・日時の文字列が何月分か（`from` の共通の約束事。範囲は確かめない）
- * 日付・日時は締め日と1日の区切りを考える
+ * 日付・日時は締め日と日付が変わる時刻を考慮する
  * @param value 文字列
  * @param target 値の種類とその期待する形（エラーのメッセージに使う）
- * @param options 文字列を読むときのオプションと締め日
+ * @param options 文字列を読み取るときのオプションと締め日
  */
 export function parseMonthOf(
   value: string,

@@ -6,9 +6,10 @@ import type { CalendarDate } from '../types';
 
 /**
  * 2つの日付の間の日付を、1日ずつ順に返す（両端を含む）
- * `start` が `end` より後なら入れ替え、前の日付から順に返す
- * @param start 始まりの日付
- * @param end 終わりの日付
+ *
+ * `start` が `end` より後なら入れ替え、前の日付から順に返す。
+ * @param start 開始日
+ * @param end 終了日
  * @returns 日付を返す generator
  */
 export default function* iterate(

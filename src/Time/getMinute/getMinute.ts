@@ -1,7 +1,7 @@
 import type { Time } from '../types';
 
 /**
- * 時刻の分の数
+ * 時刻から分を取得する
  * @param time 時刻
  * @returns 0〜59
  */

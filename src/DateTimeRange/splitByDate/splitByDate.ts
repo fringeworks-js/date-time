@@ -9,14 +9,15 @@ import type { DateTimeRange } from '../types';
 import type { DatePart, SplitByDateOptions } from './types';
 
 /**
- * 範囲を日ごとに分ける（日ごとの集計に使う）
+ * 範囲を日ごとに分ける（日別の集計に使う）
+ *
  * 12/3 20:00〜12/4 06:00 は、12/3 の 20:00〜24:00 と 12/4 の 00:00〜06:00 になる。
  * `dayStartHour: 5` なら各日を5時〜翌5時として分け、05:00 までが 12/3 の分、05:00〜06:00 が 12/4 の分になる。
- * 長さ0の範囲は空の配列
+ * 長さ0の範囲は空の配列になる。
  * @param range 日時の範囲
- * @param options 1日の区切りのオプション
+ * @param options 日付が変わる時刻のオプション
  * @returns 日ごとの範囲の配列
- * @throws {RangeError} 開いた範囲の場合や、`dayStartHour` が正しくない場合
+ * @throws {RangeError} 開始または終了のない範囲の場合や、`dayStartHour` が不正な場合
  */
 export default function splitByDate(
   range: DateTimeRange,
