@@ -133,6 +133,30 @@ export type InclusiveOptions = {
 };
 
 /**
+ * 時刻・日時の範囲を調べるときに、終わりを含めるかのオプション
+ * 範囲の値は変わらない（値の `end` は、いつも「含まない終わり」）
+ */
+export type IncludeEndOptions = {
+  /**
+   * 終わりちょうどの時刻・日時も、範囲に入っていることにするか（「6:00 まで受け付け」など）
+   * 終わりが開いている（`null`）範囲では何も変わらない。デフォルトは `false`
+   */
+  includeEnd?: boolean;
+};
+
+/**
+ * 日付・年月の範囲を作るときに、渡した終わりを除くかのオプション
+ */
+export type ExcludeEndOptions = {
+  /**
+   * 渡した終わりの日・月を除き、その1つ前までの範囲にするか（宿泊のチェックアウトの日、`add` で計算した終わりなど）
+   * できた範囲は、ほかの範囲と同じく両端を含む。除いた終わりは `getExclusiveEnd` で取り出せる。
+   * 終わりが開いている（`null`）範囲では何も変わらない。デフォルトは `false`
+   */
+  excludeEnd?: boolean;
+};
+
+/**
  * 週の始まりのオプション
  */
 export type WeekStartOptions = {

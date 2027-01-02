@@ -15,7 +15,7 @@ describe('from', () => {
     'ほかの形・範囲の外は RangeError（%s）',
     (value) => {
       expect(() => from(value)).toThrow(
-        `Invalid ExtendedTime: "${value}". Expected "HH:MM" or "HH:MM:SS" (00:00:00-47:59:59).`,
+        `Invalid ExtendedTime: "${value}". Expected "HH:mm" or "HH:mm:ss" (00:00:00-47:59:59).`,
       );
     },
   );

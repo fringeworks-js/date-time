@@ -18,7 +18,7 @@ import type { Fields, FromOptions } from './types';
  * 期待する形の説明（受け付ける文字列の形を含める）
  */
 const EXPECTED =
-  '"YYYY-MM-DDTHH:MM", "YYYY-MM-DDTHH:MM:SS" or "YYYY-MM-DD HH:MM:SS" (an existing date-time, years 0001-9999)';
+  '"YYYY-MM-DDTHH:mm", "YYYY-MM-DDTHH:mm:ss" or "YYYY-MM-DD HH:mm:ss" (an existing date-time, years 0001-9999)';
 
 /**
  * 時・分・秒のプロパティを読む（省略したものは 0）

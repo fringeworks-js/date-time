@@ -11,7 +11,7 @@ export const INSTANT = 'Instant';
 /**
  * 持つ形の説明（エラーのメッセージに使う）
  */
-export const INSTANT_EXPECTED = '"YYYY-MM-DDTHH:MM:SS.sssZ" (years 0001-9999)';
+export const INSTANT_EXPECTED = '"YYYY-MM-DDTHH:mm:ss.sssZ" (years 0001-9999)';
 
 /**
  * 瞬間の持つ形

@@ -1,6 +1,44 @@
+import countDays from '../countDays';
+import getExclusiveEnd from '../getExclusiveEnd';
 import from from './from';
 
 describe('from', () => {
+  it('excludeEnd なら、終わりを除いた範囲にする', () => {
+    const options = { excludeEnd: true };
+    const stay = from({ start: '2026-12-01', end: '2026-12-03' }, options);
+    expect(stay).toEqual({ start: '2026-12-01', end: '2026-12-02' });
+    expect(countDays(stay)).toBe(2);
+    expect(getExclusiveEnd(stay)).toBe('2026-12-03');
+    expect(from('2027-02-28/2027-03-01', options)).toEqual({
+      start: '2027-02-28',
+      end: '2027-02-28',
+    });
+    expect(from('../2027-01-01', options)).toEqual({
+      start: null,
+      end: '2026-12-31',
+    });
+    expect(from('2026-12-01/..', options)).toEqual({
+      start: '2026-12-01',
+      end: null,
+    });
+    expect(from('2026-12-01/2026-12-03', { excludeEnd: undefined })).toEqual({
+      start: '2026-12-01',
+      end: '2026-12-03',
+    });
+  });
+
+  it('excludeEnd で1日も残らなければ RangeError', () => {
+    expect(() => from('2026-12-03/2026-12-03', { excludeEnd: true })).toThrow(
+      'Expected start to be before end (excludeEnd is set).',
+    );
+    expect(() => from('2026-12-03/2026-12-01', { excludeEnd: true })).toThrow(
+      RangeError,
+    );
+    expect(() => from('../0001-01-01', { excludeEnd: true })).toThrow(
+      RangeError,
+    );
+  });
+
   it('オブジェクトの端を CalendarDate.from で読む', () => {
     expect(
       from({ start: '2026-12-01', end: { year: 2026, month: 12, day: 7 } }),

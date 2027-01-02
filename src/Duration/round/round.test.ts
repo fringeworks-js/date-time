@@ -76,16 +76,17 @@ describe('round（日〜年）', () => {
     expect(Object.is(round(-DAY, { unit: 'year' }), 0)).toBe(true);
   });
 
-  it('同じ数え方で分けると、丸めた単位より小さい単位は 0 になる', () => {
-    const counts: Omit<RoundOptions, 'unit' | 'mode'>[] = [
-      {},
-      { monthOverflow: 'month' },
-      { monthOverflow: 'year' },
-      { daysPerMonth: 365 / 12 },
-      { daysPerYear: 365.2425, daysPerMonth: 30.436875 },
-      { relativeTo: '2024-01-31' as CalendarDate },
-    ];
-    for (const count of counts) {
+  // 1件にまとめると、全体を同時に実行したときに制限時間を超えるので、数え方ごとに分ける
+  it.each<[string, Omit<RoundOptions, 'unit' | 'mode'>]>([
+    ['指定なし', {}],
+    ["monthOverflow: 'month'", { monthOverflow: 'month' }],
+    ["monthOverflow: 'year'", { monthOverflow: 'year' }],
+    ['1年を12等分', { daysPerMonth: 365 / 12 }],
+    ['平均の日数', { daysPerYear: 365.2425, daysPerMonth: 30.436875 }],
+    ['起点あり', { relativeTo: '2024-01-31' as CalendarDate }],
+  ])(
+    '同じ数え方で分けると、丸めた単位より小さい単位は 0 になる（%s）',
+    (_, count) => {
       for (const mode of MODES) {
         for (let days = -800; days <= 800; days += 1) {
           const duration = days * DAY + 1;
@@ -100,8 +101,8 @@ describe('round（日〜年）', () => {
           ).toMatchObject({ months: 0, days: 0, milliseconds: 0 });
         }
       }
-    }
-  });
+    },
+  );
 
   it('日以上の刻みは 1 だけ', () => {
     expect(round(DAY, { unit: 'month', increment: 1 })).toBe(0);

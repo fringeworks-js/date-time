@@ -19,7 +19,7 @@ export const DATE_TIME = 'DateTime';
  * 期待する形の説明（エラーのメッセージに使う）
  */
 export const DATE_TIME_EXPECTED =
-  '"YYYY-MM-DDTHH:MM:SS" (an existing date-time, years 0001-9999)';
+  '"YYYY-MM-DDTHH:mm:ss" (an existing date-time, years 0001-9999)';
 
 /**
  * 1日の秒の数

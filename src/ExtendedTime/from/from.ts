@@ -14,7 +14,7 @@ import type { Fields } from './types';
 /**
  * 期待する形の説明（エラーのメッセージに使う）
  */
-const EXPECTED = '"HH:MM" or "HH:MM:SS" (00:00:00-47:59:59)';
+const EXPECTED = '"HH:mm" or "HH:mm:ss" (00:00:00-47:59:59)';
 
 /**
  * 文字列・オブジェクトを確かめて、24時を超える時刻にする

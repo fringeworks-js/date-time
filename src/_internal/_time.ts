@@ -11,11 +11,11 @@ export const TIME = 'Time';
 /**
  * 期待する形の説明（エラーのメッセージに使う）
  */
-export const TIME_EXPECTED = '"HH:MM:SS" (00:00:00-23:59:59)';
+export const TIME_EXPECTED = '"HH:mm:ss" (00:00:00-23:59:59)';
 
 /**
- * 持つ形（`'HH:MM:SS'`）の長さ
- * 日時（`'YYYY-MM-DDTHH:MM:SS'`）の末尾も同じ長さの時刻なので、時刻か日時かの見分けと、日時の時刻の部分の取り出しに使う
+ * 持つ形（`'HH:mm:ss'`）の長さ
+ * 日時（`'YYYY-MM-DDTHH:mm:ss'`）の末尾も同じ長さの時刻なので、時刻か日時かの見分けと、日時の時刻の部分の取り出しに使う
  */
 export const TIME_LENGTH = 8;
 
@@ -88,7 +88,7 @@ export function isTime(value: unknown): value is Time {
 }
 
 /**
- * 時・分・秒を `'HH:MM:SS'` にする（確かめた値を受け取る）
+ * 時・分・秒を `'HH:mm:ss'` にする（確かめた値を受け取る）
  * @param parts 時・分・秒
  */
 export function formatTime({ hour, minute, second }: TimeParts): string {

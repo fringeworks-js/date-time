@@ -6,6 +6,27 @@ const r = (start: string | null, end: string | null) =>
   ({ start, end }) as DateTimeRange;
 
 describe('iterate', () => {
+  it('includeEnd なら、刻みが届くときだけ終わりも返す', () => {
+    const range = r('2026-12-03T23:00:00', '2026-12-04T00:00:00');
+    expect([...iterate(range, { minutes: 30 }, { includeEnd: true })]).toEqual([
+      '2026-12-03T23:00:00',
+      '2026-12-03T23:30:00',
+      '2026-12-04T00:00:00',
+    ]);
+    expect([...iterate(range, { minutes: 40 }, { includeEnd: true })]).toEqual([
+      '2026-12-03T23:00:00',
+      '2026-12-03T23:40:00',
+    ]);
+  });
+
+  it('includeEnd で、最後の日時（9999年の終わり）まで返せる', () => {
+    const range = r('9999-12-31T23:59:58', '9999-12-31T23:59:59');
+    expect([...iterate(range, { seconds: 1 }, { includeEnd: true })]).toEqual([
+      '9999-12-31T23:59:58',
+      '9999-12-31T23:59:59',
+    ]);
+  });
+
   it('一定の間隔で、終わりを含めずに返す', () => {
     expect([
       ...iterate(r('2026-12-03T23:00:00', '2026-12-04T01:00:00'), {

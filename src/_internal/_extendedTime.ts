@@ -11,7 +11,7 @@ export const EXTENDED_TIME = 'ExtendedTime';
 /**
  * 期待する形の説明（エラーのメッセージに使う）
  */
-export const EXTENDED_TIME_EXPECTED = '"HH:MM:SS" (00:00:00-47:59:59)';
+export const EXTENDED_TIME_EXPECTED = '"HH:mm:ss" (00:00:00-47:59:59)';
 
 /**
  * 扱える秒の数の上限（47:59:59 の次）

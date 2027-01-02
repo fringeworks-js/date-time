@@ -1,21 +1,19 @@
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /**
- * README（英語・日本語）の API の表が、公開している関数・型と食い違っていないかを検査する
+ * README（英語・日本語）の API の表が、公開している関数と食い違っていないかを検査する
  *
  * - 名前空間ごとの表（`#### \`CalendarDate\``）の関数が、名前空間が export する関数と同じで、引数の名前も同じ
- * - 名前空間ごとの型の表が、名前空間の `types.ts`・関数のフォルダーの `types.ts` の型と同じ
- * - 共通のオプションの型の表が、ルートの `types.ts` の型と同じ
  *
- * 説明の文は手で書くので、名前だけを比べる。関数や型を足したら、2つの README の表にも足す
+ * 説明の文は手で書くので、名前だけを比べる。関数を足したら、2つの README の表にも足す。型は README に載せない
  */
 const srcDir = dirname(fileURLToPath(import.meta.url));
 const packageDir = dirname(srcDir);
 
 /**
- * README の API の表から読んだ、名前空間の関数と型
+ * README の API の表から読んだ、名前空間の関数
  */
 type NamespaceTables = {
   /**
@@ -27,31 +25,19 @@ type NamespaceTables = {
    * 関数の名前と、省略できる引数（`?` を付けたもの）
    */
   optionalArguments: Map<string, Set<string>>;
-  types: Set<string>;
 };
 
 /**
- * README の API の表
- */
-type ApiTables = {
-  /**
-   * 共通のオプションの型（ルートから export する型）
-   */
-  rootTypes: Set<string>;
-  namespaces: Map<string, NamespaceTables>;
-};
-
-/**
- * README の `## API` の節を読み、表の1列目から関数と型の名前を取り出す
+ * README の `## API` の節を読み、表の1列目から関数の名前を、名前空間ごとに取り出す
  * @param file README のファイル名
  */
-function readApiTables(file: string): ApiTables {
+function readApiTables(file: string): Map<string, NamespaceTables> {
   const lines = readFileSync(join(packageDir, file), 'utf8').split(/\r?\n/);
   const start = lines.indexOf('## API');
   const end = lines.findIndex(
     (line, index) => index > start && line.startsWith('## '),
   );
-  const tables: ApiTables = { rootTypes: new Set(), namespaces: new Map() };
+  const tables = new Map<string, NamespaceTables>();
   let current: NamespaceTables | undefined;
   for (const line of lines.slice(start + 1, end)) {
     const heading = /^#### `(\w+)`$/.exec(line);
@@ -59,9 +45,8 @@ function readApiTables(file: string): ApiTables {
       current = {
         functions: new Map(),
         optionalArguments: new Map(),
-        types: new Set(),
       };
-      tables.namespaces.set(heading[1]!, current);
+      tables.set(heading[1]!, current);
       continue;
     }
     const cell = /^\| (`.+?) \|/.exec(line)?.[1];
@@ -83,11 +68,6 @@ function readApiTables(file: string): ApiTables {
             .map((arg) => arg.slice(0, -1)),
         ),
       );
-      continue;
-    }
-    // 型の行。1つのセルに複数の型を書くことがある（`RoundOptions`, `RoundingMode`）
-    for (const [, name] of cell.matchAll(/`(?:\w+\.)?(\w+)`/g)) {
-      (current ? current.types : tables.rootTypes).add(name!);
     }
   }
   return tables;
@@ -140,43 +120,6 @@ function readParameters(fn: (...args: never[]) => unknown) {
   return parameters;
 }
 
-/**
- * ファイルが export する型の名前（`export type X`）
- * @param file ファイルのパス
- */
-function readExportedTypes(file: string): string[] {
-  return [...readFileSync(file, 'utf8').matchAll(/^export type (\w+)/gm)].map(
-    ([, name]) => name!,
-  );
-}
-
-/**
- * 名前空間が export する型の名前（名前空間と関数のフォルダーの `types.ts`）
- * @param namespace 名前空間の名前
- */
-function readNamespaceTypes(namespace: string): string[] {
-  const dir = join(srcDir, namespace);
-  const files = [join(dir, 'types.ts')];
-  for (const name of readdirSync(dir)) {
-    const typesFile = join(dir, name, 'types.ts');
-    if (statSync(join(dir, name)).isDirectory() && existsFile(typesFile)) {
-      files.push(typesFile);
-    }
-  }
-  return files.flatMap(readExportedTypes);
-}
-
-/**
- * ファイルがあるか
- */
-function existsFile(file: string): boolean {
-  try {
-    return statSync(file).isFile();
-  } catch {
-    return false;
-  }
-}
-
 const sorted = (values: Iterable<string>) => [...values].sort();
 
 describe.each(['README.md', 'README.ja.md'])('%s の API の表', (file) => {
@@ -192,17 +135,11 @@ describe.each(['README.md', 'README.ja.md'])('%s の API の表', (file) => {
     const namespaces = Object.keys(rootModule).filter(
       (name) => typeof rootModule[name] === 'object',
     );
-    expect(sorted(tables.namespaces.keys())).toEqual(sorted(namespaces));
+    expect(sorted(tables.keys())).toEqual(sorted(namespaces));
   });
 
-  it('共通のオプションの型が、ルートの types.ts の型と同じ', () => {
-    expect(sorted(tables.rootTypes)).toEqual(
-      sorted(readExportedTypes(join(srcDir, 'types.ts'))),
-    );
-  });
-
-  it('名前空間ごとの関数・引数・型が、ソースと同じ', () => {
-    for (const [namespace, table] of tables.namespaces) {
+  it('名前空間ごとの関数・引数が、ソースと同じ', () => {
+    for (const [namespace, table] of tables) {
       const module = rootModule[namespace] ?? {};
       const functions = Object.entries(module).filter(
         (entry): entry is [string, (...args: never[]) => unknown] =>
@@ -228,9 +165,6 @@ describe.each(['README.md', 'README.ja.md'])('%s の API の表', (file) => {
           }
         }
       }
-      expect(sorted(table.types), namespace).toEqual(
-        sorted(readNamespaceTypes(namespace)),
-      );
     }
   });
 });

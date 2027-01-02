@@ -18,7 +18,7 @@ import type { Fields, FromOptions } from './types';
 /**
  * 期待する形の説明（エラーのメッセージに使う）
  */
-const EXPECTED = '"HH:MM", "HH:MM:SS" or a date-time (00:00:00-23:59:59)';
+const EXPECTED = '"HH:mm", "HH:mm:ss" or a date-time (00:00:00-23:59:59)';
 
 /**
  * 時・分・秒を確かめて時刻にする

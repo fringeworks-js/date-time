@@ -75,13 +75,25 @@ export function readRangeInput(
  * @param range 確かめた端の範囲
  * @param kind 値の種類の名前
  * @param value 渡された値（エラーのメッセージに使う）
+ * @param excludeEnd 終わりを除くか。除くと何も残らないので、始まりと終わりが同じときも `RangeError` にする
  */
 export function assertRangeOrder(
   range: StringRange,
   kind: string,
   value: unknown,
+  excludeEnd = false,
 ): void {
-  if (range.start !== null && range.end !== null && range.start > range.end) {
+  if (range.start === null || range.end === null) {
+    return;
+  }
+  if (excludeEnd && range.start >= range.end) {
+    throw createInvalidValueError(
+      kind,
+      value,
+      'start to be before end (excludeEnd is set)',
+    );
+  }
+  if (range.start > range.end) {
     throw createInvalidValueError(kind, value, 'start to be on or before end');
   }
 }

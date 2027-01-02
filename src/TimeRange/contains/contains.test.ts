@@ -5,6 +5,30 @@ import type { Time } from '../../Time/types';
 import contains from './contains';
 
 describe('contains', () => {
+  it('includeEnd なら、終わりちょうども入る', () => {
+    const options = { includeEnd: true };
+    const day = minuteRange(9 * 60, 17 * 60);
+    expect(contains(day, '17:00:00' as Time, options)).toBe(true);
+    expect(contains(day, '17:00:01' as Time, options)).toBe(false);
+    expect(contains(day, '2026-12-04T17:00:00' as DateTime, options)).toBe(
+      true,
+    );
+    const night = minuteRange(22 * 60, 2 * 60);
+    expect(contains(night, '02:00:00' as Time, options)).toBe(true);
+    expect(contains(night, '02:00:01' as Time, options)).toBe(false);
+    // 24時ちょうどで終わる範囲では、翌日の0時が終わり
+    const midnight = minuteRange(22 * 60, 0);
+    expect(contains(midnight, '00:00:00' as Time)).toBe(false);
+    expect(contains(midnight, '00:00:00' as Time, options)).toBe(true);
+  });
+
+  it('終わりが開いた範囲では、includeEnd で翌日の0時が入らない', () => {
+    const range = minuteRange(22 * 60, null);
+    expect(contains(range, '00:00:00' as Time, { includeEnd: true })).toBe(
+      false,
+    );
+  });
+
   it('終わりを含まない', () => {
     const r = minuteRange(9 * 60, 17 * 60);
     expect(contains(r, '09:00:00' as Time)).toBe(true);

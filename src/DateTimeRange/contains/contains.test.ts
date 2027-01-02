@@ -7,6 +7,22 @@ const r = (start: string | null, end: string | null) =>
   ({ start, end }) as DateTimeRange;
 
 describe('contains', () => {
+  it('includeEnd なら、終わりちょうども入る', () => {
+    const range = r('2026-12-03T20:00:00', '2026-12-04T06:00:00');
+    const options = { includeEnd: true };
+    expect(contains(range, dt('2026-12-04T06:00:00'), options)).toBe(true);
+    expect(contains(range, dt('2026-12-04T06:00:01'), options)).toBe(false);
+    expect(contains(range, dt('2026-12-03T19:59:59'), options)).toBe(false);
+    expect(
+      contains(range, dt('2026-12-04T06:00:00'), { includeEnd: undefined }),
+    ).toBe(false);
+    const point = r('2026-12-03T20:00:00', '2026-12-03T20:00:00');
+    expect(contains(point, dt('2026-12-03T20:00:00'), options)).toBe(true);
+    expect(contains(r(null, null), dt('9999-12-31T23:59:59'), options)).toBe(
+      true,
+    );
+  });
+
   it('終わりを含まない', () => {
     const range = r('2026-12-03T20:00:00', '2026-12-04T06:00:00');
     expect(contains(range, dt('2026-12-03T20:00:00'))).toBe(true);
